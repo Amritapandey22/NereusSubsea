@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nereus Subsea | Underwater Ship Maintenance — UAE, Singapore, Greece</title>
+    <meta
+      name="description"
+      content="Nereus Subsea provides underwater hull cleaning, inspection and repair for ship owners and managers from branches in the UAE, Singapore and Greece. Available 24/7."
+    />
+    <meta name="theme-color" content="#04121f" />
+    <link rel="icon" href="/media/nereus-logo.webp" />
+    <link rel="preload" as="image" href="/media/hero-brand-start.jpg" fetchpriority="high" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- NAV: full-width bar above the hero (Menu · 24/7 Support). It tucks away while scrolling down and returns on
+         scroll up. Menu opens a see-through drawer from the left over a light scrim, so the page stays visible behind (site.js). -->
+    <header class="topbar" id="nav">
+      <button class="topbar__menu" id="navMenu" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="Open menu">
+        <span class="topbar__burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Menu</span>
+      </button>
+      <a class="topbar__cta" href="#contact" data-enquire><span class="live-dot"></span>24/7 Support</a>
+    </header>
+    <div class="drawer" id="navPanel" inert>
+      <div class="drawer__scrim" data-close-nav></div>
+      <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="drawer__head">
+          <p class="drawer__group">A BCM Group Company</p>
+          <button class="drawer__close" type="button" data-close-nav aria-label="Close menu"><span aria-hidden="true"></span></button>
+        </div>
+        <nav class="drawer__links" aria-label="Primary">
+            <a href="#top" style="--i: 0"><span class="drawer__num">01</span>Home<span class="drawer__arrow" aria-hidden="true">→</span></a>
+            <a href="/our-purpose/" style="--i: 1"><span class="drawer__num">02</span>Our Purpose<span class="drawer__arrow" aria-hidden="true">→</span></a>
+            <a href="#about" style="--i: 2"><span class="drawer__num">03</span>About<span class="drawer__arrow" aria-hidden="true">→</span></a>
+            <a href="#services" style="--i: 3"><span class="drawer__num">04</span>Services<span class="drawer__arrow" aria-hidden="true">→</span></a>
+            <a href="#certifications" style="--i: 4"><span class="drawer__num">05</span>Certifications<span class="drawer__arrow" aria-hidden="true">→</span></a>
+            <a href="#ports" style="--i: 5"><span class="drawer__num">06</span>Ports<span class="drawer__arrow" aria-hidden="true">→</span></a>
+            <a href="#testimonials" style="--i: 6"><span class="drawer__num">07</span>Testimonials<span class="drawer__arrow" aria-hidden="true">→</span></a>
+            <a href="#branches" style="--i: 7"><span class="drawer__num">08</span>Branches<span class="drawer__arrow" aria-hidden="true">→</span></a>
+            <a href="#insights" style="--i: 8"><span class="drawer__num">09</span>Insights<span class="drawer__arrow" aria-hidden="true">→</span></a>
+            <a href="#contact" style="--i: 9"><span class="drawer__num">10</span>Contact<span class="drawer__arrow" aria-hidden="true">→</span></a>
+        </nav>
+        <div class="drawer__foot">
+          <a href="mailto:enquiry@nereussubsea.com">enquiry@nereussubsea.com</a>
+          <a href="tel:+971507009806">UAE (+971) 507009806</a>
+          <a href="tel:+6569707623">Singapore (+65) 69707623</a>
+          <a href="tel:+302109652707">Greece (+30) 210 965 2707</a>
+        </div>
+      </aside>
+    </div>
+
+    <main id="main">
+      <!-- HERO: brand film plays once and holds on its last frame (logo + the three hubs), which is the hero's
+           content. Replays on every page load. Poster/end still and HEVC/H.264 choice in main.js. -->
+      <section class="hero" id="top" aria-labelledby="heroTitle">
+        <h1 class="sr-only" id="heroTitle">
+          Nereus Subsea — underwater ship maintenance with diver teams in the UAE, Singapore and Greece
+        </h1>
+        <div class="hero__media">
+          <div class="hero__frame">
+            <!-- Stage: zooms into an island when one is opened (hero-spots.js); the frame keeps the scroll push-in -->
+            <div class="hero__stage" id="heroStage">
+              <img
+                class="hero__poster"
+                id="heroPoster"
+                src="/media/hero-brand-start.jpg"
+                alt=""
+                aria-hidden="true"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <video
+                class="hero__video"
+                id="heroVideo"
+                aria-hidden="true"
+                muted
+                playsinline
+                preload="none"
+                data-src="/media/hero-brand.mp4"
+                data-src-hevc="/media/hero-brand.hevc.mp4"
+                data-end-poster="/media/hero-islands-1600.jpg"
+                data-end-srcset="/media/hero-islands-1600.webp 1600w, /media/hero-islands-2752.webp 2752w"
+              ></video>
+              <!-- Island hotspots, traced on the 2752×1536 island artwork. "xMidYMin slice" crops exactly like the
+                   image's object-fit: cover + object-position: 50% 0%, so the shapes stay on their islands. -->
+              <svg class="hero__spots" id="heroSpots" viewBox="0 0 2752 1536" preserveAspectRatio="xMidYMin slice"></svg>
+            </div>
+          </div>
+        </div>
+        <!-- Island card: filled from hero-spots.js when an island is opened -->
+        <aside class="spot-card" id="heroCard" tabindex="-1" aria-labelledby="heroCardTitle">
+          <button class="spot-card__close" type="button" aria-label="Close island details">×</button>
+          <p class="eyebrow spot-card__eyebrow"></p>
+          <h2 class="spot-card__title" id="heroCardTitle"></h2>
+          <p class="spot-card__text"></p>
+          <ul class="spot-card__facts"></ul>
+          <a class="spot-card__link" href="#ports">View on the ports map <span aria-hidden="true">→</span></a>
+        </aside>
+        <div class="hero__floor" aria-hidden="true"></div>
+        <!-- Plunge: a wave-edged waterline rises over the footage on scroll, ending in the About section's water colour -->
+        <div class="hero__plunge" aria-hidden="true">
+          <svg class="hero__surface" viewBox="0 0 2880 90" preserveAspectRatio="none">
+            <path class="hero__surface-back" d="M0 50 C240 20 480 20 720 50 S1200 80 1440 50 S1920 20 2160 50 S2640 80 2880 50" />
+            <path class="hero__surface-front" d="M0 60 C360 36 360 36 720 60 S1080 84 1440 60 S1800 36 2160 60 S2520 84 2880 60 V90 H0Z" />
+          </svg>
+          <div class="hero__water"><div class="hero__bubbles"><i style="--x:8%;--s:5px;--d:0s;--t:7s"></i><i style="--x:19%;--s:9px;--d:2.4s;--t:9s"></i><i style="--x:33%;--s:4px;--d:4.1s;--t:6s"></i><i style="--x:47%;--s:7px;--d:1.1s;--t:8s"></i><i style="--x:58%;--s:11px;--d:3.3s;--t:10s"></i><i style="--x:71%;--s:5px;--d:0.4s;--t:7s"></i><i style="--x:84%;--s:8px;--d:2.9s;--t:9s"></i><i style="--x:93%;--s:4px;--d:5.2s;--t:6s"></i></div></div>
+        </div>
+      </section>
+
+      <!-- ABOUT / SKIP THE BROKER: scroll story over underwater footage -->
+      <section class="dive" id="about" aria-labelledby="diveTitle">
+        <div class="dive__stage">
+          <div class="dive__window">
+            <div class="dive__ambient is-active" data-img="/media/hull-cleaning-diver.jpg" aria-hidden="true"></div>
+            <div class="dive__ambient" data-img="/media/divers-rov.jpg" aria-hidden="true"></div>
+            <div class="dive__ambient" data-img="/media/hull-inspection.jpg" aria-hidden="true"></div>
+            <div class="dive__rays" aria-hidden="true"></div>
+            <div class="dive__frame">
+              <video
+                class="dive__video is-active"
+                data-step-video="0"
+                muted
+                loop
+                playsinline
+                preload="none"
+                data-poster="/media/hull-cleaning-diver.jpg"
+                data-src="/media/hull-cleaning-diver.mp4"
+                aria-hidden="true"
+              ></video>
+              <video
+                class="dive__video"
+                data-step-video="2"
+                muted
+                loop
+                playsinline
+                preload="none"
+                data-poster="/media/hull-inspection.jpg"
+                data-src="/media/hull-inspection.mp4"
+                aria-hidden="true"
+              ></video>
+            </div>
+            <div class="dive__frame dive__frame--portrait">
+              <video
+                class="dive__video"
+                data-step-video="1"
+                muted
+                loop
+                playsinline
+                preload="none"
+                data-poster="/media/divers-rov.jpg"
+                data-src="/media/divers-rov.mp4"
+                aria-hidden="true"
+              ></video>
+            </div>
+            <div class="dive__shade" aria-hidden="true"></div>
+            <div class="dive__caustics" aria-hidden="true"></div>
+            <div class="dive__bubbles" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+
+          <div class="dive__surface" aria-hidden="true"></div>
+          <div class="dive__seam" aria-hidden="true"></div>
+
+          <div class="dive__intro">
+            <p class="eyebrow">About Nereus Subsea · Est. 2016</p>
+            <h2 id="diveTitle">Physical Underwater Service Provider</h2>
+            <p class="dive__tagline">Skip the Broker. Deal with the Doers.</p>
+            <p class="dive__lead">
+              Nereus Subsea provides professional underwater services directly through our operational capabilities
+              and technical expertise. From underwater inspections and hull cleaning to repair and ROV operations, we
+              work directly with vessel owners, operators, ship managers and maritime stakeholders to plan and execute
+              underwater requirements.
+            </p>
+            <ul class="dive__facts" aria-label="Company at a glance">
+              <li><b>2016</b><span>Founded in the UAE</span></li>
+              <li><b>3</b><span>Offices · UAE, Singapore, Greece</span></li>
+              <li><b>24/7</b><span>Diver teams on call</span></li>
+            </ul>
+          </div>
+
+          <div class="dive__steps">
+            <article class="step" data-step="0">
+              <p class="step__num">01 · Direct Service</p>
+              <h3>Direct Service</h3>
+              <p>Deal directly with the company responsible for delivering the underwater service.</p>
+              <p class="step__note">
+                Our own diver teams work from offices in the UAE, Singapore and Greece — no middle layer between your
+                vessel and the people in the water.
+              </p>
+            </article>
+            <article class="step" data-step="1">
+              <p class="step__num">02 · Technical Expertise</p>
+              <h3>Technical Expertise</h3>
+              <p>Access to experienced underwater service professionals and specialised operational capabilities.</p>
+              <p class="step__note">
+                Engineering, diving and project-management specialists — backed by our own ROV, cleaning and
+                inspection equipment.
+              </p>
+            </article>
+            <article class="step" data-step="2">
+              <p class="step__num">03 · Direct Accountability</p>
+              <h3>Direct Accountability</h3>
+              <p>A clear line of responsibility from service planning and coordination through to execution and reporting.</p>
+              <p class="step__pledge">One direct relationship. One accountable service provider.</p>
+              <a class="btn" href="#contact" data-enquire>Discuss your vessel</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES: pinned slide sequence on desktop (motion.js), stacked list otherwise -->
+      <section data-dive class="services" id="services" aria-labelledby="servicesTitle">
+        <header class="services__head wrap">
+          <p class="eyebrow">Our services</p>
+          <h2 id="servicesTitle" data-split>Every underwater job. One accountable team.</h2>
+          <p class="services__intro" data-lines>
+            From inspections and hull cleaning to repair, salvage and ROV operations — eight service lines, each
+            planned and executed directly by Nereus Subsea.
+          </p>
+        </header>
+
+        <div class="services__stage">
+          <article class="svc">
+            <figure class="svc__media">
+              <img src="/media/services/maintenance.webp" alt="Diver working beneath a vessel" width="960" height="1469" loading="lazy" decoding="async" />
+            </figure>
+            <div class="svc__text">
+              <h3 class="svc__eyebrow">01 — Underwater Maintenance</h3>
+              <p class="svc__lead">
+                Keeping a vessel healthy below the waterline protects performance and prevents costly damage — our
+                divers keep ships in optimal condition for longer.
+              </p>
+              <ul class="svc__list">
+                <li><a href="/underwater-hull-cleaning/">Hull cleaning</a></li>
+                <li>Propeller polishing</li>
+                <li>Rope guard maintenance</li>
+                <li>Anode replacement</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="svc">
+            <figure class="svc__media">
+              <img src="/media/services/repair.webp" alt="Welder repairing a ship's propeller" width="720" height="1080" loading="lazy" decoding="async" />
+            </figure>
+            <div class="svc__text">
+              <h3 class="svc__eyebrow">02 — Underwater Repair</h3>
+              <p class="svc__lead">
+                Many repairs are faster and more cost-effective in-water than in dry dock. Experienced commercial
+                divers deliver dependable repairs that keep vessels trading.
+              </p>
+              <ul class="svc__list">
+                <li>In-water steel repairs</li>
+                <li>Underwater blanking</li>
+                <li>Propeller &amp; thruster works</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="svc">
+            <figure class="svc__media">
+              <img src="/media/services/inspection.webp" alt="Diver filming beneath a hull" width="960" height="539" loading="lazy" decoding="async" />
+            </figure>
+            <div class="svc__text">
+              <h3 class="svc__eyebrow">03 — Survey &amp; Inspection</h3>
+              <p class="svc__lead">
+                Frequent, accurate surveys keep everything in order — every finding documented on camera for owners,
+                class societies and insurers.
+              </p>
+              <ul class="svc__list">
+                <li>CCTV &amp; hull coating</li>
+                <li>UWILD / IWS</li>
+                <li>Sea chest internal</li>
+                <li>Sale &amp; purchase</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="svc">
+            <figure class="svc__media">
+              <img src="/media/services/salvage.webp" alt="Diver exploring a shipwreck" width="960" height="640" loading="lazy" decoding="async" />
+            </figure>
+            <div class="svc__text">
+              <h3 class="svc__eyebrow">04 — Salvage &amp; Recovery</h3>
+              <p class="svc__lead">
+                Whatever trouble a vessel faces, our commercial divers respond with practical, effective salvage and
+                recovery solutions.
+              </p>
+              <ul class="svc__list">
+                <li>Anchor &amp; chain recovery</li>
+                <li>Sea-bed scanning</li>
+                <li>Shipwreck salvage</li>
+                <li>Buoy maintenance</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="svc">
+            <figure class="svc__media">
+              <img src="/media/services/specialist.webp" alt="Ship stern with propeller and rudder" width="720" height="960" loading="lazy" decoding="async" />
+            </figure>
+            <div class="svc__text">
+              <h3 class="svc__eyebrow">05 — Specialist Services</h3>
+              <p class="svc__lead">
+                Complex problems need specialist answers. We identify and resolve issues seamlessly — stern tube seal
+                repair is one of our key specialities.
+              </p>
+              <ul class="svc__list">
+                <li>Stern tube seal repair</li>
+                <li>Specialist diagnostics</li>
+                <li>Custom solutions</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="svc">
+            <figure class="svc__media">
+              <img src="/media/services/fleet.webp" alt="Loaded container ship at sea" width="960" height="640" loading="lazy" decoding="async" />
+            </figure>
+            <div class="svc__text">
+              <h3 class="svc__eyebrow">06 — Fleet Performance Contracts</h3>
+              <p class="svc__lead">
+                One competitive contract keeps your whole fleet performing — timely cleaning saves fuel, cuts emissions
+                and stops invasive species hitching a ride.
+              </p>
+              <ul class="svc__list">
+                <li>Planned cleaning &amp; inspection</li>
+                <li>Dedicated fleet manager</li>
+                <li>Fleet-wide reporting</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="svc">
+            <figure class="svc__media">
+              <img src="/media/services/rov.jpg" alt="Divers and an ROV working underwater" width="496" height="744" loading="lazy" decoding="async" />
+            </figure>
+            <div class="svc__text">
+              <h3 class="svc__eyebrow">07 — Underwater ROV</h3>
+              <p class="svc__lead">
+                From our Singapore base, the Deep Trekker Revolution ROV delivers safer, faster and more precise hull
+                and propeller inspections.
+              </p>
+              <ul class="svc__list">
+                <li>4K rotating camera</li>
+                <li>Laser scaler &amp; grabber arm</li>
+                <li>305 m depth rating</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="svc">
+            <figure class="svc__media">
+              <img src="/media/services/agency.webp" alt="Container ship berthed at a busy port" width="960" height="640" loading="lazy" decoding="async" />
+            </figure>
+            <div class="svc__text">
+              <h3 class="svc__eyebrow">08 — Ship Agency · UAE &amp; Oman</h3>
+              <p class="svc__lead">
+                Full-service port agency at Jebel Ali, Fujairah, Sohar, Duqm and more — reducing turnaround from
+                arrival to departure.
+              </p>
+              <ul class="svc__list">
+                <li>Clearance &amp; coordination</li>
+                <li>Crew change support</li>
+                <li>Bunkering &amp; provisioning</li>
+              </ul>
+            </div>
+          </article>
+
+          <div class="services__progress" aria-hidden="true">
+            <i><b id="svcBar"></b></i>
+            <span id="svcIndex">01</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS: expanding panel gallery; auto-advances while in view, opens on hover/click/keys (main.js) -->
+      <section data-dive class="certs" id="certifications" aria-labelledby="certsTitle">
+        <div class="wrap">
+          <div class="certs__head">
+            <div>
+              <p class="eyebrow">Class approvals</p>
+              <h2 id="certsTitle" data-split>Approved by nine class societies.</h2>
+            </div>
+            <p class="certs__intro" data-lines>
+              Our Singapore and UAE operations are approved service suppliers for the world's major classification
+              societies — all nine are IACS members. Open a society to download its certificate.
+            </p>
+          </div>
+
+          <ol class="certs__panels" id="certsPanels">
+            <li class="cpanel is-open">
+              <button class="cpanel__tab" type="button" id="cpt-0" aria-controls="cpb-0" aria-expanded="true">
+                <span class="cpanel__num">01</span>
+                <img class="cpanel__mono" src="/media/certs/mono/dnv.png" alt="" width="300" height="215" loading="lazy" decoding="async" />
+                <span class="cpanel__label">DNV</span>
+              </button>
+              <div class="cpanel__body" id="cpb-0" role="region" aria-labelledby="cpt-0">
+                <div class="cpanel__plate"><img src="/media/certs/dnv.webp" alt="DNV logo" width="300" height="215" loading="lazy" decoding="async" /></div>
+                <div class="cpanel__text">
+                  <p class="cpanel__tag">Approved service supplier</p>
+                  <h3>DNV</h3>
+                  <p class="cpanel__full">Det Norske Veritas · Norway</p>
+                  <p class="cert__links">
+                    <a href="https://www.nereussubsea.com/assets/certificates/new-certificates/DNV_class_certificate_29-03-26.pdf" target="_blank" rel="noopener" class="cert__pill">Singapore<span class="sr-only"> DNV certificate (PDF)</span></a>
+                    <a href="https://www.nereussubsea.com/assets/certificates/dnv_uae.pdf" target="_blank" rel="noopener" class="cert__pill">UAE<span class="sr-only"> DNV certificate (PDF)</span></a>
+                  </p>
+                </div>
+              </div>
+              <i class="cpanel__progress" aria-hidden="true"></i>
+            </li>
+            <li class="cpanel">
+              <button class="cpanel__tab" type="button" id="cpt-1" aria-controls="cpb-1" aria-expanded="false">
+                <span class="cpanel__num">02</span>
+                <img class="cpanel__mono" src="/media/certs/mono/abs.png" alt="" width="300" height="215" loading="lazy" decoding="async" />
+                <span class="cpanel__label">ABS</span>
+              </button>
+              <div class="cpanel__body" id="cpb-1" role="region" aria-labelledby="cpt-1" inert>
+                <div class="cpanel__plate"><img src="/media/certs/abs.webp" alt="ABS logo" width="300" height="215" loading="lazy" decoding="async" /></div>
+                <div class="cpanel__text">
+                  <p class="cpanel__tag">Approved service supplier</p>
+                  <h3>ABS</h3>
+                  <p class="cpanel__full">American Bureau of Shipping · USA</p>
+                  <p class="cert__links">
+                    <a href="https://www.nereussubsea.com/assets/certificates/new-certificates/ABS_Certificate_Valid%20_60526.pdf" target="_blank" rel="noopener" class="cert__pill">Singapore<span class="sr-only"> ABS certificate (PDF)</span></a>
+                    <a href="https://www.nereussubsea.com/assets/certificates/ABS-UAE.pdf" target="_blank" rel="noopener" class="cert__pill">UAE<span class="sr-only"> ABS certificate (PDF)</span></a>
+                  </p>
+                </div>
+              </div>
+              <i class="cpanel__progress" aria-hidden="true"></i>
+            </li>
+            <li class="cpanel">
+              <button class="cpanel__tab" type="button" id="cpt-2" aria-controls="cpb-2" aria-expanded="false">
+                <span class="cpanel__num">03</span>
+                <img class="cpanel__mono" src="/media/certs/mono/lr.png" alt="" width="300" height="215" loading="lazy" decoding="async" />
+                <span class="cpanel__label">Lloyd's Register</span>
+              </button>
+              <div class="cpanel__body" id="cpb-2" role="region" aria-labelledby="cpt-2" inert>
+                <div class="cpanel__plate"><img src="/media/certs/lr.webp" alt="Lloyd's Register logo" width="300" height="215" loading="lazy" decoding="async" /></div>
+                <div class="cpanel__text">
+                  <p class="cpanel__tag">Approved service supplier</p>
+                  <h3>Lloyd's Register</h3>
+                  <p class="cpanel__full">Lloyd's Register · United Kingdom</p>
+                  <p class="cert__links">
+                    <a href="https://www.nereussubsea.com/assets/certificates/new-certificates/LR_Class_New_Certificate_30-3-26.pdf" target="_blank" rel="noopener" class="cert__pill">Singapore<span class="sr-only"> Lloyd's Register certificate (PDF)</span></a>
+                    <a href="https://www.nereussubsea.com/assets/certificates/LR-UAE.pdf" target="_blank" rel="noopener" class="cert__pill">UAE<span class="sr-only"> Lloyd's Register certificate (PDF)</span></a>
+                  </p>
+                </div>
+              </div>
+              <i class="cpanel__progress" aria-hidden="true"></i>
+            </li>
+            <li class="cpanel">
+              <button class="cpanel__tab" type="button" id="cpt-3" aria-controls="cpb-3" aria-expanded="false">
+                <span class="cpanel__num">04</span>
+                <img class="cpanel__mono" src="/media/certs/mono/bureau.png" alt="" width="300" height="215" loading="lazy" decoding="async" />
+                <span class="cpanel__label">Bureau Veritas</span>
+              </button>
+              <div class="cpanel__body" id="cpb-3" role="region" aria-labelledby="cpt-3" inert>
+                <div class="cpanel__plate"><img src="/media/certs/bureau.webp" alt="Bureau Veritas logo" width="300" height="215" loading="lazy" decoding="async" /></div>
+                <div class="cpanel__text">
+                  <p class="cpanel__tag">Approved service supplier</p>
+                  <h3>Bureau Veritas</h3>
+                  <p class="cpanel__full">Bureau Veritas · France</p>
+                  <p class="cert__links">
+                    <a href="https://www.nereussubsea.com/assets/certificates/new-certificates/BV_Attestation_Valid_01052026.pdf" target="_blank" rel="noopener" class="cert__pill">Singapore<span class="sr-only"> Bureau Veritas certificate (PDF)</span></a>
+                    <a href="https://www.nereussubsea.com/assets/certificates/bureau-veritas_uae.pdf" target="_blank" rel="noopener" class="cert__pill">UAE<span class="sr-only"> Bureau Veritas certificate (PDF)</span></a>
+                  </p>
+                </div>
+              </div>
+              <i class="cpanel__progress" aria-hidden="true"></i>
+            </li>
+            <li class="cpanel">
+              <button class="cpanel__tab" type="button" id="cpt-4" aria-controls="cpb-4" aria-expanded="false">
+                <span class="cpanel__num">05</span>
+                <img class="cpanel__mono" src="/media/certs/mono/rina.png" alt="" width="300" height="215" loading="lazy" decoding="async" />
+                <span class="cpanel__label">RINA</span>
+              </button>
+              <div class="cpanel__body" id="cpb-4" role="region" aria-labelledby="cpt-4" inert>
+                <div class="cpanel__plate"><img src="/media/certs/rina.webp" alt="RINA logo" width="300" height="215" loading="lazy" decoding="async" /></div>
+                <div class="cpanel__text">
+                  <p class="cpanel__tag">Approved service supplier</p>
+                  <h3>RINA</h3>
+                  <p class="cpanel__full">Registro Italiano Navale · Italy</p>
+                  <p class="cert__links">
+                    <a href="https://www.nereussubsea.com/assets/certificates/new-certificates/RINA_Certificate_Valid_16_Oct%20_026.pdf" target="_blank" rel="noopener" class="cert__pill">Singapore<span class="sr-only"> RINA certificate (PDF)</span></a>
+                    <a href="https://www.nereussubsea.com/assets/certificates/RINA-UAE.pdf" target="_blank" rel="noopener" class="cert__pill">UAE<span class="sr-only"> RINA certificate (PDF)</span></a>
+                  </p>
+                </div>
+              </div>
+              <i class="cpanel__progress" aria-hidden="true"></i>
+            </li>
+            <li class="cpanel">
+              <button class="cpanel__tab" type="button" id="cpt-5" aria-controls="cpb-5" aria-expanded="false">
+                <span class="cpanel__num">06</span>
+                <img class="cpanel__mono" src="/media/certs/mono/classnk.png" alt="" width="300" height="215" loading="lazy" decoding="async" />
+                <span class="cpanel__label">ClassNK</span>
+              </button>
+              <div class="cpanel__body" id="cpb-5" role="region" aria-labelledby="cpt-5" inert>
+                <div class="cpanel__plate"><img src="/media/certs/classnk.webp" alt="ClassNK logo" width="300" height="215" loading="lazy" decoding="async" /></div>
+                <div class="cpanel__text">
+                  <p class="cpanel__tag">Approved service supplier</p>
+                  <h3>ClassNK</h3>
+                  <p class="cpanel__full">Nippon Kaiji Kyokai · Japan</p>
+                  <p class="cert__links">
+                    <a href="https://www.nereussubsea.com/assets/certificates/new-certificates/NKK_Certificate_Valid10052025.pdf" target="_blank" rel="noopener" class="cert__pill">Singapore<span class="sr-only"> ClassNK certificate (PDF)</span></a>
+                    <a href="https://www.nereussubsea.com/assets/certificates/new-certificates/NKK_Certificate_uae.pdf" target="_blank" rel="noopener" class="cert__pill">UAE<span class="sr-only"> ClassNK certificate (PDF)</span></a>
+                  </p>
+                </div>
+              </div>
+              <i class="cpanel__progress" aria-hidden="true"></i>
+            </li>
+            <li class="cpanel">
+              <button class="cpanel__tab" type="button" id="cpt-6" aria-controls="cpb-6" aria-expanded="false">
+                <span class="cpanel__num">07</span>
+                <img class="cpanel__mono" src="/media/certs/mono/ccs.png" alt="" width="300" height="215" loading="lazy" decoding="async" />
+                <span class="cpanel__label">CCS</span>
+              </button>
+              <div class="cpanel__body" id="cpb-6" role="region" aria-labelledby="cpt-6" inert>
+                <div class="cpanel__plate"><img src="/media/certs/ccs.webp" alt="China Classification Society logo" width="300" height="215" loading="lazy" decoding="async" /></div>
+                <div class="cpanel__text">
+                  <p class="cpanel__tag">Approved service supplier</p>
+                  <h3>CCS</h3>
+                  <p class="cpanel__full">China Classification Society · China</p>
+                  <p class="cert__links">
+                    <a href="https://www.nereussubsea.com/assets/certificates/new-certificates/CCS_Certificate_Valid_9_June_2026.pdf" target="_blank" rel="noopener" class="cert__pill">Singapore<span class="sr-only"> CCS certificate (PDF)</span></a>
+                    <a href="https://www.nereussubsea.com/assets/certificates/new-certificates/CCS_Certificate_uae.pdf" target="_blank" rel="noopener" class="cert__pill">UAE<span class="sr-only"> CCS certificate (PDF)</span></a>
+                  </p>
+                </div>
+              </div>
+              <i class="cpanel__progress" aria-hidden="true"></i>
+            </li>
+            <li class="cpanel">
+              <button class="cpanel__tab" type="button" id="cpt-7" aria-controls="cpb-7" aria-expanded="false">
+                <span class="cpanel__num">08</span>
+                <img class="cpanel__mono" src="/media/certs/mono/irs.png" alt="" width="300" height="215" loading="lazy" decoding="async" />
+                <span class="cpanel__label">IRS</span>
+              </button>
+              <div class="cpanel__body" id="cpb-7" role="region" aria-labelledby="cpt-7" inert>
+                <div class="cpanel__plate"><img src="/media/certs/irs.webp" alt="Indian Register of Shipping logo" width="300" height="215" loading="lazy" decoding="async" /></div>
+                <div class="cpanel__text">
+                  <p class="cpanel__tag">Approved service supplier</p>
+                  <h3>IRS</h3>
+                  <p class="cpanel__full">Indian Register of Shipping · India</p>
+                  <p class="cert__links">
+                    <a href="https://www.nereussubsea.com/assets/certificates/new-certificates/IRS_Certificate_Valid.pdf" target="_blank" rel="noopener" class="cert__pill">Singapore<span class="sr-only"> IRS certificate (PDF)</span></a>
+                    <a href="https://www.nereussubsea.com/assets/certificates/IRS-UAE.pdf" target="_blank" rel="noopener" class="cert__pill">UAE<span class="sr-only"> IRS certificate (PDF)</span></a>
+                  </p>
+                </div>
+              </div>
+              <i class="cpanel__progress" aria-hidden="true"></i>
+            </li>
+            <li class="cpanel">
+              <button class="cpanel__tab" type="button" id="cpt-8" aria-controls="cpb-8" aria-expanded="false">
+                <span class="cpanel__num">09</span>
+                <img class="cpanel__mono" src="/media/certs/mono/kr.png" alt="" width="300" height="215" loading="lazy" decoding="async" />
+                <span class="cpanel__label">KR</span>
+              </button>
+              <div class="cpanel__body" id="cpb-8" role="region" aria-labelledby="cpt-8" inert>
+                <div class="cpanel__plate"><img src="/media/certs/kr.webp" alt="Korean Register logo" width="300" height="215" loading="lazy" decoding="async" /></div>
+                <div class="cpanel__text">
+                  <p class="cpanel__tag">Approved service supplier</p>
+                  <h3>KR</h3>
+                  <p class="cpanel__full">Korean Register · South Korea</p>
+                  <p class="cert__links">
+                    <a href="https://www.nereussubsea.com/assets/certificates/new-certificates/KR_Class_Exp_29082025.PDF" target="_blank" rel="noopener" class="cert__pill">Singapore<span class="sr-only"> KR certificate (PDF)</span></a>
+                    <a href="https://www.nereussubsea.com/assets/certificates/KR-UAE.pdf" target="_blank" rel="noopener" class="cert__pill">UAE<span class="sr-only"> KR certificate (PDF)</span></a>
+                  </p>
+                </div>
+              </div>
+              <i class="cpanel__progress" aria-hidden="true"></i>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PORTS: "What's around" — serif place list + live tilted map (ports.js builds list and pins) -->
+      <section data-dive class="ports" id="ports" aria-labelledby="portsTitle">
+        <div class="ports__inner">
+          <div class="ports__panel">
+            <p class="eyebrow">Ports covered</p>
+            <h2 id="portsTitle" class="ports__title" data-split>34 ports. One standard of service.</h2>
+
+            <div class="ports__list" id="portsList" aria-label="Choose a port"></div>
+
+            <div class="ports__controls">
+              <button class="ports__arrow" id="portPrev" type="button" aria-label="Previous port">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg>
+              </button>
+              <button class="ports__arrow" id="portNext" type="button" aria-label="Next port">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
+              </button>
+              <span class="ports__count"><b id="portIndex">02</b> / 34</span>
+            </div>
+
+            <div class="port-detail" id="portCard" aria-live="polite">
+              <p class="port-detail__name">
+                <img id="portFlag" src="/media/flags/ae.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                <span id="portName">UAE</span>
+              </p>
+              <ul class="port-detail__facts">
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 8h10M5 14a7 7 0 0 0 14 0M12 3a2 2 0 1 0 0 .01" /></svg>
+                  <span><small>Primary port</small><b id="portPrimary">Fujairah · Jebel Ali</b></span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z" /></svg>
+                  <span><small>Mobilisation</small><b id="portMob">Same day</b></span>
+                </li>
+              </ul>
+              <p class="port-detail__text" id="portText">
+                Home port of our UAE office — diver teams and equipment are based here, on call 24/7.
+              </p>
+              <ul class="chips port-detail__services" id="portServices"></ul>
+            </div>
+          </div>
+
+          <div class="ports__stage">
+          <div class="ports__map" aria-hidden="true">
+            <div class="ports__plane" id="portsPlane">
+              <svg class="ports__svg" preserveAspectRatio="none">
+                <path class="ports__land" />
+                <path class="ports__route" id="portsRoute" pathLength="1" />
+                <path class="ports__route-flow" id="portsRouteFlow" pathLength="100" />
+                <circle class="ports__wake" r="2.0" style="--o: 0.45">
+                  <animateMotion dur="5s" begin="0.1s" repeatCount="indefinite" rotate="auto"><mpath href="#portsRoute" /></animateMotion>
+                </circle>
+                <circle class="ports__wake" r="1.6" style="--o: 0.3">
+                  <animateMotion dur="5s" begin="0.2s" repeatCount="indefinite" rotate="auto"><mpath href="#portsRoute" /></animateMotion>
+                </circle>
+                <circle class="ports__wake" r="1.2" style="--o: 0.18">
+                  <animateMotion dur="5s" begin="0.3s" repeatCount="indefinite" rotate="auto"><mpath href="#portsRoute" /></animateMotion>
+                </circle>
+                <circle class="ports__ship" r="2.4">
+                  <animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#portsRoute" /></animateMotion>
+                </circle>
+              </svg>
+              <div class="ports__ground" id="portsGround"></div>
+            </div>
+            <div class="ports__pins" id="portsPins"></div>
+          </div>
+          <div class="ports__mapnav">
+            <button class="ports__mapbtn" id="mapPrev" type="button" aria-label="Previous port on map">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <span class="ports__mapname" id="mapPortName">UAE</span>
+            <button class="ports__mapbtn" id="mapNext" type="button" aria-label="Next port on map">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS: pinned horizontal track on desktop (motion.js), swipe row otherwise -->
+      <section data-dive class="voices" id="testimonials" aria-labelledby="voicesTitle">
+        <div class="voices__stage">
+          <header class="voices__head wrap">
+            <div>
+              <p class="eyebrow">Client testimonials</p>
+              <h2 id="voicesTitle" data-split>Heard from the bridge.</h2>
+            </div>
+            <div class="voices__progress" aria-hidden="true">
+              <p><span id="voicesIndex">01</span> / 08</p>
+              <i><b id="voicesBar"></b></i>
+            </div>
+          </header>
+
+          <div class="voices__viewport">
+            <ul class="voices__track" id="voicesTrack">
+              <li class="quote">
+                <blockquote>
+                  <p>We thank Nereus Subsea once again for the underwater cleaning of our vessel Diavolezza in Singapore. The improvement in her speed is remarkable — visible even from satellite! Excellent work by a highly professional team.</p>
+                  <footer><strong>Capt. Goran Predovan</strong><span>Operations &amp; Compliance Manager · Suisse–Atlantique</span></footer>
+                </blockquote>
+              </li>
+              <li class="quote">
+                <blockquote>
+                  <p>It was magnificent working with you all. All team members were exceedingly assisting and very prompt in reporting / updating. … Finally, job was done in wee amount of time …</p>
+                  <footer><strong>Captain Sudipta Mukherjee</strong><span>Head of Operations · Eurobulk (Far East) Ltd Inc</span></footer>
+                </blockquote>
+              </li>
+              <li class="quote">
+                <blockquote>
+                  <p>The underwater service for MV Aqua Pearl was arranged on short notice, and Nereus Subsea really came through. … They handled everything smoothly, making the process easy and stress-free.</p>
+                  <footer><strong>Binshad Basheer</strong><span>Service Manager · Sea Safe Marine</span></footer>
+                </blockquote>
+              </li>
+              <li class="quote">
+                <blockquote>
+                  <p>We sincerely appreciate the excellent job carried out by your team and the cost efficiency delivered. Please extend our gratitude to the front-line teams, including the divers and associated personnel.</p>
+                  <footer><strong>Harpreet Lehal</strong><span>Senior Technical Superintendent · Bernhard Schulte Shipmanagement, Singapore</span></footer>
+                </blockquote>
+              </li>
+              <li class="quote">
+                <blockquote>
+                  <p>Nereus Subsea did an excellent job for us. They clearly understood what we needed, kept us updated throughout, and made sure everything was done safely and with good quality. The whole project went smoothly and even better than we expected.</p>
+                  <footer><strong>Captain Mihail Cristea</strong><span>Master · Hafnia Expedite</span></footer>
+                </blockquote>
+              </li>
+              <li class="quote">
+                <blockquote>
+                  <p>We are very satisfied with the quality of works, professionalism and prompt response to all enquires. Nereus combines high quality standards at good price and work hard to meet client’s needs.</p>
+                  <footer><strong>Manos Lignos</strong><span>Repairs Dept. · Dynacom Tankers Management, Greece</span></footer>
+                </blockquote>
+              </li>
+              <li class="quote">
+                <blockquote>
+                  <p>From our experience, Nereus Subsea responds promptly, very helpful and extremely reliable company. We have no hesitation to recommend them to other shipping companies for diving jobs.</p>
+                  <footer><strong>Aydın Karahan</strong><span>Technical Dept. · Pasifik Ship Management, Turkey</span></footer>
+                </blockquote>
+              </li>
+              <li class="quote">
+                <blockquote>
+                  <p>Nereus Subsea has been my preferred diving company since 2019. They maintain competitive pricing and consistently offer professional underwater services that exceed industry standards. Apart from good safety standards they are punctual.</p>
+                  <footer><strong>Capt. Abhay Charan</strong><span>Managing Director · Aaudaz Maritime, Singapore</span></footer>
+                </blockquote>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- BRANCH DETAILS -->
+      <section data-dive class="offices" id="branches" aria-labelledby="officesTitle">
+        <div class="wrap">
+          <p class="eyebrow">Where we are</p>
+          <h2 id="officesTitle" data-split>Three branches. Regional reach.</h2>
+          <div class="offices__grid">
+            <article class="office">
+              <span class="office__flag" aria-hidden="true">🇦🇪</span>
+              <h3>UAE</h3>
+              <p class="office__region">Arabian Gulf · Gulf of Oman · Red Sea</p>
+              <address>
+                FTS Building, Plot 9/A, Office 103,<br />Inside Port of Fujairah, PO Box 51159,<br />Fujairah,
+                UAE
+              </address>
+              <a href="tel:+971507009806">(+971) 507 009 806</a>
+            </article>
+            <article class="office">
+              <span class="office__flag" aria-hidden="true">🇸🇬</span>
+              <h3>Singapore</h3>
+              <p class="office__region">Southeast Asia · Far East</p>
+              <address>7 Soon Lee Street, #03-15 iSpace,<br />Singapore 627608</address>
+              <a href="tel:+6569707623">(+65) 6970 7623</a>
+            </article>
+            <article class="office">
+              <span class="office__flag" aria-hidden="true">🇬🇷</span>
+              <h3>Greece</h3>
+              <p class="office__region">Mediterranean · Black Sea</p>
+              <address>Solomou 16, 16674 Glyfada,<br />Athens, Greece</address>
+              <a href="tel:+302109652707">(+30) 210 965 2707</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSIGHTS: latest three blog posts; image wipes and title rises (motion.js) -->
+      <section data-dive class="insights" id="insights" aria-labelledby="insightsTitle">
+        <div class="wrap">
+          <header class="insights__head">
+            <div>
+              <p class="eyebrow">Insights</p>
+              <h2 id="insightsTitle" data-split>From the dive log.</h2>
+            </div>
+            <a class="insights__all" href="https://www.nereussubsea.com/blog/" target="_blank" rel="noopener">All articles <span aria-hidden="true">→</span></a>
+          </header>
+
+          <div class="insights__grid">
+            <article class="post">
+              <a class="post__link" href="https://www.nereussubsea.com/blog/common-thruster-problems-and-how-underwater-inspection-helps/" target="_blank" rel="noopener">
+                <figure class="post__media">
+                  <img src="/media/blog/thruster.jpg" alt="Diver servicing a ship's thruster propeller" width="400" height="400" loading="lazy" decoding="async" />
+                </figure>
+                <p class="post__meta"><span>Repair &amp; inspection</span><time datetime="2026-10-29">29 Oct 2026</time></p>
+                <h3>Common thruster problems and how underwater inspection helps</h3>
+                <p class="post__excerpt">Propeller damage, marine growth, debris and wear all cut thruster performance — regular inspection catches them early.</p>
+                <span class="post__cta" aria-hidden="true">Read article <i>→</i></span>
+              </a>
+            </article>
+            <article class="post">
+              <a class="post__link" href="https://www.nereussubsea.com/blog/how-underwater-blanking-supports-safer-vessel-maintenance/" target="_blank" rel="noopener">
+                <figure class="post__media">
+                  <img src="/media/blog/blanking.jpg" alt="Diver fitting a blanking plate to a ship's hull opening" width="400" height="400" loading="lazy" decoding="async" />
+                </figure>
+                <p class="post__meta"><span>Underwater repair</span><time datetime="2026-10-17">17 Oct 2026</time></p>
+                <h3>How underwater blanking supports safer vessel maintenance</h3>
+                <p class="post__excerpt">Blanking gives crews access to sea chests, valves and outlets for inspection or repair while the vessel stays afloat.</p>
+                <span class="post__cta" aria-hidden="true">Read article <i>→</i></span>
+              </a>
+            </article>
+            <article class="post">
+              <a class="post__link" href="https://www.nereussubsea.com/blog/environmental-considerations-of-hull-cleaning/" target="_blank" rel="noopener">
+                <figure class="post__media">
+                  <img src="/media/blog/hull-cleaning-environment.jpg" alt="Diver surfacing beside a fouled ship hull in port" width="400" height="400" loading="lazy" decoding="async" />
+                </figure>
+                <p class="post__meta"><span>Hull cleaning</span><time datetime="2026-09-29">29 Sep 2026</time></p>
+                <h3>What are the environmental considerations of hull cleaning?</h3>
+                <p class="post__excerpt">Biofouling builds up on every hull, raising fuel burn — and how it comes off has environmental consequences.</p>
+                <span class="post__cta" aria-hidden="true">Read article <i>→</i></span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER: underwater scene (surface waves, footage, bubbles) under the brand line; content mirrors nereussubsea.com -->
+    <footer class="footer">
+      <div class="footer__scene">
+        <div class="footer__media" aria-hidden="true">
+          <img class="footer__poster" src="/media/hull-inspection.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+          <video class="footer__video" id="footerVideo" muted loop playsinline preload="none" data-src="/media/hull-inspection.mp4"></video>
+          <div class="footer__rays"></div>
+          <div class="footer__bubbles"><i style="--x:6%;--s:6px;--d:0s;--t:9s"></i><i style="--x:14%;--s:10px;--d:3.2s;--t:12s"></i><i style="--x:23%;--s:5px;--d:6s;--t:8s"></i><i style="--x:31%;--s:8px;--d:1.4s;--t:11s"></i><i style="--x:44%;--s:4px;--d:4.6s;--t:7s"></i><i style="--x:52%;--s:12px;--d:2.2s;--t:13s"></i><i style="--x:61%;--s:6px;--d:7.1s;--t:9s"></i><i style="--x:70%;--s:9px;--d:0.6s;--t:10s"></i><i style="--x:78%;--s:5px;--d:5.3s;--t:8s"></i><i style="--x:86%;--s:11px;--d:3.8s;--t:12s"></i><i style="--x:93%;--s:6px;--d:1.9s;--t:9s"></i></div>
+        </div>
+        <svg class="footer__waves" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">
+          <path class="footer__wave footer__wave--back" d="M0 52 C240 22 480 22 720 52 S1200 82 1440 52 S1920 22 2160 52 S2640 82 2880 52 V0 H0Z" />
+          <path class="footer__wave footer__wave--mid" d="M0 40 C180 68 540 68 720 40 S1260 12 1440 40 S1980 68 2160 40 S2700 12 2880 40 V0 H0Z" />
+          <path class="footer__wave footer__wave--front" d="M0 26 C360 50 360 50 720 26 S1080 2 1440 26 S1800 50 2160 26 S2520 2 2880 26 V0 H0Z" />
+        </svg>
+        <div class="wrap footer__hero">
+          <p class="eyebrow">Nereus Subsea</p>
+          <p class="footer__slogan"><span>Skip the Broker.</span> <em>Deal with the Doers.</em></p>
+          <p class="footer__sub">Direct Service. Direct Expertise.</p>
+          <a class="btn" href="mailto:enquiry@nereussubsea.com?subject=Underwater%20maintenance%20enquiry">enquiry@nereussubsea.com</a>
+        </div>
+      </div>
+
+      <div class="wrap footer__grid">
+        <div class="footer__about">
+          <img src="/media/nereus-logo.webp" width="350" height="118" alt="Nereus Subsea" loading="lazy" />
+          <p class="footer__group">A BCM Group Company</p>
+        </div>
+
+        <nav class="footer__col" aria-labelledby="footLinks">
+          <h3 id="footLinks">Quick Links</h3>
+          <ul class="footer__links">
+            <li><a href="https://www.nereussubsea.com/our-story" target="_blank" rel="noopener">Company Overview</a></li>
+            <li><a href="https://www.nereussubsea.com/company-policy" target="_blank" rel="noopener">Company Policy</a></li>
+            <li><a href="https://www.nereussubsea.com/brushes" target="_blank" rel="noopener">Equipment</a></li>
+            <li><a href="https://www.nereussubsea.com/careers" target="_blank" rel="noopener">Careers</a></li>
+            <li><a href="https://www.nereussubsea.com/blog/" target="_blank" rel="noopener">Blog</a></li>
+            <li><a href="https://www.nereussubsea.com/newsletter" target="_blank" rel="noopener">Newsletter</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h3>Email Us</h3>
+          <a class="footer__email" href="mailto:enquiry@nereussubsea.com">enquiry@nereussubsea.com</a>
+          <h3>Connect Us</h3>
+          <ul class="footer__social">
+            <li><a href="https://sg.linkedin.com/company/nereus-subsea" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.facebook.com/NereusSubsea" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.youtube.com/channel/UC2x5OCeUImzJoG_v2relkOw" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.instagram.com/nereussubsea/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://x.com/nereussubsea" target="_blank" rel="noopener">X</a></li>
+            <li><a href="https://in.pinterest.com/nereussubsea/" target="_blank" rel="noopener">Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wrap" id="contact">
+        <h3 class="footer__label">Contact Us</h3>
+        <div class="footer__offices">
+          <address class="footer__office">
+            <p class="footer__office-head"><strong>UAE</strong></p>
+            <p>FTS building, Plot no 9/A, Office 103<br />Inside Port of Fujairah, PO Box 51159<br />Fujairah, United Arab Emirates</p>
+            <p class="footer__tel">
+              <span>Dubai</span><a href="tel:+971507009806">(+971) 507009806</a>
+              <span>Fujairah</span><a href="tel:+971507009806">(+971) 507009806</a>
+              <span></span><a href="tel:+97196061366">(+971) 96061366</a>
+            </p>
+          </address>
+          <address class="footer__office">
+            <p class="footer__office-head"><strong>Greece</strong></p>
+            <p>Solomou 16, 16674 Glyfada<br />Athens, Greece</p>
+            <p class="footer__tel">
+              <span>Phone</span><a href="tel:+302109652707">(+30) 210 965 2707</a>
+              <span>Mobile</span><a href="tel:+306940502298">(+30) 6940 502 298</a>
+              <span>Email</span><a href="mailto:enquiry@nereussubsea.com">enquiry@nereussubsea.com</a>
+            </p>
+          </address>
+          <address class="footer__office">
+            <p class="footer__office-head"><strong>Singapore</strong></p>
+            <p>7 Soon Lee Street, #03-15 Ispace<br />627608, Singapore</p>
+            <p class="footer__tel">
+              <span>Phone</span><a href="tel:+6569707623">(+65) 69707623</a>
+              <span></span><a href="tel:+6582016990">(+65) 82016990</a>
+            </p>
+          </address>
+        </div>
+      </div>
+
+      <div class="wrap footer__base">
+        <p>Copyright © <span id="year">2026</span> NEREUS SUBSEA PTE. LTD. All Rights Reserved</p>
+        <a class="footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+
+    <!-- OCEAN: fixed, click-through depth layer — sunlight caustics near the top, drifting particles, edge darkness
+         that grows with depth, cursor ripples (main.js). -->
+    <div class="ocean" aria-hidden="true">
+      <div class="ocean__light"></div>
+      <canvas class="ocean__snow" id="oceanSnow"></canvas>
+      <div class="ocean__dark"></div>
+    </div>
+    <!-- Water ripple used on the Services photos while one service hands off to the next (motion.js). -->
+    <svg class="sr-only" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="waterRipple" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence id="waterRippleNoise" type="fractalNoise" baseFrequency="0.005 0.014" numOctaves="2" seed="4" />
+        <feDisplacementMap id="waterRippleMap" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
+    <!-- ENQUIRY: same fields as the live nereussubsea.com form; opens with an ink-wash from the clicked button (main.js) -->
+    <dialog class="enquiry" id="enquiry" aria-labelledby="enquiryTitle">
+      <div class="enquiry__wash" aria-hidden="true"></div>
+      <div class="enquiry__panel">
+        <button class="enquiry__close" type="button" data-close aria-label="Close enquiry form"><span aria-hidden="true"></span></button>
+        <div class="enquiry__intro">
+          <p class="eyebrow"><span class="live-dot"></span>Available 24/7</p>
+          <h2 id="enquiryTitle">Enquire Now</h2>
+          <p>Share the vessel, port and ETA — the nearest branch responds with a plan.</p>
+          <ul class="enquiry__direct">
+            <li><span>Email</span><a href="mailto:enquiry@nereussubsea.com">enquiry@nereussubsea.com</a></li>
+            <li><span>UAE</span><a href="tel:+971507009806">(+971) 507009806</a></li>
+            <li><span>Singapore</span><a href="tel:+6569707623">(+65) 69707623</a></li>
+            <li><span>Greece</span><a href="tel:+302109652707">(+30) 210 965 2707</a></li>
+          </ul>
+        </div>
+        <form class="enquiry__form" id="enquiryForm" novalidate>
+          <div class="field"><label for="enqName">Name</label><input id="enqName" name="fullname" type="text" autocomplete="name" placeholder="Name" required /></div>
+          <div class="field"><label for="enqCompany">Company Name</label><input id="enqCompany" name="company" type="text" autocomplete="organization" placeholder="Company Name" required /></div>
+          <div class="field"><label for="enqPhone">Phone</label><input id="enqPhone" name="phone" type="tel" autocomplete="tel" placeholder="Phone" required /></div>
+          <div class="field"><label for="enqEmail">Email</label><input id="enqEmail" name="email" type="email" autocomplete="email" placeholder="Email" required /></div>
+          <div class="field field--wide">
+            <label for="enqService">Select Service</label>
+            <select id="enqService" name="interest" required>
+              <option value="" selected>Select Service</option>
+              <option value="Underwater Maintenance">Underwater Maintenance</option>
+              <option value="Underwater Repair">Underwater Repair</option>
+              <option value="Underwater Survey &amp; Inspection">Underwater Survey &amp; Inspection</option>
+              <option value="Salvage &amp; Recovery">Salvage &amp; Recovery</option>
+              <option value="Specialist Services">Specialist Services</option>
+              <option value="Fleet Performance Contract">Fleet Performance Contract</option>
+            </select>
+          </div>
+          <div class="field field--wide"><label for="enqMessage">Your Requirements</label><textarea id="enqMessage" name="message" rows="4" placeholder="Your Requirements"></textarea></div>
+          <div class="field field--wide enquiry__captcha">
+            <label for="enqAnswer">Quick check: <span id="enqSum">3 + 4</span> =</label>
+            <input id="enqAnswer" name="captcha" type="text" inputmode="numeric" placeholder="Answer" required />
+            <button type="button" class="enquiry__refresh" id="enqRefresh">Refresh</button>
+          </div>
+          <p class="enquiry__error" id="enqError" role="alert"></p>
+          <button class="btn enquiry__submit" type="submit">Submit</button>
+        </form>
+        <div class="enquiry__done" id="enquiryDone" hidden tabindex="-1">
+          <p class="eyebrow">Enquiry ready</p>
+          <h3>Thank you — we'll be in touch.</h3>
+          <p>Your email app has opened with the enquiry filled in. Press send and the nearest branch will reply.</p>
+          <button class="btn btn--ghost" type="button" data-close>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
