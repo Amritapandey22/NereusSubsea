@@ -1,0 +1,552 @@
+/* Our Purpose & Core Values page. Builds on styles.css tokens and page.css (inner-page hero, crumbs, title);
+   reuses the homepage's waterline plunge, top bar + drawer, footer and enquiry dialog. One font family, no
+   italics, no background ambience. */
+
+.pg-hero__quote {
+  margin: 28px 0 0;
+  font-size: calc(1.1rem + 6.4 * var(--fluid));
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+/* ---------- Shared ---------- */
+.pg-vm,
+.pg-direct,
+.pg-values,
+.pg-about {
+  padding: calc(72px + 78 * var(--fluid)) 0;
+}
+
+/* Line icons draw themselves: every path/circle with pathLength=1 starts hidden (purpose.js draws on scroll). */
+.pg-icon,
+.pg-value__icon svg {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Vision & Mission ---------- */
+.pg-vm {
+  background: linear-gradient(180deg, var(--water), var(--deep) 45%);
+}
+
+.pg-vm__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: calc(40px + 24 * var(--fluid));
+}
+
+.pg-vm__card {
+  padding: calc(28px + 24 * var(--fluid));
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(43, 42, 115, 0.45), rgba(6, 28, 46, 0.85));
+  transition:
+    box-shadow 0.4s var(--ease),
+    border-color 0.4s;
+}
+
+.pg-vm__card:hover {
+  border-color: rgba(79, 216, 255, 0.45);
+  box-shadow: 0 24px 60px -16px rgba(79, 216, 255, 0.3);
+}
+
+.pg-icon {
+  display: block;
+  width: min(100%, 260px);
+  height: auto;
+  margin: 0 auto 28px;
+  overflow: visible;
+  stroke-width: 5;
+}
+
+.pg-icon ellipse,
+.pg-bull,
+.pg-arrow__tip {
+  fill: var(--cyan);
+  stroke: none;
+}
+
+.pg-glint {
+  fill: #fff;
+  stroke: none;
+  opacity: 0;
+}
+
+.pg-wave {
+  stroke: var(--teal);
+  stroke-width: 4;
+}
+
+.pg-wave--2 {
+  opacity: 0.6;
+}
+
+.pg-scope {
+  transform-box: view-box;
+  transform-origin: 98px 98px;
+}
+
+.pg-arrow {
+  stroke-width: 5;
+}
+
+.pg-ring {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 3;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pg-vm__card h3 {
+  margin-bottom: 14px;
+  font-size: calc(1.6rem + 6.4 * var(--fluid));
+  color: var(--cyan);
+}
+
+.pg-vm__card p {
+  max-width: 34ch;
+  margin: 0 auto;
+  font-size: calc(1.05rem + 2.4 * var(--fluid));
+  line-height: 1.6;
+  color: #d4e6ef;
+}
+
+/* ---------- Not a broker ---------- */
+.pg-direct {
+  background: linear-gradient(180deg, var(--deep), var(--ink));
+}
+
+.pg-direct__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(40px + 46.4 * var(--fluid));
+  align-items: start;
+}
+
+.pg-direct__intro {
+  position: sticky;
+  top: 110px;
+}
+
+.pg-direct__intro h2 {
+  font-size: calc(2rem + 16 * var(--fluid));
+}
+
+.pg-direct__lead {
+  margin: 26px 0 0;
+  font-size: calc(1.05rem + 2.4 * var(--fluid));
+  line-height: 1.7;
+}
+
+.pg-why__title {
+  margin-bottom: 28px;
+  font-size: calc(1.4rem + 8 * var(--fluid));
+  font-weight: 600;
+}
+
+/* A line runs down the reasons and fills as you scroll (--why, set by purpose.js). */
+.pg-why__list {
+  --why: 0;
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 36px;
+  list-style: none;
+}
+
+.pg-why__list::before,
+.pg-why__list::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 6px;
+  width: 2px;
+  background: var(--line);
+}
+
+.pg-why__list::after {
+  background: linear-gradient(180deg, var(--teal), var(--cyan));
+  transform: scaleY(var(--why));
+  transform-origin: top;
+}
+
+.pg-reason {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding: 0 0 30px;
+}
+
+.pg-reason::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -36px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--ink);
+  transition:
+    border-color 0.4s,
+    background 0.4s,
+    box-shadow 0.4s;
+}
+
+.pg-reason.is-lit::before,
+.reduce-motion .pg-reason::before {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  box-shadow: 0 0 16px var(--cyan);
+}
+
+.pg-reason__num {
+  padding-top: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+}
+
+.pg-reason h4 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pg-reason p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.pg-why__pledge {
+  margin: 10px 0 0;
+  padding: 22px 26px;
+  border: 1px solid rgba(79, 216, 255, 0.4);
+  border-radius: var(--radius);
+  font-size: calc(1.1rem + 4.8 * var(--fluid));
+  font-weight: 700;
+  color: var(--cyan);
+  background: rgba(79, 216, 255, 0.06);
+}
+
+/* ---------- Core values ---------- */
+.pg-values {
+  background:
+    radial-gradient(ellipse 55% 50% at 85% 40%, rgba(43, 42, 115, 0.45), transparent 70%),
+    var(--ink);
+}
+
+.pg-values__body {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: calc(16px + 24 * var(--fluid));
+  max-width: 980px;
+  margin: calc(40px + 24 * var(--fluid)) auto 0;
+}
+
+/* Depth gauge: fills to the open value (--gauge 0..1, set by purpose.js). */
+.pg-gauge {
+  --gauge: 0;
+  position: relative;
+  justify-self: center;
+  width: 2px;
+  background: var(--line);
+}
+
+.pg-gauge i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--teal), var(--cyan));
+  transform: scaleY(var(--gauge));
+  transform-origin: top;
+  transition: transform 0.8s var(--ease);
+}
+
+.pg-gauge b {
+  position: absolute;
+  top: calc(var(--gauge) * 100%);
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 6px rgba(79, 216, 255, 0.16), 0 0 20px var(--cyan);
+  transition: top 0.8s var(--ease);
+}
+
+.pg-value {
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    box-shadow 0.4s var(--ease),
+    border-color 0.4s,
+    background 0.4s;
+}
+
+.pg-value:hover {
+  box-shadow: 0 18px 50px -12px rgba(79, 216, 255, 0.25);
+}
+
+.pg-value.is-open {
+  border-color: rgba(79, 216, 255, 0.45);
+  background: linear-gradient(160deg, rgba(43, 42, 115, 0.5), rgba(6, 28, 46, 0.9));
+}
+
+.pg-value summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px calc(18px + 10 * var(--fluid));
+  list-style: none;
+  cursor: pointer;
+}
+
+.pg-value summary::-webkit-details-marker {
+  display: none;
+}
+
+.pg-value__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(79, 216, 255, 0.08);
+  transition: background 0.4s;
+}
+
+.pg-value.is-open .pg-value__icon {
+  background: rgba(79, 216, 255, 0.16);
+}
+
+.pg-value__icon svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 2.4;
+}
+
+.pg-value__num {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+}
+
+.pg-value__name {
+  flex: 1;
+  font-size: calc(1.1rem + 4 * var(--fluid));
+  font-weight: 700;
+}
+
+/* Chevron that turns as the value opens. */
+.pg-value__chev {
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--cyan);
+  border-bottom: 2px solid var(--cyan);
+  rotate: 45deg;
+  translate: 0 -3px;
+  transition: rotate 0.5s var(--ease), translate 0.5s var(--ease);
+}
+
+.pg-value.is-open .pg-value__chev {
+  rotate: 225deg;
+  translate: 0 3px;
+}
+
+.pg-value__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease);
+}
+
+.pg-value.is-open .pg-value__a,
+.reduce-motion .pg-value[open] .pg-value__a {
+  grid-template-rows: 1fr;
+}
+
+.pg-value__a > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pg-value__a p,
+.pg-value__a ul {
+  margin: 0;
+  padding: 0 calc(18px + 10 * var(--fluid)) 24px calc(calc(18px + 10 * var(--fluid)) + 70px);
+  color: #c6dbe6;
+  line-height: 1.65;
+}
+
+.pg-value__a ul {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.pg-value__a li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.pg-value__a li::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+/* Lines of the open value rise in one after another. */
+.pg-value.is-open .pg-value__a li,
+.pg-value.is-open .pg-value__a p {
+  animation: pg-line 0.7s var(--ease) both;
+}
+
+.pg-value.is-open .pg-value__a li:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.pg-value.is-open .pg-value__a li:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.pg-value.is-open .pg-value__a li:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+@keyframes pg-line {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* ---------- About Us links ---------- */
+.pg-about {
+  padding-top: 0;
+  background: var(--ink);
+}
+
+.pg-about__title {
+  margin-bottom: 24px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.pg-about__links {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pg-about__links a {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+  min-height: 120px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.02);
+  transition:
+    box-shadow 0.4s var(--ease),
+    border-color 0.4s;
+}
+
+.pg-about__links a:hover,
+.pg-about__links a[aria-current] {
+  border-color: rgba(79, 216, 255, 0.45);
+  box-shadow: 0 18px 50px -12px rgba(79, 216, 255, 0.28);
+}
+
+.pg-about__links i {
+  margin-top: auto;
+  font-style: normal;
+  color: var(--cyan);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .pg-vm__grid,
+  .pg-direct__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-direct__intro {
+    position: static;
+  }
+
+  .pg-about__links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .pg-values__body {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-gauge {
+    display: none;
+  }
+
+  .pg-value summary {
+    gap: 12px;
+  }
+
+  .pg-value__icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pg-value__num {
+    display: none;
+  }
+
+  .pg-value__a p,
+  .pg-value__a ul {
+    padding-left: clamp(18px, 2.4vw, 28px);
+  }
+
+  .pg-about__links {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-about__links a {
+    min-height: 0;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .pg-about__links i {
+    margin-top: 0;
+  }
+}
