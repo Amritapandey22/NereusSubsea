@@ -19,3 +19,6 @@ chatNew*.json
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Vercel CLI link (project/org IDs)
+.vercel

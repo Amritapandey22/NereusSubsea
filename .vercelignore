@@ -1,0 +1,16 @@
+# Upload only what the site needs to build. Everything else stays local / in git.
+/chatNew*.json
+/figma-pack
+/figma-pack.zip
+/*.mp4
+/*.png
+/*.prompt.md
+/archive
+/tools
+/docs
+/plan
+/.next
+/.claude
+/.vscode
+*.tsbuildinfo
+.DS_Store
