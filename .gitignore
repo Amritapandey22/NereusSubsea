@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+# Secrets: copy .env.example to .env.local and fill it in. Never commit the real values.
+.env
+.env.*
+!.env.example
+
+figma-pack/
+figma-pack.zip
+
+# Local chat exports (large, not part of the site)
+chatNew*.json
+
+# Personal Claude Code settings
+.claude/settings.local.json
