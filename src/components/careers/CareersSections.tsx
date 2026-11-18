@@ -1,13 +1,32 @@
+import type { ReactNode } from "react";
 import Bubbles from "@/components/inner/Bubbles";
 import InnerHero from "@/components/inner/InnerHero";
 import { JOBS_EMAIL, VACANCY_GROUPS } from "@/content/vacancies";
 
-// CAREERS: intro, "Why Us?" beside a photo with how to apply, current vacancies in three groups (from
-// content/vacancies.ts), the application process and a closing banner. Wording is the client's, from
-// nereussubsea.com/careers.
+// CAREERS: hero over a slowly zooming dive photo with rising bubbles, a band of role names drifting with the scroll,
+// the intro with highlights that count up, "Why Us?" beside a photo pair with how to apply, current vacancies in
+// three groups (from content/vacancies.ts) whose icons draw in, and a closing banner. Wording is the client's, from
+// nereussubsea.com/careers; the highlights restate facts given elsewhere on the site. Motion: service.js + inner.css.
 export function CareersHero() {
   return (
-    <InnerHero title="Work With Nereus Subsea" crumbs={[{ label: "Careers" }]} short>
+    <InnerHero
+      title="Work With Nereus Subsea"
+      short
+      backdrop={
+        <>
+          <img
+            className="careers-hero__photo"
+            src="/media/hull-cleaning-diver.jpg"
+            alt=""
+            width="1280"
+            height="720"
+            decoding="async"
+          />
+          <Bubbles />
+        </>
+      }
+    >
+      <p className="inner-hero__sub">Career opportunities onboard and in the office</p>
       <div className="inner-hero__actions">
         <a className="btn" href="#vacancies">
           Current Vacancies
@@ -16,6 +35,40 @@ export function CareersHero() {
     </InnerHero>
   );
 }
+
+const ROLES = ["Diver Jobs", "Technical Jobs", "Office Jobs", "Grow With Us"];
+
+// A band of role names between the hero and the intro: two rows drift in opposite directions and speed along with
+// the scroll. Decorative; the same words are headings further down.
+export function CareersMarquee() {
+  const run = (key: string) => (
+    <span className="careers-marquee__run" key={key}>
+      {ROLES.map((role) => (
+        <span key={role}>
+          {role}
+          <i />
+        </span>
+      ))}
+    </span>
+  );
+  return (
+    <div className="careers-marquee" aria-hidden="true">
+      {["", "careers-marquee__row--rev"].map((mod) => (
+        <div key={mod || "fwd"} className={`careers-marquee__row ${mod}`.trim()}>
+          <div className="careers-marquee__track">{[run("a"), run("b")]}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Facts already stated on the site (Why Us, the offices, the core values, the 24/7 line); numbers count up.
+const HIGHLIGHTS = [
+  { value: "SME500", label: "Award-winning marine services company" },
+  { value: "3", count: 3, label: "Offices: Singapore, Greece and the UAE" },
+  { value: "5", count: 5, label: "Core values behind everything we do" },
+  { value: "24/7", label: "Operations, wherever our clients' vessels are" },
+];
 
 export function CareersIntro() {
   return (
@@ -32,6 +85,14 @@ export function CareersIntro() {
             kind.
           </p>
         </div>
+        <ul className="careers-stats" data-stagger="">
+          {HIGHLIGHTS.map(({ value, count, label }) => (
+            <li key={label} className="careers-stat">
+              <strong {...(count ? { "data-count": count } : {})}>{value}</strong>
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -66,23 +127,61 @@ export function WhyUs() {
             <p>Please mention the "Job code" as the Email "Subject Line"</p>
           </div>
         </div>
-        <figure className="svc-figure" data-tide="">
-          <img
-            src="/media/hull-cleaning/hull-work-900.webp"
-            srcSet="/media/hull-cleaning/hull-work-900.webp 900w, /media/hull-cleaning/hull-work-1600.webp 1600w"
-            sizes="(max-width: 900px) 100vw, 50vw"
-            alt="Nereus Subsea divers at work on a vessel's hull"
-            width="1600"
-            height="900"
-            loading="lazy"
-            decoding="async"
-            data-parallax="6"
-          />
-        </figure>
+        {/* Photo pair: the main photo arrives with the tide; a smaller one floats over its corner. */}
+        <div className="careers-collage">
+          <figure className="svc-figure" data-tide="">
+            <img
+              src="/media/hull-cleaning/hull-work-900.webp"
+              srcSet="/media/hull-cleaning/hull-work-900.webp 900w, /media/hull-cleaning/hull-work-1600.webp 1600w"
+              sizes="(max-width: 900px) 100vw, 50vw"
+              alt="Nereus Subsea divers at work on a vessel's hull"
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              data-parallax="6"
+            />
+          </figure>
+          <figure className="careers-collage__inset" data-tide="">
+            <img
+              src="/media/divers-rov.jpg"
+              alt="Diver guiding a remotely operated vehicle underwater"
+              width="496"
+              height="744"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
       </div>
     </section>
   );
 }
+
+// Line icons for the vacancy groups; their strokes draw in when the card scrolls into view (inner.css, .is-in).
+const GROUP_ICONS: Record<string, ReactNode> = {
+  technical: (
+    <svg viewBox="0 0 48 48">
+      <path
+        pathLength="1"
+        d="M31 7 A9 9 0 0 0 21 19 L8 32 A4.2 4.2 0 0 0 16 40 L29 27 A9 9 0 0 0 41 17 L35 23 L29 21 L27 15 Z"
+      />
+    </svg>
+  ),
+  office: (
+    <svg viewBox="0 0 48 48">
+      <path pathLength="1" d="M8 16 H40 V40 H8 Z" />
+      <path pathLength="1" d="M18 16 V10 H30 V16 M8 26 H40 M22 26 V30 H26 V26" />
+    </svg>
+  ),
+  diver: (
+    <svg viewBox="0 0 48 48">
+      <circle pathLength="1" cx="24" cy="22" r="14" />
+      <circle pathLength="1" cx="24" cy="22" r="7" />
+      <path pathLength="1" d="M12 38 H36 M17 36 L15 42 M31 36 L33 42 M38 14 C42 10 42 4 38 2" />
+    </svg>
+  ),
+};
 
 export function Vacancies() {
   return (
@@ -94,6 +193,9 @@ export function Vacancies() {
         <div className="vacancy-groups" data-stagger="">
           {VACANCY_GROUPS.map(({ id, title, vacancies }) => (
             <article key={id} className="svc-method vacancy-group" aria-labelledby={`${id}Jobs`}>
+              <span className="vacancy-group__icon" data-reveal="" aria-hidden="true">
+                {GROUP_ICONS[id]}
+              </span>
               <h3 id={`${id}Jobs`}>{title}</h3>
               {vacancies.length ? (
                 <ul className="vacancy-list">

@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
-import { CareersBanner, CareersHero, CareersIntro, Vacancies, WhyUs } from "@/components/careers/CareersSections";
+import {
+  CareersBanner,
+  CareersHero,
+  CareersIntro,
+  CareersMarquee,
+  Vacancies,
+  WhyUs,
+} from "@/components/careers/CareersSections";
 import JsonLd from "@/components/layout/JsonLd";
 import SiteShell from "@/components/layout/SiteShell";
 import { pageSchema } from "@/lib/site";
@@ -25,6 +32,7 @@ export default function CareersPage() {
     <SiteShell script="service">
       <main id="main">
         <CareersHero />
+        <CareersMarquee />
         <CareersIntro />
         <WhyUs />
         <Vacancies />

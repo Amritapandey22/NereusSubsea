@@ -34,15 +34,10 @@ export default function PurposeHero() {
         </div>
       </div>
       <div className="pg-hero__inner">
-        <nav className="pg-crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Our purpose &amp; core values</span>
-        </nav>
-        <h1 id="pgTitle" className="pg-hero__title" data-chars="">
+        {/* Same title size as the other inner pages (inner.css .inner-hero__title). */}
+        <h1 id="pgTitle" className="pg-hero__title inner-hero__title" data-chars="">
           Our Purpose &amp; Core Values
         </h1>
-        <p className="pg-hero__quote">“ Your Performance is our Business ”</p>
       </div>
     </section>
   );

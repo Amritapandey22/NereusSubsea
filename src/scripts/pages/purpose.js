@@ -1,9 +1,12 @@
 // Our Purpose & Core Values page. Shared chrome (top bar + drawer, enquiry, footer, motion) comes from site.js;
-// this adds the page's animations on top of the existing GSAP + ScrollTrigger: hero title characters, self-drawing
-// Vision/Mission icons (arrow hits the bullseye, telescope sweeps), the lit statement, the "why" line and the core
-// values accordion with its depth gauge.
+// this adds the page's animations on top of the existing GSAP + ScrollTrigger: hero title characters, the Vision /
+// Mission glass icons (they turn in from depth; the dart flies into the bullseye), the lit statement, the "why" line
+// and the core values accordion with its depth gauge.
 import { splitChars } from "../page.js";
 import { reduceMotion, startSite } from "../site.js";
+
+// The Vision globe turns and its satellite orbits by SVG animation, which CSS can't stop: hold it for reduced motion.
+if (reduceMotion) document.querySelectorAll(".pg-glyph").forEach((svg) => svg.pauseAnimations());
 
 /* ---------- [data-lit] text: split into words that light up in reading order ---------- */
 const lit = [...document.querySelectorAll("[data-lit]")].map((el) => {
@@ -93,7 +96,6 @@ startSite({
   pageMotion({ gsap, ScrollTrigger }) {
     // Hero: characters rise in, the quote follows.
     gsap.from(chars, { yPercent: 110, opacity: 0, duration: 1.1, stagger: 0.025, ease: "expo.out" });
-    gsap.from(".pg-hero__quote, .pg-crumbs", { y: 24, opacity: 0, duration: 1, delay: 0.5, ease: "expo.out" });
 
     // Draw any line icon: every path/circle with pathLength=1 strokes in.
     const strokes = (root) => root.querySelectorAll("[pathLength]");
@@ -101,27 +103,18 @@ startSite({
     drawIcon = (v) =>
       gsap.fromTo(strokes(v.querySelector(".pg-value__icon")), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, stagger: 0.12, ease: "power2.inOut", overwrite: true });
 
-    // Vision & Mission cards rise; icons draw; then the arrow flies in and the telescope sweeps the horizon.
+    // Vision & Mission cards rise; each glass tile turns in from depth; then the dart flies into the bullseye.
     const vm = { trigger: ".pg-vm__grid", start: "top 75%" };
     gsap.from(".pg-vm__card", { y: 80, opacity: 0, duration: 1.2, stagger: 0.15, ease: "expo.out", scrollTrigger: vm });
-    document.querySelectorAll(".pg-icon").forEach((icon) => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: icon, start: "top 80%" } });
-      tl.to(strokes(icon), { strokeDashoffset: 0, duration: 1.4, stagger: 0.12, ease: "power2.inOut" });
-      if (icon.classList.contains("pg-icon--mission")) {
-        tl.from(icon.querySelector(".pg-bull"), { scale: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(3)" }, "-=0.6")
-          .from(icon.querySelector(".pg-arrow"), { x: -140, opacity: 0, duration: 0.7, ease: "power4.in" })
-          .to(icon.querySelector(".pg-arrow"), { x: 4, duration: 0.08, yoyo: true, repeat: 3, ease: "none" })
-          .fromTo(icon.querySelector(".pg-ring"), { scale: 1, opacity: 0.9 }, { scale: 6, opacity: 0, duration: 1, ease: "power2.out" }, "<");
-      } else {
-        tl.fromTo(icon.querySelector(".pg-scope"), { rotation: 6 }, { rotation: -4, duration: 1.4, ease: "sine.inOut" }, "-=0.4")
-          .to(icon.querySelector(".pg-glint"), { opacity: 1, duration: 0.25, yoyo: true, repeat: 1 });
-        // Afterwards it keeps scanning gently, and the waves keep rolling.
-        tl.add(() => {
-          gsap.to(icon.querySelector(".pg-scope"), { rotation: 3, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
-          gsap.to(icon.querySelectorAll(".pg-wave"), { x: 8, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: 0.4 });
-        });
-      }
-    });
+    gsap.from(".pg-badge", { rotationY: -40, rotationX: 18, scale: 0.8, opacity: 0, duration: 1.6, stagger: 0.18, ease: "expo.out", scrollTrigger: vm });
+    const target = document.querySelector(".pg-glyph--mission");
+    if (target) {
+      gsap
+        .timeline({ scrollTrigger: { trigger: target, start: "top 80%" } })
+        .from(target.querySelector(".pg-arrow"), { x: 70, y: -70, opacity: 0, duration: 0.8, delay: 0.6, ease: "power4.in" })
+        .to(target.querySelector(".pg-arrow"), { x: 2, y: -2, duration: 0.07, yoyo: true, repeat: 3, ease: "none" })
+        .fromTo(target.querySelector(".pg-ring"), { scale: 1, opacity: 0.9 }, { scale: 5, opacity: 0, duration: 1, ease: "power2.out" }, "<");
+    }
 
     // Statement lights word by word; the "why" line fills and each reason rises as it is reached.
     lit.forEach((b) =>

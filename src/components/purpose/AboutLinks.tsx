@@ -18,16 +18,6 @@ export default function AboutLinks() {
             </a>
           </li>
           <li>
-            <a href="/company-policy">
-              Company Policy<i aria-hidden="true">→</i>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.nereussubsea.com/" target="_blank" rel="noopener">
-              Corporate social responsibility<i aria-hidden="true">→</i>
-            </a>
-          </li>
-          <li>
             <a href="/#certifications">
               Our Certification<i aria-hidden="true">→</i>
             </a>

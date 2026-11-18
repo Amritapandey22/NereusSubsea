@@ -1,13 +1,6 @@
-/* Our Purpose & Core Values page. Builds on styles.css tokens and page.css (inner-page hero, crumbs, title);
+/* Our Purpose & Core Values page. Builds on styles.css tokens and page.css (inner-page hero, title);
    reuses the homepage's waterline plunge, top bar + drawer, footer and enquiry dialog. One font family, no
    italics, no background ambience. */
-
-.pg-hero__quote {
-  margin: 28px 0 0;
-  font-size: calc(1.1rem + 6.4 * var(--fluid));
-  font-weight: 600;
-  color: var(--cyan);
-}
 
 /* ---------- Shared ---------- */
 .pg-vm,
@@ -17,8 +10,7 @@
   padding: calc(72px + 78 * var(--fluid)) 0;
 }
 
-/* Line icons draw themselves: every path/circle with pathLength=1 starts hidden (purpose.js draws on scroll). */
-.pg-icon,
+/* Core value line icons draw themselves: every path/circle with pathLength=1 starts hidden (purpose.js). */
 .pg-value__icon svg {
   fill: none;
   stroke: var(--cyan);
@@ -43,7 +35,7 @@
   border: 1px solid var(--line);
   border-radius: 24px;
   text-align: center;
-  background: linear-gradient(160deg, rgba(43, 42, 115, 0.45), rgba(6, 28, 46, 0.85));
+  background: linear-gradient(160deg, rgba(43, 42, 115, 0.45), rgba(12, 61, 99, 0.85));
   transition:
     box-shadow 0.4s var(--ease),
     border-color 0.4s;
@@ -54,53 +46,86 @@
   box-shadow: 0 24px 60px -16px rgba(79, 216, 255, 0.3);
 }
 
-.pg-icon {
+/* Frosted-glass tile holding a glossy 3D icon; on hover the tile tilts and the icon lifts off it. */
+.pg-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(150px + 40 * var(--fluid));
+  aspect-ratio: 1;
+  margin: 0 auto 30px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 34px;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 0%, rgba(255, 255, 255, 0.28), transparent 60%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.16), rgba(79, 216, 255, 0.06) 55%, rgba(8, 48, 79, 0.35));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -18px 30px -18px rgba(79, 216, 255, 0.35),
+    0 30px 60px -24px rgba(0, 10, 25, 0.75),
+    0 0 50px -10px rgba(79, 216, 255, 0.28);
+  backdrop-filter: blur(14px);
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease);
+  animation: pg-badge-float 6s ease-in-out infinite;
+}
+
+.pg-vm__card:nth-child(2) .pg-badge {
+  animation-delay: -3s;
+}
+
+/* A soft diagonal glare across the glass. */
+.pg-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(125deg, transparent 30%, rgba(255, 255, 255, 0.16) 45%, transparent 58%);
+  pointer-events: none;
+}
+
+.pg-vm__card {
+  perspective: 900px;
+}
+
+.pg-vm__card:hover .pg-badge {
+  transform: rotateX(10deg) rotateY(-14deg);
+}
+
+.pg-glyph {
   display: block;
-  width: min(100%, 260px);
+  width: 96%;
   height: auto;
-  margin: 0 auto 28px;
   overflow: visible;
-  stroke-width: 5;
+  filter: drop-shadow(0 14px 18px rgba(0, 12, 30, 0.45));
+  transform: translateZ(0);
+  transition: transform 0.7s var(--ease);
 }
 
-.pg-icon ellipse,
-.pg-bull,
-.pg-arrow__tip {
-  fill: var(--cyan);
-  stroke: none;
+.pg-vm__card:hover .pg-glyph {
+  transform: translateZ(36px) scale(1.04);
 }
 
-.pg-glint {
-  fill: #fff;
-  stroke: none;
-  opacity: 0;
+@keyframes pg-badge-float {
+  50% {
+    translate: 0 -8px;
+  }
 }
 
-.pg-wave {
-  stroke: var(--teal);
-  stroke-width: 4;
-}
-
-.pg-wave--2 {
-  opacity: 0.6;
-}
-
-.pg-scope {
-  transform-box: view-box;
-  transform-origin: 98px 98px;
-}
-
-.pg-arrow {
-  stroke-width: 5;
+.pg-glyph__sat {
+  filter: drop-shadow(0 0 6px #4fd8ff);
 }
 
 .pg-ring {
-  fill: none;
-  stroke: var(--cyan);
-  stroke-width: 3;
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
+}
+
+/* Section titles on this page use the site's section heading size. */
+.pg-section-title {
+  font-size: calc(1.7rem + 10.24 * var(--fluid));
+  line-height: 1.2;
 }
 
 .pg-vm__card h3 {
@@ -302,7 +327,7 @@
 
 .pg-value.is-open {
   border-color: rgba(79, 216, 255, 0.45);
-  background: linear-gradient(160deg, rgba(43, 42, 115, 0.5), rgba(6, 28, 46, 0.9));
+  background: linear-gradient(160deg, rgba(43, 42, 115, 0.5), rgba(12, 61, 99, 0.9));
 }
 
 .pg-value summary {
@@ -337,13 +362,6 @@
   width: 30px;
   height: 30px;
   stroke-width: 2.4;
-}
-
-.pg-value__num {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--cyan);
 }
 
 .pg-value__name {
@@ -456,7 +474,7 @@
 
 .pg-about__links {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -504,9 +522,6 @@
     position: static;
   }
 
-  .pg-about__links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 560px) {
@@ -527,10 +542,6 @@
     height: 42px;
   }
 
-  .pg-value__num {
-    display: none;
-  }
-
   .pg-value__a p,
   .pg-value__a ul {
     padding-left: clamp(18px, 2.4vw, 28px);
@@ -548,5 +559,11 @@
 
   .pg-about__links i {
     margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-badge {
+    animation: none;
   }
 }

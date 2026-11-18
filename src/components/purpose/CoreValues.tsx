@@ -4,7 +4,7 @@ export default function CoreValues() {
   return (
     <section data-dive="" className="pg-values" id="core-values" aria-labelledby="valuesTitle">
       <div className="wrap">
-        <h2 id="valuesTitle" className="pg-center" data-split="">
+        <h2 id="valuesTitle" className="pg-center pg-section-title" data-split="">
           Core Values
         </h2>
         <div className="pg-values__body">
@@ -21,7 +21,6 @@ export default function CoreValues() {
                     <path pathLength="1" d="M16 24 L22 30 L33 18" />
                   </svg>
                 </span>
-                <span className="pg-value__num">01</span>
                 <span className="pg-value__name">Integrity</span>
                 <span className="pg-value__chev" aria-hidden="true" />
               </summary>
@@ -42,7 +41,6 @@ export default function CoreValues() {
                     <path pathLength="1" d="M5 24 H43 M24 5 C30 12 30 36 24 43 C18 36 18 12 24 5" />
                   </svg>
                 </span>
-                <span className="pg-value__num">02</span>
                 <span className="pg-value__name">Social Responsibility &amp; Mutual Respect</span>
                 <span className="pg-value__chev" aria-hidden="true" />
               </summary>
@@ -65,11 +63,10 @@ export default function CoreValues() {
               <summary>
                 <span className="pg-value__icon">
                   <svg viewBox="0 0 48 48">
-                    <path pathLength="1" d="M8 30 C8 18 15 10 24 10 C33 10 40 18 40 30 Z" />
-                    <path pathLength="1" d="M4 30 H44 M24 10 V20 M18 38 C18 34 30 34 30 38" />
+                    <path pathLength="1" d="M24 4 L40 10 V22 C40 32 33 40 24 44 C15 40 8 32 8 22 V10 Z" />
+                    <path pathLength="1" d="M24 15 V31 M16 23 H32" />
                   </svg>
                 </span>
-                <span className="pg-value__num">03</span>
                 <span className="pg-value__name">Health, Safety &amp; Environment</span>
                 <span className="pg-value__chev" aria-hidden="true" />
               </summary>
@@ -95,7 +92,6 @@ export default function CoreValues() {
                     <path pathLength="1" d="M24 12 L26 17 H31 L27 20 L28.5 25 L24 22 L19.5 25 L21 20 L17 17 H22 Z" />
                   </svg>
                 </span>
-                <span className="pg-value__num">04</span>
                 <span className="pg-value__name">Quality &amp; Operational Excellence</span>
                 <span className="pg-value__chev" aria-hidden="true" />
               </summary>
@@ -124,7 +120,6 @@ export default function CoreValues() {
                     />
                   </svg>
                 </span>
-                <span className="pg-value__num">05</span>
                 <span className="pg-value__name">Teamwork</span>
                 <span className="pg-value__chev" aria-hidden="true" />
               </summary>

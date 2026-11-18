@@ -8,6 +8,7 @@ import PurposeHero from "@/components/purpose/PurposeHero";
 import VisionMission from "@/components/purpose/VisionMission";
 import { pageSchema } from "@/lib/site";
 import "@/styles/page.css";
+import "@/styles/inner.css";
 import "@/styles/purpose.css";
 
 export const metadata: Metadata = {
