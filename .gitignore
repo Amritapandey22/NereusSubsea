@@ -22,3 +22,6 @@ chatNew*.json
 
 # Vercel CLI link (project/org IDs)
 .vercel
+
+# Reference screen recordings (not part of the site)
+Screen Recording*
