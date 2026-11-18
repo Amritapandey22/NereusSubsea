@@ -1,5 +1,6 @@
 import { PORTS, CORE_SERVICES } from "./data/ports.js";
 import { WORLD_PATH } from "./data/world-path.js";
+import { createMapStage, el } from "./map-stage.js";
 
 // Equirectangular 1000x500 projection; the view crops polar regions.
 const VB = { x: 150, y: 50, w: 800, h: 340 };
@@ -10,12 +11,9 @@ const HUBS = {
   Singapore: { lat: 1.26, lon: 103.82, label: "Singapore office", city: "Singapore", region: "Asia", flag: "sg" },
   Greece: { lat: 37.94, lon: 23.64, label: "Athens office", city: "Athens, Greece", region: "Europe", flag: "gr" },
 };
-// Must match .ports__map perspective / perspective-origin in styles.css.
-const PERSPECTIVE = { d: 1150, x: 0.5, y: 0.35 };
 const NEAR_REGIONS = /Middle East|Southeast Asia|Mediterranean|Red Sea/;
 const START = PORTS.findIndex((p) => p.name === "UAE");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const narrow = () => window.matchMedia("(max-width: 900px)").matches;
 
 const svgPoint = ({ lat, lon }) => ({ x: ((lon + 180) / 360) * 1000, y: ((90 - lat) / 180) * 500 });
 const planePoint = (ll) => {
@@ -31,53 +29,21 @@ const summary = (p) =>
     ? `Home port of our ${p.office} office — diver teams and equipment are based here, on call 24/7.`
     : `Served from our ${p.office} office — diver teams typically mobilise to ${p.port} ${mobilisation(p) === "Within 24 h" ? "within 24 hours" : "in 48–72 hours"}.`;
 
-const el = (tag, className, text) => {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text) node.textContent = text;
-  return node;
-};
-
-const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
-const lerp = (a, b, t) => a + (b - a) * t;
-const easeOut = (t) => 1 - (1 - t) ** 3;
-
 export function initPorts(root) {
   const $ = (id) => root.querySelector(`#${id}`);
-  const stage = root.querySelector(".ports__map");
   const plane = $("portsPlane");
-  const pinsLayer = $("portsPins");
-  const groundLayer = $("portsGround");
   const listHost = $("portsList");
   const route = $("portsRoute");
   const flow = $("portsRouteFlow");
   const detail = $("portCard");
   let active = -1;
 
-  /* ---------- Map plane ---------- */
-  plane.style.width = `${PLANE_W}px`;
-  plane.style.height = `${PLANE_H}px`;
+  /* ---------- Map plane (tilt, pins and camera: map-stage.js) ---------- */
+  const map = createMapStage({ root, width: PLANE_W, height: PLANE_H });
+  const { marker } = map;
   const svg = plane.querySelector("svg");
   svg.setAttribute("viewBox", `${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
   svg.querySelector(".ports__land").setAttribute("d", WORLD_PATH);
-
-  // Each marker has two halves: a ground ring lying on the tilted plane, and an upright stand in a flat
-  // overlay, placed every frame by projecting the anchor through the plane's transform. (Nesting the
-  // stands inside the 3D plane made Chrome's layer sorting drop most of them.)
-  const anchors = [];
-  const marker = (pos, cls) => {
-    const ground = el("span", `mpin__ground ${cls}`);
-    ground.style.left = `${pos.x}px`;
-    ground.style.top = `${pos.y}px`;
-    ground.append(el("i"), el("i"), el("i")); // sonar rings, staggered in CSS
-    groundLayer.append(ground);
-    const node = el("div", `mpin ${cls}`);
-    const stand = el("div", "mpin__stand");
-    node.append(stand);
-    pinsLayer.append(node);
-    anchors.push({ pos, node });
-    return { node, ground, stand };
-  };
 
   const hubs = Object.fromEntries(
     Object.entries(HUBS).map(([name, h]) => {
@@ -192,8 +158,8 @@ export function initPorts(root) {
     $("portFlag").src = `/media/flags/${h.flag}.webp`;
     $("portFactA").textContent = "Office";
     $("portPrimary").textContent = h.city;
-    $("portFactB").textContent = "Ports served";
-    $("portMob").textContent = String(served.length);
+    $("portFactB").textContent = "Region";
+    $("portMob").textContent = h.region;
     $("portText").textContent = `Diver teams from our ${name} office cover these ports:`;
     $("portServices").replaceChildren(...served.map((p) => el("li", null, p.name)));
   }
@@ -226,14 +192,9 @@ export function initPorts(root) {
       b.setAttribute("aria-pressed", "false");
     });
     root.classList.remove("has-route");
-    const pos = HUBS[name]._pos;
-    cam.tx = pos.x;
-    cam.ty = pos.y;
+    map.focus(HUBS[name]._pos);
     if (reduceMotion) {
-      cam.fx = cam.tx;
-      cam.fy = cam.ty;
       fillOffice(name);
-      render();
       return;
     }
     detail.classList.add("is-changing");
@@ -262,13 +223,9 @@ export function initPorts(root) {
     if (focusItem) items[i].focus({ preventScroll: true });
     placeList();
     drawRoute(p);
-    cam.tx = p._pos.x;
-    cam.ty = p._pos.y;
+    map.focus(p._pos, first);
     if (first || reduceMotion) {
-      cam.fx = cam.tx;
-      cam.fy = cam.ty;
       fill(p);
-      render();
       return;
     }
     detail.classList.add("is-changing");
@@ -284,101 +241,8 @@ export function initPorts(root) {
   $("mapPrev").addEventListener("click", () => step(-1));
   $("mapNext").addEventListener("click", () => step(1));
 
-  /* ---------- Live camera: idle drift, pointer parallax, scroll-in unfold, glide between ports ---------- */
-  const cam = { fx: 0, fy: 0, tx: 0, ty: 0 };
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-  let size = { w: 0, h: 0 };
-  let last = 0;
-  let raf = 0;
-  let visible = false;
+  window.addEventListener("resize", placeList);
 
-  const pose = (now, entrance) => {
-    const t = now / 1000;
-    const tiltX = narrow() ? 44 : 47;
-    const zoom = narrow() ? 0.78 : 0.98;
-    if (reduceMotion) return { ax: tiltX, az: -8, s: zoom };
-    return {
-      ax: lerp(14, tiltX, entrance) + Math.sin(t * 0.32) * 2.4 + pointer.y * 4,
-      az: lerp(4, -8, entrance) + Math.sin(t * 0.21) * 3.2 + pointer.x * 5,
-      s: lerp(0.58, zoom, entrance) * (1 + Math.sin(t * 0.27) * 0.015),
-    };
-  };
-
-  function render(now = performance.now()) {
-    const r = root.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const entrance = reduceMotion ? 1 : easeOut(clamp((vh - r.top) / (vh * 0.95)));
-    const { ax, az, s } = pose(now, entrance);
-    const focusY = narrow() ? 0.58 : 0.52;
-    const transform =
-      `translate3d(${size.w * 0.5}px, ${size.h * focusY}px, 0) rotateX(${ax}deg) rotateZ(${az}deg) ` +
-      `scale(${s}) translate3d(${-cam.fx}px, ${-cam.fy}px, 0)`;
-    plane.style.transform = transform;
-
-    // Same projection the browser applies: plane transform, then the stage's perspective about its origin.
-    const m = new DOMMatrix(transform);
-    const ox = size.w * PERSPECTIVE.x;
-    const oy = size.h * PERSPECTIVE.y;
-    for (const { pos, node } of anchors) {
-      const p = m.transformPoint(new DOMPoint(pos.x, pos.y, 0, 1));
-      const k = PERSPECTIVE.d / (PERSPECTIVE.d - p.z);
-      if (!(k > 0 && k < 4)) {
-        node.style.visibility = "hidden";
-        continue;
-      }
-      const x = ox + (p.x - ox) * k;
-      const y = oy + (p.y - oy) * k;
-      node.style.visibility = "";
-      node.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${clamp(k, 0.6, 1.25).toFixed(3)})`;
-      node.style.zIndex = String(Math.round(y));
-    }
-  }
-
-  function frame(now) {
-    const dt = Math.min(0.05, (now - (last || now)) / 1000);
-    last = now;
-    const k = 1 - Math.exp(-dt * 2.4);
-    cam.fx += (cam.tx - cam.fx) * k;
-    cam.fy += (cam.ty - cam.fy) * k;
-    const kp = 1 - Math.exp(-dt * 3);
-    pointer.x += (pointer.tx - pointer.x) * kp;
-    pointer.y += (pointer.ty - pointer.y) * kp;
-    render(now);
-    raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
-  }
-
-  const run = () => {
-    if (reduceMotion || raf || !visible || document.hidden) return;
-    last = 0;
-    raf = requestAnimationFrame(frame);
-  };
-
-  const measure = () => {
-    size = { w: stage.clientWidth, h: stage.clientHeight };
-    placeList();
-    render();
-  };
-
-  stage.addEventListener("pointermove", (e) => {
-    const r = stage.getBoundingClientRect();
-    pointer.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-    pointer.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-  });
-  stage.addEventListener("pointerleave", () => {
-    pointer.tx = 0;
-    pointer.ty = 0;
-  });
-  window.addEventListener("resize", measure);
-  document.addEventListener("visibilitychange", run);
-
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    root.classList.toggle("is-inview", visible || root.classList.contains("is-inview"));
-    run();
-  }).observe(root);
-
-  root.classList.add("is-ready");
-  size = { w: stage.clientWidth, h: stage.clientHeight };
   select(START);
-  measure();
+  placeList();
 }

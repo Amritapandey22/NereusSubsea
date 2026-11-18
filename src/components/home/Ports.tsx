@@ -8,7 +8,6 @@ const OFFICES = [
   { name: "Singapore", region: "Asia", flag: "sg" },
   { name: "Greece", region: "Europe", flag: "gr" },
 ];
-const portsServed = (office: string) => PORTS.filter((p) => p.office === office).length;
 
 export default function Ports() {
   return (
@@ -28,7 +27,6 @@ export default function Ports() {
                     <b>
                       {name} — {region}
                     </b>
-                    <small>{portsServed(name)} ports served</small>
                   </span>
                 </button>
               </li>

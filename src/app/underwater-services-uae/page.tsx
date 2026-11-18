@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/layout/JsonLd";
 import SiteShell from "@/components/layout/SiteShell";
-import { PortList, UaePortsHero, WhyChooseUae } from "@/components/uae-ports/UaePortsSections";
+import { PortMap, UaePortsHero, WhyChooseUae } from "@/components/uae-ports/UaePortsSections";
 import { pageSchema } from "@/lib/site";
 import "@/styles/page.css";
 import "@/styles/service.css";
@@ -27,11 +27,10 @@ const schema = pageSchema({
 
 export default function UnderwaterServicesUaePage() {
   return (
-    // Like the other service pages, this one ends on its "Contact Us" call to action, so the footer is left out.
-    <SiteShell script="service" footer={false}>
+    <SiteShell script="service">
       <main id="main">
         <UaePortsHero />
-        <PortList />
+        <PortMap />
         <WhyChooseUae />
       </main>
       <JsonLd data={schema} />
