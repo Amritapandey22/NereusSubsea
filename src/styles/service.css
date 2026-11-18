@@ -1,5 +1,5 @@
 /* Service pages (first: Underwater Hull Cleaning). Builds on styles.css tokens and page.css (inner-page hero,
-   crumbs, character title); same cards, accordions and gradients as Our Purpose. */
+   character title); same cards, accordions and gradients as Our Purpose. */
 
 /* ---------- Hero: deep-water gradient + light rays (page.css) ---------- */
 /* Content is anchored to the top (not centred) so "Read more" grows the hero downwards instead of pushing the
@@ -201,12 +201,13 @@
 
 /* Heading scale, kept below the one-line H1 (max 2.85rem) at every width:
    H2 sections + closing panel → H3 → H5 (Other Underwater Services) → H4 cards and questions. */
+/* Titles get room to breathe: open line height for two-line titles and a clear gap before the copy. */
 .svc-sec h2,
 .svc-h,
 .svc-h5 {
-  margin-bottom: 24px;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  margin-bottom: calc(22px + 16 * var(--fluid));
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 .svc-sec h2,
@@ -357,7 +358,7 @@
   padding: calc(24px + 10 * var(--fluid));
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(160deg, rgba(43, 42, 115, 0.4), rgba(6, 28, 46, 0.85));
+  background: linear-gradient(160deg, rgba(43, 42, 115, 0.4), rgba(12, 61, 99, 0.85));
   transition:
     box-shadow 0.4s var(--ease),
     border-color 0.4s;
@@ -395,7 +396,7 @@
 }
 
 .svc-method h4 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-size: 1.15rem;
   font-weight: 700;
 }
@@ -464,7 +465,7 @@
 
 .faq__item.is-open {
   border-color: rgba(79, 216, 255, 0.45);
-  background: linear-gradient(160deg, rgba(43, 42, 115, 0.5), rgba(6, 28, 46, 0.9));
+  background: linear-gradient(160deg, rgba(43, 42, 115, 0.5), rgba(12, 61, 99, 0.9));
 }
 
 .faq__item summary {
@@ -652,7 +653,7 @@
   background:
     radial-gradient(ellipse 60% 70% at 50% 0%, rgba(79, 216, 255, 0.2), transparent 70%),
     radial-gradient(ellipse 50% 60% at 10% 100%, rgba(43, 42, 115, 0.6), transparent 70%),
-    linear-gradient(180deg, #0b2a44, var(--deep));
+    linear-gradient(180deg, #104a72, var(--deep));
   isolation: isolate;
 }
 
@@ -680,11 +681,12 @@
 .svc-cta h2 {
   max-width: 28ch;
   margin: 0 auto;
+  line-height: 1.2;
 }
 
 .svc-cta p {
   max-width: 62ch;
-  margin: 22px auto 34px;
+  margin: calc(22px + 10 * var(--fluid)) auto 34px;
   font-size: calc(1.02rem + 2.08 * var(--fluid));
   line-height: 1.7;
   color: #d4e6ef;
@@ -737,6 +739,7 @@
     gap: 12px;
   }
 
+  .faq__item h3,
   .faq__item h4 {
     gap: 10px;
   }

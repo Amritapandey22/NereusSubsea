@@ -35,8 +35,7 @@ const schema = pageSchema({
 
 export default function UnderwaterHullCleaningPage() {
   return (
-    // The page ends on its "Contact Us" call to action, so the footer is left out.
-    <SiteShell script="service" footer={false}>
+    <SiteShell script="service">
       <main id="main">
         <HullHero />
         <WhyClean />

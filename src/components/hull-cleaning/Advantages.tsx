@@ -18,7 +18,7 @@ export default function Advantages() {
                 01
               </span>
               <p>
-                <strong>Biofouling Management:</strong>Removes targeted marine growth and deposits that can increase
+                <strong>Biofouling Management</strong>Removes targeted marine growth and deposits that can increase
                 hull roughness and resistance.
               </p>
             </li>
@@ -27,7 +27,7 @@ export default function Advantages() {
                 02
               </span>
               <p>
-                <strong>Support for Vessel Efficiency:</strong>Reducing suitable fouling can help manage hydrodynamic
+                <strong>Support for Vessel Efficiency</strong>Reducing suitable fouling can help manage hydrodynamic
                 drag and support efficient vessel operation. Actual fuel and performance outcomes depend on vessel
                 condition and operating profile.
               </p>
@@ -37,7 +37,7 @@ export default function Advantages() {
                 03
               </span>
               <p>
-                <strong>Maintenance During Port Calls:</strong>Where permitted and operationally feasible, in-water
+                <strong>Maintenance During Port Calls</strong>Where permitted and operationally feasible, in-water
                 cleaning may be arranged while a vessel remains afloat.
               </p>
             </li>
@@ -46,7 +46,7 @@ export default function Advantages() {
                 04
               </span>
               <p>
-                <strong>Underwater Component Cleaning:</strong>Cleaning of agreed areas such as propellers, rudders and
+                <strong>Underwater Component Cleaning</strong>Cleaning of agreed areas such as propellers, rudders and
                 other accessible components can form part of a vessel's underwater maintenance plan.
               </p>
             </li>
@@ -55,7 +55,7 @@ export default function Advantages() {
                 05
               </span>
               <p>
-                <strong>Coating-Conscious Cleaning:</strong>Selecting suitable equipment and techniques for the coating
+                <strong>Coating-Conscious Cleaning</strong>Selecting suitable equipment and techniques for the coating
                 and fouling condition helps reduce the risk of avoidable coating damage.
               </p>
             </li>
@@ -64,7 +64,7 @@ export default function Advantages() {
                 06
               </span>
               <p>
-                <strong>Maintenance Planning:</strong>Cleaning observations and available underwater images or reports
+                <strong>Maintenance Planning</strong>Cleaning observations and available underwater images or reports
                 can help operators plan follow-up inspection and maintenance, where included in the agreed scope.
               </p>
             </li>

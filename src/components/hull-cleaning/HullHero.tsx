@@ -11,13 +11,6 @@ export default function HullHero() {
       </div>
       <div className="hero__floor" aria-hidden="true" />
       <div className="pg-hero__inner svc-hero__inner">
-        <nav className="pg-crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="/#services">Services</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Underwater hull cleaning</span>
-        </nav>
         <h1 id="pgTitle" className="pg-hero__title svc-hero__title" data-chars="">
           Underwater Hull Cleaning Services in Singapore
         </h1>

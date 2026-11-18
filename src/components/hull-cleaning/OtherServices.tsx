@@ -1,5 +1,5 @@
-// OTHER SERVICES: five cards (3 + 2, the second row centred); photos arrive with the tide. Inspection and Repairs link
-// to their pages; UWILD, ROV and Salvage have no page yet, so they point to the homepage's services section.
+// OTHER SERVICES: five cards (3 + 2, the second row centred); photos arrive with the tide. UWILD links to the
+// Underwater Survey page (surveys cover UWILD); Salvage has no page, so it points to the homepage's services section.
 export default function OtherServices() {
   return (
     <section data-dive="" className="svc-sec hexfield svc-sec--others" aria-labelledby="othersTitle">
@@ -50,7 +50,7 @@ export default function OtherServices() {
             </a>
           </li>
           <li>
-            <a className="svc-card" href="/#services">
+            <a className="svc-card" href="/underwater-survey">
               <figure data-tide="">
                 <img
                   src="/media/services/inspection.webp"
@@ -67,7 +67,7 @@ export default function OtherServices() {
             </a>
           </li>
           <li>
-            <a className="svc-card" href="/#services">
+            <a className="svc-card" href="/rov-hull-inspection-services">
               <figure data-tide="">
                 <img src="/media/services/rov.jpg" alt="" width="496" height="744" loading="lazy" decoding="async" />
               </figure>

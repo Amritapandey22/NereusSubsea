@@ -1,24 +1,25 @@
 import ServicePlaceholder from "@/components/inner/ServicePlaceholder";
 import JsonLd from "@/components/layout/JsonLd";
 import SiteShell from "@/components/layout/SiteShell";
+import { serviceByPath } from "@/content/services";
 import { placeholderMetadata, placeholderSchema } from "@/lib/service-placeholder";
 import "@/styles/page.css";
 import "@/styles/service.css";
 import "@/styles/inner.css";
 
-// Placeholder until the page's content is supplied.
-const TITLE = "Underwater Survey";
+// Placeholder until the page's content is supplied (title, photo and description come from content/services.ts).
 const PATH = "/underwater-survey";
+const { heading, crumb } = serviceByPath(PATH);
 
-export const metadata = placeholderMetadata(TITLE, PATH);
+export const metadata = placeholderMetadata(heading, PATH);
 
 export default function UnderwaterSurveyPage() {
   return (
     <SiteShell script="service">
       <main id="main">
-        <ServicePlaceholder title={TITLE} crumb="Underwater survey" service="Underwater Survey & Inspection" />
+        <ServicePlaceholder path={PATH} />
       </main>
-      <JsonLd data={placeholderSchema(TITLE, PATH, "Underwater survey")} />
+      <JsonLd data={placeholderSchema(heading, PATH, crumb)} />
     </SiteShell>
   );
 }

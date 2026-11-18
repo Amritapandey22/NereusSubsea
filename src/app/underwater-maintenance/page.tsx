@@ -1,24 +1,24 @@
-import ServicePlaceholder from "@/components/inner/ServicePlaceholder";
+import ServicePage from "@/components/service-page/ServicePage";
 import JsonLd from "@/components/layout/JsonLd";
 import SiteShell from "@/components/layout/SiteShell";
-import { placeholderMetadata, placeholderSchema } from "@/lib/service-placeholder";
+import { servicePage } from "@/content/service-pages";
+import { serviceMetadata, serviceSchema } from "@/lib/service-page";
 import "@/styles/page.css";
 import "@/styles/service.css";
 import "@/styles/inner.css";
 
-// Placeholder until the page's content is supplied.
-const TITLE = "Underwater Maintenance";
-const PATH = "/underwater-maintenance";
+// Copy lives in content/service-pages; the layout is shared with the other full service pages.
+const page = servicePage("/underwater-maintenance");
 
-export const metadata = placeholderMetadata(TITLE, PATH);
+export const metadata = serviceMetadata(page);
 
 export default function UnderwaterMaintenancePage() {
   return (
     <SiteShell script="service">
       <main id="main">
-        <ServicePlaceholder title={TITLE} crumb="Underwater maintenance" service="Underwater Maintenance" />
+        <ServicePage page={page} />
       </main>
-      <JsonLd data={placeholderSchema(TITLE, PATH, "Underwater maintenance")} />
+      <JsonLd data={serviceSchema(page)} />
     </SiteShell>
   );
 }
