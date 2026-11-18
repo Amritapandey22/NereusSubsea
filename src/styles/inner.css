@@ -7,7 +7,7 @@
 .pg-hero__title.inner-hero__title {
   max-width: 21ch;
   font-size: calc(2.05rem + 12.8 * var(--fluid));
-  line-height: 1.04;
+  line-height: 1.12;
   text-wrap: balance;
 }
 
@@ -100,7 +100,7 @@
   padding: 15px 18px 15px 54px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: linear-gradient(160deg, rgba(43, 42, 115, 0.28), rgba(6, 28, 46, 0.7));
+  background: linear-gradient(160deg, rgba(43, 42, 115, 0.28), rgba(12, 61, 99, 0.7));
   font-size: calc(0.98rem + 1.3 * var(--fluid));
   line-height: 1.55;
   color: #d4e6ef;
@@ -327,28 +327,197 @@
   margin-top: calc(26px + 10 * var(--fluid));
 }
 
-/* Placeholder service pages: the note panel follows the short hero directly. */
-.svc-cta--placeholder {
-  padding-top: calc(48px + 32 * var(--fluid));
+/* ---------- Full service pages (components/service-page/ServicePage) ---------- */
+/* Service cards follow the intro and photo across the full row. */
+.svc-split + .svc-methods {
+  margin-top: calc(40px + 24 * var(--fluid));
 }
 
-/* ---------- UAE ports: one card per port ---------- */
-.port-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+/* An odd last card spans the row instead of sitting alone in half of it. */
+.svc-methods--list > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
-.port-card .svc-adv__num {
-  margin-bottom: 14px;
-  font-size: calc(1.8rem + 9.6 * var(--fluid));
+.svc-method {
+  display: flex;
+  flex-direction: column;
 }
 
-.svc-sec .port-card h2 {
+.svc-method__num {
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+}
+
+/* Card titles: same scale as the hull cleaning page's method cards and advantages. */
+.svc-method h3,
+.svc-adv__item h3 {
   margin: 0 0 12px;
-  font-size: calc(1.15rem + 4 * var(--fluid));
-  line-height: 1.25;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--text, #eaf6fb);
+}
+
+.svc-adv__item h3 {
+  margin-top: 8px;
+}
+
+/* "Explore …" sits at the foot of the card, so links line up across a row. */
+.svc-method__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+  font-weight: 600;
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.svc-method__link i {
+  font-style: normal;
+  transition: transform 0.3s var(--ease);
+}
+
+.svc-method__link:hover i {
+  transform: translateX(4px);
+}
+
+/* FAQ questions are H3 here (H4 on the hull cleaning page): same look. */
+.faq__item h3 {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+  font-size: calc(1.02rem + 2.08 * var(--fluid));
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.svc-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* ---------- Placeholder service pages (components/inner/ServicePlaceholder) ---------- */
+.tbc__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 6px 14px;
+  border: 1px dashed rgba(79, 216, 255, 0.5);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+/* Skeleton lines standing in for the copy to come; a soft light passes across them. */
+.tbc__lines {
+  display: grid;
+  gap: 12px;
+  margin-top: calc(22px + 8 * var(--fluid));
+}
+
+.tbc__lines i {
+  height: 12px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, transparent, rgba(79, 216, 255, 0.18), transparent) -60% 0 / 50% 100% no-repeat,
+    rgba(160, 220, 255, 0.08);
+  animation: tbc-shimmer 2.8s ease-in-out infinite;
+}
+
+.tbc__lines i:nth-child(2) {
+  width: 92%;
+  animation-delay: 0.15s;
+}
+
+.tbc__lines i:nth-child(3) {
+  width: 96%;
+  animation-delay: 0.3s;
+}
+
+.tbc__lines i:nth-child(4) {
+  width: 64%;
+  animation-delay: 0.45s;
+}
+
+@keyframes tbc-shimmer {
+  to {
+    background-position:
+      160% 0,
+      0 0;
+  }
+}
+
+/* ---------- UAE ports: the homepage's tilted ports map (.ports, styles.css), zoomed in on the UAE ---------- */
+.ports--uae {
+  background:
+    radial-gradient(ellipse 55% 60% at 68% 55%, rgba(43, 179, 214, 0.18), transparent 70%),
+    linear-gradient(180deg, var(--water), var(--ink));
+}
+
+.ports--uae .ports__title {
+  line-height: 1.2;
+}
+
+/* The chosen port's heading; its text unfolds under "Read more". */
+.uae-port__title {
+  max-width: 34ch;
+  margin: 0;
+  font-size: calc(1.1rem + 3.2 * var(--fluid));
+  line-height: 1.35;
   letter-spacing: -0.01em;
+}
+
+.uae-port .rm__body > p {
+  max-width: 52ch;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #c6dbe6;
+}
+
+.uae-port .rm__actions {
+  margin-top: 12px;
+}
+
+/* Neighbouring countries stay faint; the UAE's outline (borders and islands) is lit. */
+.ports--uae .ports__land {
+  fill: rgba(79, 216, 255, 0.08);
+  stroke: rgba(120, 228, 255, 0.35);
+}
+
+.ports--uae .ports__land--home {
+  fill: rgba(79, 216, 255, 0.3);
+  stroke: var(--cyan);
+  stroke-width: 1.4;
+  filter: drop-shadow(0 0 10px rgba(79, 216, 255, 0.45));
+}
+
+.ports__countries text {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-anchor: middle;
+  fill: rgba(232, 244, 250, 0.38);
+}
+
+/* Port names in the intro stand out from the rest of the sentence. */
+.svc-hero__copy strong {
+  font-weight: 700;
+  color: var(--text);
 }
 
 /* ---------- Contact ---------- */
@@ -363,7 +532,7 @@
   padding: calc(22px + 26 * var(--fluid));
   border: 1px solid rgba(79, 216, 255, 0.3);
   border-radius: 24px;
-  background: linear-gradient(160deg, rgba(43, 42, 115, 0.5), rgba(6, 28, 46, 0.92) 60%);
+  background: linear-gradient(160deg, rgba(43, 42, 115, 0.5), rgba(12, 61, 99, 0.92) 60%);
   box-shadow: 0 40px 120px -50px rgba(0, 0, 0, 0.8);
 }
 
@@ -474,7 +643,7 @@
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(4, 18, 31, 0.5);
+  background: rgba(8, 48, 79, 0.5);
 }
 
 .vacancy h4 {
@@ -498,6 +667,262 @@
   padding: 14px 16px;
   border: 1px dashed var(--line);
   border-radius: 14px;
+}
+
+/* Hero: a dive photo slowly zooming and drifting behind the light rays, with bubbles rising through it. */
+.careers-hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+  mix-blend-mode: luminosity;
+  animation: careers-drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes careers-drift {
+  from {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.18) translate3d(-2%, -3%, 0);
+  }
+}
+
+/* Role band: outlined words in two rows drifting in opposite directions (CSS); the scroll nudges each row further
+   along (service.js moves the track, the CSS animation moves the runs inside it). */
+.careers-marquee {
+  display: grid;
+  gap: 6px;
+  padding: calc(18px + 10 * var(--fluid)) 0;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--water), var(--deep));
+}
+
+.careers-marquee__track {
+  display: flex;
+  width: max-content;
+}
+
+.careers-marquee__run {
+  display: flex;
+  flex: none;
+  animation: careers-marquee 38s linear infinite;
+}
+
+.careers-marquee__row--rev .careers-marquee__run {
+  animation-direction: reverse;
+}
+
+.careers-marquee__run > span {
+  display: flex;
+  align-items: center;
+  gap: calc(20px + 16 * var(--fluid));
+  padding-right: calc(20px + 16 * var(--fluid));
+  font-size: calc(2rem + 28 * var(--fluid));
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(79, 216, 255, 0.55);
+}
+
+.careers-marquee__row--rev .careers-marquee__run > span {
+  color: rgba(232, 244, 250, 0.9);
+  -webkit-text-stroke: 0;
+}
+
+/* A small glowing diamond between the words. */
+.careers-marquee__run i {
+  width: 12px;
+  height: 12px;
+  rotate: 45deg;
+  background: var(--cyan);
+  box-shadow: 0 0 14px var(--cyan);
+}
+
+@keyframes careers-marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Highlights under the intro: big figures (the numbers count up, service.js) over a short label. */
+.careers-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: calc(32px + 16 * var(--fluid)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.careers-stat {
+  position: relative;
+  padding: calc(20px + 8 * var(--fluid));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(43, 42, 115, 0.4), rgba(12, 61, 99, 0.85));
+}
+
+/* A slow shine sweeps across each card in turn. */
+.careers-stat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(160, 230, 255, 0.12) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: careers-shine 6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 1.2s);
+}
+
+.careers-stat:nth-child(2) {
+  --i: 1;
+}
+
+.careers-stat:nth-child(3) {
+  --i: 2;
+}
+
+.careers-stat:nth-child(4) {
+  --i: 3;
+}
+
+@keyframes careers-shine {
+  0%,
+  60% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.careers-stat strong {
+  display: block;
+  font-size: calc(1.9rem + 14 * var(--fluid));
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(90deg, var(--text), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.careers-stat span {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Why Us photo pair: the inset photo overlaps the main one's corner and floats. */
+.careers-collage {
+  position: relative;
+  padding: 0 0 calc(40px + 30 * var(--fluid)) calc(24px + 30 * var(--fluid));
+}
+
+.svc-split--flip .careers-collage {
+  order: -1;
+}
+
+.careers-collage__inset {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.7);
+  animation: careers-float 7s ease-in-out infinite;
+}
+
+.careers-collage__inset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes careers-float {
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* Vacancy group icons: strokes draw in once the card is in view (site.js adds .is-in). */
+.vacancy-group {
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    border-color 0.4s;
+}
+
+.vacancy-group:hover {
+  transform: translateY(-6px);
+}
+
+.vacancy-group__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: rgba(79, 216, 255, 0.1);
+}
+
+.vacancy-group__icon svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vacancy-group__icon path,
+.vacancy-group__icon circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s var(--ease) 0.2s;
+}
+
+.vacancy-group__icon.is-in path,
+.vacancy-group__icon.is-in circle {
+  stroke-dashoffset: 0;
+}
+
+@media (max-width: 900px) {
+  .careers-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careers-hero__photo,
+  .careers-marquee__run,
+  .careers-stat::after,
+  .careers-collage__inset {
+    animation: none;
+  }
+
+  .vacancy-group__icon path,
+  .vacancy-group__icon circle {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
 }
 
 /* ---------- Responsive: layout changes only; sizes are fluid ---------- */
@@ -560,10 +985,6 @@
 @media (max-width: 640px) {
   .contact__form .enquiry__captcha {
     grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  .port-cards {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   /* One field per row. */

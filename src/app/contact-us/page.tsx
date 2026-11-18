@@ -25,7 +25,7 @@ export default function ContactUsPage() {
   return (
     <SiteShell script="service">
       <main id="main">
-        <InnerHero title="Contact Us" crumbs={[{ label: "Contact us" }]} short />
+        <InnerHero title="Contact Us" short />
         <ContactMain />
         <ContactClosing />
       </main>

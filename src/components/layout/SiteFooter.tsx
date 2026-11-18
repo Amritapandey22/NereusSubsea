@@ -1,3 +1,5 @@
+import { POLICIES } from "@/components/company-policy/PolicySections";
+
 // FOOTER: underwater scene (surface waves, footage, bubbles) under the brand line; content mirrors nereussubsea.com
 export default function SiteFooter() {
   return (
@@ -65,7 +67,10 @@ export default function SiteFooter() {
       </div>
       <div className="wrap footer__grid">
         <div className="footer__about">
-          <img src="/media/nereus-logo.webp" width="350" height="118" alt="Nereus Subsea" loading="lazy" />
+          {/* On a white plate: the logo's navy base would disappear against the dark footer. */}
+          <span className="footer__logo">
+            <img src="/media/nereus-logo.webp" width="350" height="118" alt="Nereus Subsea" loading="lazy" />
+          </span>
           <p className="footer__group">A BCM Group Company</p>
         </div>
         <nav className="footer__col" aria-labelledby="footLinks">
@@ -77,7 +82,7 @@ export default function SiteFooter() {
               </a>
             </li>
             <li>
-              <a href="/company-policy">Company Policy</a>
+              <a href="/company-policy">Company Policies</a>
             </li>
             <li>
               <a href="https://www.nereussubsea.com/brushes" target="_blank" rel="noopener">
@@ -106,6 +111,16 @@ export default function SiteFooter() {
                 Newsletter
               </a>
             </li>
+          </ul>
+        </nav>
+        <nav className="footer__col" aria-labelledby="footPolicies">
+          <h3 id="footPolicies">Company Policies</h3>
+          <ul className="footer__links">
+            {POLICIES.map(({ id, title }) => (
+              <li key={id}>
+                <a href={`/company-policy#${id}`}>{title}</a>
+              </li>
+            ))}
           </ul>
         </nav>
         <div className="footer__col">

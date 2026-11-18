@@ -33,8 +33,7 @@ const schema = pageSchema({
 
 export default function ShipAgencyServicesPage() {
   return (
-    // Like the other service pages, this one ends on its "Contact Us" panel, so the footer is left out.
-    <SiteShell script="service" footer={false}>
+    <SiteShell script="service">
       <main id="main">
         <ShipAgencyHero />
         <ServicesOffered />

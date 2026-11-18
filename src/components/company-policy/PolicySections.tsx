@@ -26,7 +26,8 @@ const QUALITY_COMMITMENTS = [
   "Everyone in Nereus Subsea shall be trained and encouraged to contribute to the quality effort, and empowered to pursue our quality interests.",
 ];
 
-const POLICIES = [
+// Also listed in the footer's Company Policies column, each linking to its section here (/company-policy#id).
+export const POLICIES = [
   { id: "hse", title: "Health, Safety & Environment Policy" },
   { id: "quality", title: "Quality Policy" },
   { id: "ethics", title: "Code of Business Conduct & Ethics" },

@@ -83,15 +83,28 @@ faqs.forEach((item) =>
   }),
 );
 
+/* ---------- UAE ports map: its code is fetched only when the section approaches ---------- */
+const uaePorts = document.getElementById("uaePorts");
+if (uaePorts) {
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      import("../uae-map.js").then((m) => m.initUaeMap(uaePorts));
+    },
+    { rootMargin: "100% 0px" },
+  );
+  observer.observe(uaePorts);
+}
+
 /* ---------- Scroll animation (GSAP + ScrollTrigger, loaded after first paint by site.js) ---------- */
 startSite({
   pageMotion({ gsap }) {
-    // Hero: title characters rise, then the crumbs and copy.
+    // Hero: title characters rise, then the copy.
     const has = (selector) => document.querySelector(selector) !== null;
     // Sideways travel is sized to the screen, so cards never start further out than a phone is wide.
     const slide = Math.min(120, window.innerWidth * 0.2);
     gsap.from(chars, { yPercent: 110, opacity: 0, duration: 1.1, stagger: 0.018, ease: "expo.out" });
-    gsap.from(".pg-crumbs", { y: 24, opacity: 0, duration: 1, delay: 0.5, ease: "expo.out" });
     const wordIn = { opacity: 0, yPercent: 40, filter: "blur(6px)", duration: 0.8, stagger: 0.022, ease: "power3.out" };
     gsap.from(heroWords, { ...wordIn, delay: 0.6 });
     // Whatever else the hero holds (subtitle, buttons) follows the title in.
@@ -154,6 +167,33 @@ startSite({
         }),
       );
     });
+
+    // Numbers marked data-count count up from zero as they scroll into view (Careers highlights).
+    gsap.utils.toArray("[data-count]").forEach((el) => {
+      const end = Number(el.dataset.count);
+      const n = { v: 0 };
+      el.textContent = "0";
+      gsap.to(n, {
+        v: end,
+        duration: 1.6,
+        ease: "power2.out",
+        scrollTrigger: { trigger: el, start: "top 90%" },
+        onUpdate: () => (el.textContent = String(Math.round(n.v))),
+      });
+    });
+
+    // Role band (Careers): each row's track drifts further along as the page scrolls, opposite ways.
+    gsap.utils.toArray(".careers-marquee__row").forEach((row, i) =>
+      gsap.fromTo(
+        row.querySelector(".careers-marquee__track"),
+        { xPercent: i % 2 ? -12 : 0 },
+        {
+          xPercent: i % 2 ? 0 : -12,
+          ease: "none",
+          scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: 0.6 },
+        },
+      ),
+    );
 
     if (has("#faqList")) gsap.from(faqs, { y: 40, opacity: 0, duration: 1, stagger: 0.05, ease: "expo.out", scrollTrigger: { trigger: "#faqList", start: "top 85%" } });
     if (has(".svc-cards")) gsap.from(".svc-card", { y: 60, opacity: 0, duration: 1.1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".svc-cards", start: "top 82%" } });

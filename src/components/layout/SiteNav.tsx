@@ -1,33 +1,25 @@
+import { serviceAnchor, UNDERWATER_SERVICES } from "@/content/services";
+
 // NAV: full-width bar above the hero (Menu · 24/7 Support). It tucks away while scrolling down and returns on scroll
 // up. Menu opens a see-through drawer from the left over a light scrim, so the page stays visible behind (site.js).
 type Props = {
   /** On the homepage the drawer links glide to sections on the page; elsewhere they lead back to the homepage. */
   home?: boolean;
-  /** Where "Contact" goes: the footer on this page, or the homepage's footer when the page has none. */
-  contactHref?: string;
 };
 
-// [homepage section id, label]. "Our Purpose" is its own page.
-const SECTIONS = [
-  ["top", "Home"],
-  [null, "Our Purpose"],
-  ["about", "About"],
-  ["services", "Services"],
-  ["certifications", "Certifications"],
-  ["ports", "Ports"],
-  ["testimonials", "Testimonials"],
-  ["branches", "Branches"],
-  ["insights", "Insights"],
-  ["contact", "Contact"],
-] as const;
+// The four menu entries. Underwater Services also lists the services beneath it; each one scrolls to that service
+// in the homepage Services section (its own page is linked from there).
+type Entry = { label: string; href: string; services?: boolean };
 
-export default function SiteNav({ home = false, contactHref = "#contact" }: Props) {
-  const hrefFor = (id: (typeof SECTIONS)[number][0]) => {
-    if (id === null) return "/our-purpose";
-    if (id === "contact") return contactHref;
-    if (home) return `#${id}`;
-    return id === "top" ? "/" : `/#${id}`;
-  };
+export default function SiteNav({ home = false }: Props) {
+  const ENTRIES: Entry[] = [
+    { label: "Home", href: home ? "#top" : "/" },
+    { label: "Underwater Services", href: home ? "#services" : "/#services", services: true },
+    { label: "Ship Agency Services", href: "/ship-agency-services" },
+    { label: "Contact", href: "/contact-us" },
+  ];
+  // Running index for the staggered fade-in, across entries and service links alike.
+  let i = 0;
 
   return (
     <>
@@ -47,7 +39,8 @@ export default function SiteNav({ home = false, contactHref = "#contact" }: Prop
           </span>
           <span>Menu</span>
         </button>
-        <a className="topbar__cta" href={contactHref} data-enquire="">
+        {/* Opens the enquiry form; without JavaScript it goes to the footer's contact details. */}
+        <a className="topbar__cta" href="#contact" data-enquire="">
           <span className="live-dot" />
           24/7 Support
         </a>
@@ -62,14 +55,27 @@ export default function SiteNav({ home = false, contactHref = "#contact" }: Prop
             </button>
           </div>
           <nav className="drawer__links" aria-label="Primary">
-            {SECTIONS.map(([id, label], i) => (
-              <a key={label} href={hrefFor(id)} style={{ "--i": String(i) }}>
-                <span className="drawer__num">{String(i + 1).padStart(2, "0")}</span>
-                {label}
-                <span className="drawer__arrow" aria-hidden="true">
-                  →
-                </span>
-              </a>
+            {ENTRIES.map(({ label, href, services }, n) => (
+              <div key={label} className="drawer__entry">
+                <a href={href} style={{ "--i": String(i++) }}>
+                  <span className="drawer__num">{String(n + 1).padStart(2, "0")}</span>
+                  {label}
+                  <span className="drawer__arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+                {services && (
+                  <ul className="drawer__sub" aria-label="Underwater services">
+                    {UNDERWATER_SERVICES.map((s) => (
+                      <li key={s.path}>
+                        <a href={`${home ? "" : "/"}#${serviceAnchor(s)}`} style={{ "--i": String(i++) }}>
+                          {s.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             ))}
           </nav>
           <div className="drawer__foot">

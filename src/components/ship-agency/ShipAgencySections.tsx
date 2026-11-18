@@ -42,7 +42,6 @@ export function ShipAgencyHero() {
   return (
     <InnerHero
       title="Ship Agency Services in UAE & Oman"
-      crumbs={[{ label: "Services", href: "/#services" }, { label: "Ship agency services" }]}
     >
       <h2 className="inner-hero__sub">End-to-End Ship Agency Solutions for Vessels in the GCC</h2>
       <div className="rm svc-hero__copy" data-readmore="">

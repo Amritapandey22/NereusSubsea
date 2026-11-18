@@ -1,13 +1,13 @@
 :root {
-  --ink: #04121f;
-  --deep: #061c2e;
+  --ink: #08304f;
+  --deep: #0c3d63;
   --navy: #2b2a73;
   --cyan: #4fd8ff;
   --teal: #2bb3d6;
   --text: #e8f4fa;
   --muted: #9fb7c6;
   --line: rgba(160, 220, 255, 0.18);
-  --glass: rgba(6, 28, 46, 0.55);
+  --glass: rgba(12, 61, 99, 0.55);
   --radius: 18px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
@@ -185,7 +185,7 @@ h2 {
   height: 64px;
   padding: 0 calc(16px + 32 * var(--fluid));
   border-bottom: 1px solid var(--line);
-  background: rgba(4, 18, 31, 0.88);
+  background: rgba(8, 48, 79, 0.88);
   /* No -webkit-backdrop-filter twin anywhere in this file: the build adds it for Safari. Written by hand after the
      standard property, Next.js's CSS compiler keeps only the -webkit- one and Chrome and Firefox lose the blur. */
   backdrop-filter: blur(14px);
@@ -275,7 +275,7 @@ h2 {
 .drawer__scrim {
   position: absolute;
   inset: 0;
-  background: rgba(2, 10, 20, 0.2);
+  background: rgba(4, 28, 50, 0.2);
   opacity: 0;
   transition: opacity 0.5s var(--ease);
 }
@@ -297,7 +297,7 @@ h2 {
   overflow-y: auto;
   border-right: 1px solid var(--line);
   /* Translucent so the page reads through the menu; the blur keeps its links legible. */
-  background: rgba(6, 28, 46, 0.32);
+  background: rgba(12, 61, 99, 0.32);
   backdrop-filter: blur(6px);
   box-shadow: 30px 0 80px -20px rgba(0, 0, 0, 0.45);
   translate: -100% 0;
@@ -369,7 +369,7 @@ h2 {
 /* A soft dark halo keeps text crisp over whatever shows through the see-through panel. */
 .drawer__panel a,
 .drawer__group {
-  text-shadow: 0 1px 2px rgba(2, 10, 20, 0.9), 0 0 18px rgba(2, 10, 20, 0.8);
+  text-shadow: 0 1px 2px rgba(4, 28, 50, 0.9), 0 0 18px rgba(4, 28, 50, 0.8);
 }
 
 .drawer__links a {
@@ -403,6 +403,51 @@ h2 {
 .drawer__links a:hover,
 .drawer__links a:focus-visible {
   color: var(--cyan);
+}
+
+/* Underwater Services' own pages, listed under it: smaller, indented to line up with the entry's text. */
+.drawer__sub {
+  display: grid;
+  margin: 0;
+  padding: 6px 0 12px calc(2ch + 16px);
+  border-bottom: 1px solid rgba(160, 220, 255, 0.1);
+  list-style: none;
+}
+
+.drawer__links .drawer__sub a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 4px 0;
+  border: 0;
+  font-size: calc(0.92rem + 1.6 * var(--fluid));
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #c6dbe6;
+}
+
+.drawer__links .drawer__sub a::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: rgba(79, 216, 255, 0.55);
+  transition: width 0.3s var(--ease);
+}
+
+.drawer__links .drawer__sub a:hover,
+.drawer__links .drawer__sub a:focus-visible {
+  color: var(--cyan);
+}
+
+.drawer__links .drawer__sub a:hover::before,
+.drawer__links .drawer__sub a:focus-visible::before {
+  width: 24px;
+}
+
+/* An entry with a list under it lets the list carry the divider. */
+.drawer__entry:has(.drawer__sub) > a {
+  border-bottom: 0;
 }
 
 .drawer__num {
@@ -528,7 +573,7 @@ h2 {
 }
 
 .spot-dim {
-  fill: rgba(4, 18, 31, 0.62);
+  fill: rgba(8, 48, 79, 0.62);
   opacity: 0;
   transition: opacity 0.6s var(--ease);
   pointer-events: none;
@@ -595,7 +640,7 @@ h2 {
 }
 
 .spot__tag rect {
-  fill: rgba(4, 18, 31, 0.82);
+  fill: rgba(8, 48, 79, 0.82);
   stroke: rgba(79, 216, 255, 0.55);
   stroke-width: 1;
 }
@@ -700,7 +745,7 @@ h2 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-  background: rgba(4, 18, 31, 0.72);
+  background: rgba(8, 48, 79, 0.72);
   backdrop-filter: blur(10px);
   transition:
     background 0.3s,
@@ -749,7 +794,7 @@ h2 {
   padding: 26px 26px 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(4, 18, 31, 0.78);
+  background: rgba(8, 48, 79, 0.78);
   backdrop-filter: blur(16px);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   opacity: 0;
@@ -947,7 +992,7 @@ h2 {
 /* Plunge layer: parked below the hero; motion.js scrubs it up so the viewer sinks under the surface.
    Its bottom colour (--water) is the colour the About section opens on, so there is no seam. */
 :root {
-  --water: #0a3550;
+  --water: #0f4a72;
 }
 
 /* Solid water at the hero's bottom edge, independent of the footage's scroll transform. */
@@ -1050,7 +1095,7 @@ h2 {
 .dive__window {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, var(--water) 0%, #06263f 45%, var(--ink) 100%);
+  background: linear-gradient(180deg, var(--water) 0%, #0b3a5f 45%, var(--ink) 100%);
 }
 
 /* Blurred, enlarged still of the same scene extends the water and hull beyond the video frame */
@@ -1134,8 +1179,8 @@ h2 {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(2, 14, 26, 0.8) 0%, rgba(2, 14, 26, 0.3) 32%, transparent 48%),
-    linear-gradient(0deg, rgba(2, 14, 26, 0.6), transparent 30%);
+    linear-gradient(90deg, rgba(5, 34, 58, 0.8) 0%, rgba(5, 34, 58, 0.3) 32%, transparent 48%),
+    linear-gradient(0deg, rgba(5, 34, 58, 0.6), transparent 30%);
 }
 
 .dive__caustics {
@@ -1261,9 +1306,10 @@ h2 {
 }
 
 .dive__facts span {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
+  font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--muted);
+  color: #d8ecf5;
 }
 
 .dive__steps {
@@ -1303,7 +1349,7 @@ h2 {
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(3, 18, 32, 0.6);
+  background: rgba(6, 40, 68, 0.6);
   backdrop-filter: blur(12px);
   opacity: 0;
   visibility: hidden;
@@ -1351,7 +1397,7 @@ h2 {
   inset: auto 0 0;
   z-index: 2;
   border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(3, 18, 32, 0.55), rgba(3, 18, 32, 0.92));
+  background: linear-gradient(180deg, rgba(6, 40, 68, 0.55), rgba(6, 40, 68, 0.92));
   backdrop-filter: blur(10px);
 }
 
@@ -1602,7 +1648,17 @@ h2 {
   color: #d8ecf5;
 }
 
-/* A pill that opens its own service page. */
+/* Water over the pinned Services slides (water-surface.js): light only, click-through. */
+.water-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* A pill that opens a service page. */
 .svc__list li:has(a) {
   padding: 0;
   border-color: rgba(79, 216, 255, 0.55);
@@ -1800,7 +1856,7 @@ h2 {
   padding: 6px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(6, 28, 46, 0.6);
+  background: rgba(12, 61, 99, 0.6);
   color: var(--text);
   font: inherit;
   text-align: left;
@@ -1842,11 +1898,6 @@ h2 {
 .office-pick b {
   font-size: calc(0.9rem + 1.6 * var(--fluid));
   line-height: 1.3;
-}
-
-.office-pick small {
-  font-size: 0.76rem;
-  color: var(--muted);
 }
 
 /* While an office is chosen the port list steps back. */
@@ -2107,7 +2158,7 @@ h2 {
   padding: 5px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(4, 18, 31, 0.72);
+  background: rgba(8, 48, 79, 0.72);
   backdrop-filter: blur(8px);
   translate: -50% 0;
 }
@@ -2189,9 +2240,10 @@ h2 {
   overflow: visible;
 }
 
+/* Land reads clearly against the blue sea. */
 .ports__land {
-  fill: rgba(79, 216, 255, 0.13);
-  stroke: rgba(79, 216, 255, 0.55);
+  fill: rgba(79, 216, 255, 0.22);
+  stroke: rgba(120, 228, 255, 0.75);
   stroke-width: 0.6;
   vector-effect: non-scaling-stroke;
 }
@@ -2473,7 +2525,7 @@ h2 {
   padding: 12px 18px 14px;
   border: 1px solid rgba(79, 216, 255, 0.4);
   border-radius: 14px;
-  background: rgba(4, 18, 31, 0.9);
+  background: rgba(8, 48, 79, 0.9);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
   text-align: center;
   white-space: nowrap;
@@ -2563,6 +2615,18 @@ h2 {
   color: var(--cyan);
 }
 
+/* The ports an office covers, between its region and its address. */
+.office__ports {
+  margin: -6px 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #d8ecf5;
+}
+
+.office__ports strong {
+  color: var(--text);
+}
+
 .office address {
   font-style: normal;
   color: var(--muted);
@@ -2627,8 +2691,8 @@ h2 {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 70% 60% at 50% 55%, rgba(4, 18, 31, 0.35), rgba(4, 18, 31, 0.85) 80%),
-    linear-gradient(180deg, rgba(6, 28, 46, 0.9) 0%, rgba(4, 18, 31, 0.2) 30%, rgba(4, 18, 31, 0.55) 70%, var(--ink) 100%);
+    radial-gradient(ellipse 70% 60% at 50% 55%, rgba(8, 48, 79, 0.35), rgba(8, 48, 79, 0.85) 80%),
+    linear-gradient(180deg, rgba(12, 61, 99, 0.9) 0%, rgba(8, 48, 79, 0.2) 30%, rgba(8, 48, 79, 0.55) 70%, var(--ink) 100%);
 }
 
 /* Light shafts from the surface. */
@@ -2760,10 +2824,19 @@ h2 {
 
 .footer__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: calc(32px + 40 * var(--fluid));
   padding: calc(48px + 32 * var(--fluid)) 0 calc(40px + 24 * var(--fluid));
   border-bottom: 1px solid var(--line);
+}
+
+/* White plate so the whole logo, including its navy base, stays visible on the dark footer. */
+.footer__logo {
+  display: inline-block;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 30px -12px rgba(79, 216, 255, 0.35);
 }
 
 .footer__about img {
@@ -3029,7 +3102,7 @@ h2 {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 28px;
-  background: #0b2a44;
+  background: #104a72;
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
 }
 
@@ -3115,7 +3188,7 @@ h2 {
   border-color: rgba(79, 216, 255, 0.45);
   background:
     radial-gradient(ellipse 80% 60% at 100% 0%, rgba(79, 216, 255, 0.16), transparent 70%),
-    linear-gradient(160deg, rgba(43, 42, 115, 0.55), rgba(6, 28, 46, 0.9));
+    linear-gradient(160deg, rgba(43, 42, 115, 0.55), rgba(12, 61, 99, 0.9));
 }
 
 /* Collapsed face: number on top, logo mark, name reading up the panel. */
@@ -3334,7 +3407,7 @@ h2 {
   inset: 0;
   background:
     radial-gradient(ellipse 60% 50% at 80% 10%, rgba(79, 216, 255, 0.18), transparent 70%),
-    rgba(4, 18, 31, 0.94);
+    rgba(8, 48, 79, 0.94);
   backdrop-filter: blur(6px);
   clip-path: circle(0 at 50% 50%);
 }
@@ -3353,7 +3426,7 @@ h2 {
   overflow: auto;
   border: 1px solid rgba(79, 216, 255, 0.3);
   border-radius: 24px;
-  background: linear-gradient(160deg, rgba(43, 42, 115, 0.5), rgba(6, 28, 46, 0.96) 60%);
+  background: linear-gradient(160deg, rgba(43, 42, 115, 0.5), rgba(12, 61, 99, 0.96) 60%);
   box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.8);
   overscroll-behavior: contain;
 }
@@ -3470,7 +3543,7 @@ h2 {
   padding: 12px 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(4, 18, 31, 0.6);
+  background: rgba(8, 48, 79, 0.6);
   color: var(--text);
   font: inherit;
   transition:
@@ -3645,6 +3718,62 @@ html.is-locked body {
   transform-origin: left;
 }
 
+/* Counter and bar beside the arrows that bring in the rest of the testimonials. */
+.voices__nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.voices__arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.voices__arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(79, 216, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(79, 216, 255, 0.08);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s,
+    opacity 0.3s;
+}
+
+.voices__arrow:hover:not(:disabled) {
+  border-color: var(--cyan);
+  background: rgba(79, 216, 255, 0.2);
+  box-shadow: 0 0 0 5px rgba(79, 216, 255, 0.14);
+}
+
+.voices__arrow:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.voices__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.voices__arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .voices__viewport {
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -3691,7 +3820,7 @@ html.is-locked body {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 24px;
-  background: linear-gradient(160deg, rgba(43, 42, 115, 0.5), rgba(6, 28, 46, 0.85));
+  background: linear-gradient(160deg, rgba(43, 42, 115, 0.5), rgba(12, 61, 99, 0.85));
 }
 
 .quote blockquote::before {
@@ -4167,7 +4296,7 @@ html.lenis body {
   position: absolute;
   inset: 0;
   opacity: calc(var(--depth, 0) * 0.6);
-  background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, rgba(2, 10, 20, 0.85) 100%);
+  background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, rgba(4, 28, 50, 0.85) 100%);
 }
 
 /* Cursor ripples (desktop pointer): spawned by ocean.js, removed when the animation ends. */
@@ -4309,7 +4438,7 @@ html.lenis body {
 .dive-fx__deep {
   inset: 0;
   opacity: 0;
-  background: radial-gradient(ellipse 90% 70% at 50% 40%, transparent 55%, rgba(2, 10, 20, 0.45) 100%);
+  background: radial-gradient(ellipse 90% 70% at 50% 40%, transparent 55%, rgba(4, 28, 50, 0.45) 100%);
 }
 
 /* Without motion (reduced motion, data saver) the layer is never created; this guards any static copy. */

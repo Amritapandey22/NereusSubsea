@@ -9,7 +9,7 @@ import "@/styles/service.css";
 import "@/styles/inner.css";
 
 export const metadata: Metadata = {
-  title: "Company Policy | Nereus Subsea",
+  title: "Company Policies | Nereus Subsea",
   description:
     "Nereus Subsea company policies: Health, Safety & Environment (Target Zero), Quality, Code of Business Conduct & Ethics, and Confidential Information Protection.",
   alternates: { canonical: "/company-policy" },
@@ -17,15 +17,15 @@ export const metadata: Metadata = {
 
 const schema = pageSchema({
   path: "/company-policy",
-  crumb: "Company policy",
-  schema: { "@type": "WebPage", name: "Company Policy" },
+  crumb: "Company policies",
+  schema: { "@type": "WebPage", name: "Company Policies" },
 });
 
 export default function CompanyPolicyPage() {
   return (
     <SiteShell script="service" ocean={false}>
       <main id="main">
-        <InnerHero title="Company Policy" crumbs={[{ label: "Company policy" }]} short />
+        <InnerHero title="Company Policies" short />
         <PolicyIndex />
         <PolicySections />
       </main>

@@ -1,4 +1,4 @@
-/* Shared by inner pages (Our Purpose, service pages): gradient or footage hero with breadcrumbs and a big
+/* Shared by inner pages (Our Purpose, service pages): gradient or footage hero with a big
    uppercase title whose characters rise in (page.js), centred headings, and words that light up on scroll. */
 
 /* ---------- Hero ---------- */
@@ -11,7 +11,7 @@
   background:
     radial-gradient(ellipse 70% 60% at 70% 0%, rgba(79, 216, 255, 0.22), transparent 70%),
     radial-gradient(ellipse 50% 60% at 15% 80%, rgba(43, 42, 115, 0.6), transparent 70%),
-    linear-gradient(180deg, #0b2a44 0%, var(--ink) 70%, var(--water) 100%);
+    linear-gradient(180deg, #104a72 0%, var(--ink) 70%, var(--water) 100%);
 }
 
 /* Slow-moving shafts of light from the surface. */
@@ -47,24 +47,8 @@
   margin-inline: auto;
 }
 
-.pg-crumbs {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 22px;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
 
-.pg-crumbs a {
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.3s;
-}
 
-.pg-crumbs a:hover,
-.pg-crumbs [aria-current] {
-  color: var(--text);
-}
 
 .pg-hero__title {
   max-width: 12ch;

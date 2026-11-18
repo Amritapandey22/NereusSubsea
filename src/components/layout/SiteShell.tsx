@@ -15,22 +15,19 @@ type Props = {
   script: PageScriptName;
   /** The homepage: menu links glide within the page, and the Services water-ripple filter is included. */
   home?: boolean;
-  /** Some pages end on their own call to action and leave the footer out. */
-  footer?: boolean;
   /** Background ambience: sunlight caustics, drifting particles, edge darkness, cursor ripples. */
   ocean?: boolean;
 };
 
-export default function SiteShell({ children, script, home = false, footer = true, ocean = true }: Props) {
+export default function SiteShell({ children, script, home = false, ocean = true }: Props) {
   return (
     <DevRefreshGuard>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      {/* Without a footer there is no #contact on the page: Contact links go to the homepage footer instead. */}
-      <SiteNav home={home} contactHref={footer ? "#contact" : "/#contact"} />
+      <SiteNav home={home} />
       {children}
-      {footer && <SiteFooter />}
+      <SiteFooter />
       {ocean && <OceanLayer />}
       {home && <WaterRippleFilter />}
       <EnquiryDialog />
