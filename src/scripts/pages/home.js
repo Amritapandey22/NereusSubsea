@@ -2,6 +2,7 @@
 // Shared behaviour (nav, enquiry, footer, motion, ocean) lives in site.js.
 import { initHeroSpots } from "../hero-spots.js";
 import { allowVideo, afterLoad, clamp, reduceMotion, site, startSite } from "../site.js";
+import { createWaterSurface } from "../water-surface.js";
 
 /* ---------- Hero film: plays once per page load, then holds its last frame ---------- */
 const heroVideo = document.getElementById("heroVideo");
@@ -167,22 +168,34 @@ if (reduceMotion) {
   mottoPhrases.forEach((m) => m.classList.add("is-lit"));
 }
 
-/* ---------- Testimonials swipe row: counter follows native scrolling (desktop pinning drives it in motion.js) ---------- */
-const voicesViewport = document.querySelector(".voices__viewport");
-const voicesCards = [...document.querySelectorAll(".quote")];
-const voicesIndex = document.getElementById("voicesIndex");
-const voicesBar = document.getElementById("voicesBar");
-voicesViewport.addEventListener(
-  "scroll",
-  () => {
-    const max = voicesViewport.scrollWidth - voicesViewport.clientWidth;
-    const p = max > 0 ? voicesViewport.scrollLeft / max : 0;
-    const n = voicesCards.length;
-    voicesIndex.textContent = String(Math.round(p * (n - 1)) + 1).padStart(2, "0");
-    voicesBar.style.transform = `scaleX(${(1 + p * (n - 1)) / n})`;
-  },
-  { passive: true },
-);
+
+/* ---------- Services buttons: the water stirs where the cursor reaches a button ---------- */
+// A thin layer of water over the pinned slides (water-surface.js). As the cursor reaches a service button a small
+// ripple starts there, and moving over the button keeps stirring it gently; the water is heavily damped, so the
+// ripples stay close to the button and fade quickly. Desktop only (where the slides are pinned), not for reduced
+// motion; the buttons themselves are plain links.
+const servicesEl = document.getElementById("services");
+let surface = null;
+let surfaceTried = false;
+const water = () => {
+  if (!surfaceTried && !reduceMotion && servicesEl.classList.contains("is-pinned")) {
+    surfaceTried = true;
+    surface = createWaterSurface(servicesEl.querySelector(".services__stage"), { damping: 0.915 });
+  }
+  return surface;
+};
+servicesEl.querySelectorAll(".svc__list a").forEach((link) => {
+  const pill = link.closest("li");
+  let last = 0;
+  pill.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") water()?.drop(e.clientX, e.clientY, { radius: 2.5, strength: 0.6 });
+  });
+  pill.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || e.timeStamp - last < 70) return;
+    last = e.timeStamp;
+    water()?.drop(e.clientX, e.clientY, { radius: 1.8, strength: 0.14 });
+  });
+});
 
 /* ---------- Ports map: code + map data fetched only when the section approaches ---------- */
 const portsEl = document.getElementById("ports");

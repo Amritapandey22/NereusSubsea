@@ -83,6 +83,10 @@ window.addEventListener(
 
 /* ---------- In-page links: one eased glide, longer for longer distances ---------- */
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+// Where to scroll for an element: its top under the bar, or, for a slide inside a pinned sequence (the homepage
+// services on desktop), the point in the sequence where it is shown (set by motion.js).
+const scrollYFor = (el, offset = 64) =>
+  !el ? 0 : el.scrollTarget ? el.scrollTarget() : el.getBoundingClientRect().top + window.scrollY - offset;
 export function glideTo(target, offset = 64) {
   const el = target === "#top" ? null : typeof target === "string" ? document.querySelector(target) : target;
   if (target === "#top" ? false : !el) return;
@@ -90,7 +94,7 @@ export function glideTo(target, offset = 64) {
     (el || root).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     return;
   }
-  const y = el ? el.getBoundingClientRect().top + window.scrollY - offset : 0;
+  const y = scrollYFor(el, offset);
   const distance = Math.abs(y - window.scrollY);
   const duration = clamp(1.1 + (distance / window.innerHeight) * 0.28, 1.5, 3.6);
   site.motion.lenis.scrollTo(y, { duration, easing: easeInOutCubic });
@@ -137,6 +141,35 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0.2 },
 );
 document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
+
+/* ---------- Testimonials row: counter, bar and arrows for the native swipe row. On desktop motion.js pins the
+   section and drives them instead (section.voicesStep). ---------- */
+document.querySelectorAll(".voices").forEach((section) => {
+  const viewport = section.querySelector(".voices__viewport");
+  const cards = [...section.querySelector(".voices__track").children];
+  const n = cards.length;
+  const index = section.querySelector(".voices__progress span");
+  const bar = section.querySelector(".voices__progress b");
+  const [prev, next] = [-1, 1].map((d) => section.querySelector(`[data-voices-step="${d}"]`));
+  const sync = () => {
+    const max = viewport.scrollWidth - viewport.clientWidth;
+    const p = max > 0 ? viewport.scrollLeft / max : 0;
+    index.textContent = String(Math.round(p * (n - 1)) + 1).padStart(2, "0");
+    bar.style.transform = `scaleX(${(1 + p * (n - 1)) / n})`;
+    prev.disabled = viewport.scrollLeft <= 1;
+    next.disabled = viewport.scrollLeft >= max - 1;
+  };
+  viewport.addEventListener("scroll", sync, { passive: true });
+  [prev, next].forEach((button) =>
+    button.addEventListener("click", () => {
+      const d = Number(button.dataset.voicesStep);
+      if (section.voicesStep) return section.voicesStep(d);
+      const step = cards[1].offsetLeft - cards[0].offsetLeft;
+      viewport.scrollBy({ left: d * step, behavior: reduceMotion ? "auto" : "smooth" });
+    }),
+  );
+  sync();
+});
 
 /* ---------- Enquiry forms ---------- */
 // The same form (components/layout/EnquiryForm) appears in the enquiry dialog on every page and inline on the Contact
@@ -352,6 +385,10 @@ export function startSite({ pageMotion } = {}) {
   afterLoad(() =>
     import("./motion.js").then((m) => {
       site.motion = m.initMotion(pageMotion);
+      // Arriving with a #section in the address (e.g. a menu link from another page): the browser scrolled there
+      // before the pinned sections were laid out, so go there again now that they are.
+      const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) site.motion.lenis.scrollTo(scrollYFor(target), { immediate: true, force: true });
     }),
   );
   // Pages that leave out the .ocean layer skip the ambience.

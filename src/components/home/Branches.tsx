@@ -13,6 +13,9 @@ export default function Branches() {
             </span>
             <h3>UAE</h3>
             <p className="office__region">Arabian Gulf · Gulf of Oman · Red Sea</p>
+            <p className="office__ports">
+              <strong>Ports covered:</strong> Fujairah, Khorfakkan, Jebel Ali, Port Khalid, DMCC, Port Rashid, Hamriyah
+            </p>
             <address>
               FTS Building, Plot 9/A, Office 103,
               <br />
@@ -40,7 +43,7 @@ export default function Branches() {
               🇬🇷
             </span>
             <h3>Greece</h3>
-            <p className="office__region">Mediterranean · Black Sea</p>
+            <p className="office__region">Greece, Europe & The Americas.</p>
             <address>
               Solomou 16, 16674 Glyfada,
               <br />

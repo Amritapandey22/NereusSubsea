@@ -30,7 +30,7 @@ export function initMotion(pageMotion) {
   greenReveal(document.getElementById("green"));
   certsReveal(document.getElementById("certifications"));
   portsReveal(document.getElementById("ports"));
-  voicesTrack(document.getElementById("testimonials"));
+  document.querySelectorAll(".voices").forEach(voicesTrack);
   closingSections();
   insightsReveal(document.getElementById("insights"));
   pageMotion?.({ gsap, ScrollTrigger, lenis });
@@ -211,12 +211,22 @@ function servicesSlides(section) {
     }
 
     tl.addLabel("end");
+    // Where each service is fully shown: just before the next one starts to hand over. glideTo (site.js) scrolls
+    // here when a link points at a slide, since the slide itself sits inside the pinned stage.
+    const shownAt = slides.map((_, i) => (i < n - 1 ? tl.labels[`out${i + 1}`] : tl.labels.end) - 0.05);
+    slides.forEach((s, i) => {
+      s.scrollTarget = () => {
+        const st = tl.scrollTrigger;
+        return st.start + (st.end - st.start) * (shownAt[i] / tl.duration());
+      };
+    });
     hide(parts[n - 1], "end");
     tl.to(cluster, { opacity: 0, y: -90, duration: 1 }, "end+=0.15");
     // Slow drift inside the shapes spans the whole sequence; added last so it doesn't stretch earlier holds.
     tl.fromTo(shapes.flatMap((s) => [...s.children]), { yPercent: -6 }, { yPercent: 6, ease: "none", duration: tl.duration() }, 0);
 
     return () => {
+      slides.forEach((s) => delete s.scrollTarget);
       cluster.remove();
       section.classList.remove("is-pinned");
       slides.forEach((s) => s.classList.remove("is-current"));
@@ -284,45 +294,70 @@ function greenReveal(section) {
   });
 }
 
-// Testimonials: desktop pins the section and scrubs the card row sideways in one straight line — same top,
-// same height, no tilt or vertical drift; only the track's x moves, eased by the scrub. Narrow screens keep
-// the native swipe row.
+// Testimonials: desktop pins the section and scrolling moves the card row sideways in one straight line until the
+// counter reaches SCROLL_CARDS, then the page moves on; the arrows bring in the rest one at a time (and back). The
+// row's travel is split into one step per testimonial, so the counter moves by exactly one per arrow press and reads
+// n at the end. Only the track's x moves: the scroll part eased by the scrub, the arrow part by its own tween. Narrow
+// screens keep the native swipe row (site.js runs its counter and arrows).
+const SCROLL_CARDS = 3;
+
 function voicesTrack(section) {
-  if (!section) return;
   const stage = section.querySelector(".voices__stage");
-  const track = section.querySelector("#voicesTrack");
+  const track = section.querySelector(".voices__track");
   const cards = [...track.children];
-  const bar = section.querySelector("#voicesBar");
-  const counter = section.querySelector("#voicesIndex");
+  const bar = section.querySelector(".voices__progress b");
+  const counter = section.querySelector(".voices__progress span");
+  const [prev, next] = [-1, 1].map((d) => section.querySelector(`[data-voices-step="${d}"]`));
   const n = cards.length;
   const mm = gsap.matchMedia();
 
   mm.add("(min-width: 901px)", () => {
     section.classList.add("is-pinned");
-    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-    let current = -1;
+    const maxShift = () => Math.max(0, track.scrollWidth - window.innerWidth);
+    const step = () => maxShift() / (n - 1);
+    const scrollShift = () => Math.min(maxShift(), step() * (SCROLL_CARDS - 1));
+    const state = { scroll: 0, extra: 0 };
 
-    gsap.to(track, {
-      x: () => -distance(),
+    const apply = () => {
+      const max = maxShift();
+      const shift = Math.min(max, Math.max(0, state.scroll + state.extra));
+      gsap.set(track, { x: -shift });
+      const p = max > 0 ? shift / max : 0;
+      bar.style.transform = `scaleX(${(1 + p * (n - 1)) / n})`;
+      counter.textContent = String(Math.round(p * (n - 1)) + 1).padStart(2, "0");
+      prev.disabled = shift <= 1;
+      next.disabled = shift >= max - 1;
+    };
+
+    gsap.to(state, {
+      scroll: () => scrollShift(),
       ease: "none",
+      onUpdate: apply,
       scrollTrigger: {
         trigger: stage,
         pin: true,
         start: "top top",
-        end: () => `+=${distance()}`,
+        end: () => `+=${scrollShift()}`,
         scrub: 1.2,
         invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          bar.style.transform = `scaleX(${(1 + self.progress * (n - 1)) / n})`;
-          const i = Math.round(self.progress * (n - 1));
-          if (i === current) return;
-          current = i;
-          counter.textContent = String(i + 1).padStart(2, "0");
-        },
+        onRefresh: apply,
+        // Scrolling back above the section returns the row to its start.
+        onLeaveBack: () => gsap.to(state, { extra: 0, duration: 0.8, ease: "expo.out", onUpdate: apply }),
       },
     });
 
-    return () => section.classList.remove("is-pinned");
+    // Arrows: one step further along (or back) from wherever the row is, snapped to a step.
+    section.voicesStep = (d) => {
+      const target = Math.min(maxShift(), Math.max(0, (Math.round((state.scroll + state.extra) / step()) + d) * step()));
+      gsap.to(state, { extra: target - state.scroll, duration: 0.9, ease: "expo.out", overwrite: true, onUpdate: apply });
+    };
+    apply();
+
+    return () => {
+      section.classList.remove("is-pinned");
+      delete section.voicesStep;
+      gsap.set(track, { x: 0 });
+    };
   });
 
   mm.add("(max-width: 900px)", () => {
