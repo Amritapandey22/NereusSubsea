@@ -83,6 +83,39 @@ faqs.forEach((item) =>
   }),
 );
 
+/* ---------- Blog index: topic filter, and cards shown a page at a time ---------- */
+const blog = document.querySelector("[data-blog]");
+if (blog) {
+  const PAGE = 12;
+  const cards = [...blog.querySelectorAll("#blogGrid .post")];
+  const filters = [...blog.querySelectorAll(".blog__filter")];
+  const more = blog.querySelector("#blogMore");
+  let topic = "";
+  let shown = PAGE;
+  const render = () => {
+    const matching = cards.filter((card) => !topic || card.dataset.topic === topic);
+    cards.forEach((card) => (card.hidden = !matching.slice(0, shown).includes(card)));
+    more.hidden = matching.length <= shown;
+    more.textContent = `Show more articles (${matching.length - shown} more)`;
+  };
+  filters.forEach((button) =>
+    button.addEventListener("click", () => {
+      topic = button.dataset.filter;
+      shown = PAGE;
+      filters.forEach((b) => {
+        b.classList.toggle("is-on", b === button);
+        b.setAttribute("aria-pressed", String(b === button));
+      });
+      render();
+    }),
+  );
+  more.addEventListener("click", () => {
+    shown += PAGE;
+    render();
+  });
+  render();
+}
+
 /* ---------- UAE ports map: its code is fetched only when the section approaches ---------- */
 const uaePorts = document.getElementById("uaePorts");
 if (uaePorts) {

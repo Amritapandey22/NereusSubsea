@@ -998,3 +998,345 @@
     --cols: 1;
   }
 }
+
+/* ---------- Blog (components/blog) ---------- */
+/* Article pages: titles run long, so the hero title is a size down and wider than on other inner pages. */
+.inner-hero:has(.article-meta) .inner-hero__title {
+  max-width: 28ch;
+  font-size: calc(1.7rem + 8.8 * var(--fluid));
+}
+
+/* Under the title: Blog · topic · date · reading time. */
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  margin: calc(18px + 6 * var(--fluid)) 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.article-meta > * + *::before {
+  content: "·";
+  margin: 0 0.75em;
+  color: var(--muted);
+}
+
+.article-meta a,
+.article-meta span:first-of-type {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.article-meta a:hover {
+  text-decoration: underline;
+}
+
+/* Index: the newest article, image beside its opening lines. */
+.blog-feature {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: calc(24px + 32 * var(--fluid));
+  margin-bottom: calc(64px + 48 * var(--fluid));
+  padding: calc(16px + 8 * var(--fluid));
+  border: 1px solid rgba(79, 216, 255, 0.18);
+  border-radius: calc(var(--radius) + 8px);
+  color: inherit;
+  text-decoration: none;
+  background: var(--glass);
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s var(--ease);
+}
+
+.blog-feature:hover {
+  border-color: rgba(79, 216, 255, 0.45);
+  box-shadow: 0 30px 80px -30px rgba(79, 216, 255, 0.35);
+}
+
+.blog-feature__media {
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.blog-feature__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.8s var(--ease);
+}
+
+.blog-feature:hover .blog-feature__media img {
+  scale: 1.04;
+}
+
+.blog-feature__body {
+  padding: 8px calc(8px + 16 * var(--fluid)) 8px 0;
+}
+
+.svc-sec .blog-feature h2 {
+  margin-bottom: 14px;
+  font-size: calc(1.45rem + 8 * var(--fluid));
+  text-wrap: balance;
+}
+
+.blog-feature__excerpt {
+  margin: 0 0 22px;
+  color: #d4e6ef;
+}
+
+/* Index: heading with the topic filter beside it. */
+.blog__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-bottom: calc(30px + 16 * var(--fluid));
+}
+
+.svc-sec .blog__head h2 {
+  margin-bottom: 0;
+}
+
+.blog__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blog__filter {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(79, 216, 255, 0.35);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(79, 216, 255, 0.06);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.blog__filter:hover {
+  border-color: var(--cyan);
+}
+
+.blog__filter.is-on {
+  border-color: var(--cyan);
+  color: var(--ink);
+  background: var(--cyan);
+}
+
+.blog__grid {
+  row-gap: calc(40px + 24 * var(--fluid));
+}
+
+.blog__more {
+  display: flex;
+  justify-content: center;
+  margin: calc(40px + 20 * var(--fluid)) 0 0;
+}
+
+/* Article: a reading column with the cover on top. */
+.article-col {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.article__cover {
+  margin: 0 0 calc(32px + 20 * var(--fluid));
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+}
+
+.article__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The article's own HTML (plain tags only). */
+.article {
+  font-size: calc(1rem + 1.6 * var(--fluid));
+  line-height: 1.75;
+  color: #d4e6ef;
+  overflow-wrap: break-word;
+}
+
+.article > :first-child {
+  margin-top: 0;
+}
+
+.article p {
+  margin: 0 0 1.15em;
+}
+
+.svc-sec .article h2,
+.article h3,
+.article h4 {
+  margin: 1.9em 0 0.6em;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.svc-sec .article h2 {
+  font-size: calc(1.4rem + 6.4 * var(--fluid));
+}
+
+.article h3 {
+  font-size: calc(1.2rem + 4 * var(--fluid));
+}
+
+.article h4 {
+  font-size: calc(1.05rem + 2.4 * var(--fluid));
+}
+
+.article strong {
+  color: var(--text);
+}
+
+.article a {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-decoration-color: rgba(79, 216, 255, 0.45);
+  text-underline-offset: 3px;
+}
+
+.article a:hover {
+  text-decoration-color: var(--cyan);
+}
+
+.article ul,
+.article ol {
+  margin: 0 0 1.3em;
+  padding-left: 1.3em;
+}
+
+.article li {
+  margin-bottom: 0.5em;
+  padding-left: 0.25em;
+}
+
+.article li::marker {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.article li > p {
+  margin-bottom: 0.4em;
+}
+
+.article img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.6em auto;
+  border-radius: var(--radius);
+}
+
+.article figure {
+  margin: 1.8em 0;
+}
+
+.article figure img {
+  margin: 0 auto;
+}
+
+.article figcaption {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.article blockquote {
+  margin: 1.8em 0;
+  padding: 4px 0 4px 22px;
+  border-left: 3px solid var(--cyan);
+  font-size: 1.08em;
+  color: var(--text);
+}
+
+.article cite {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  font-style: normal;
+  color: var(--muted);
+}
+
+.article table {
+  display: block;
+  width: 100%;
+  margin: 1.8em 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.94em;
+}
+
+.article td,
+.article th {
+  padding: 12px 14px;
+  border: 1px solid rgba(79, 216, 255, 0.2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article tr:first-child td,
+.article th {
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(79, 216, 255, 0.08);
+}
+
+.article__back {
+  margin: calc(36px + 16 * var(--fluid)) 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(79, 216, 255, 0.18);
+}
+
+.article__back a {
+  font-weight: 600;
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.article__back a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .blog-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-feature__body {
+    padding: 0 8px 12px;
+  }
+}
+
+/* Cards sit two across on tablets before stacking on phones. */
+@media (min-width: 620px) and (max-width: 900px) {
+  .blog__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* "Keep reading" under an article: heading and link share a baseline. */
+.svc-sec .insights__head h2 {
+  margin-bottom: 0;
+}

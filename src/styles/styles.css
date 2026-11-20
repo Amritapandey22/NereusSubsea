@@ -3841,8 +3841,9 @@ html.is-locked body {
   text-decoration: none;
 }
 
+/* Covers are wide banners with lettering, so the frame is wide too and little of them is cropped. */
 .post__media {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 19 / 10;
   margin: 0 0 20px;
   overflow: hidden;
   border-radius: var(--radius);
@@ -3854,7 +3855,6 @@ html.is-locked body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 20%;
 }
 
 .post__link:hover .post__media {
@@ -3898,6 +3898,57 @@ html.is-locked body {
 .post__cta i {
   font-style: normal;
   color: var(--cyan);
+}
+
+/* Article cards (homepage Insights, blog index, "Keep reading"): a bordered glass card with the cover flush to its top
+   edge; rows of cards share one height. */
+.insights__grid {
+  align-items: stretch;
+}
+
+.post {
+  --pad: calc(18px + 6 * var(--fluid));
+  overflow: hidden;
+  border: 1px solid rgba(79, 216, 255, 0.28);
+  border-radius: calc(var(--radius) + 4px);
+  background: linear-gradient(180deg, rgba(79, 216, 255, 0.08), rgba(8, 48, 79, 0.4));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 44px -28px rgba(0, 0, 0, 0.7);
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s var(--ease),
+    translate 0.4s var(--ease);
+}
+
+.post:hover {
+  border-color: rgba(79, 216, 255, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 26px 60px -26px rgba(79, 216, 255, 0.4);
+  translate: 0 -4px;
+}
+
+.post__link {
+  padding: 0 var(--pad) calc(var(--pad) + 2px);
+}
+
+.post .post__media {
+  margin: 0 calc(-1 * var(--pad)) 20px;
+  border-bottom: 1px solid rgba(79, 216, 255, 0.2);
+  border-radius: 0;
+}
+
+.post__link:hover .post__media {
+  box-shadow: none;
+}
+
+.post__media img {
+  transition: scale 0.8s var(--ease);
+}
+
+.post:hover .post__media img {
+  scale: 1.05;
 }
 
 /* Reveal on scroll */

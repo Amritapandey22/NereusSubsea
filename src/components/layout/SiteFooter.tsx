@@ -102,9 +102,7 @@ export default function SiteFooter() {
               <a href="/contact-us">Contact Us</a>
             </li>
             <li>
-              <a href="https://www.nereussubsea.com/blog/" target="_blank" rel="noopener">
-                Blog
-              </a>
+              <a href="/blog">Blog</a>
             </li>
             <li>
               <a href="https://www.nereussubsea.com/newsletter" target="_blank" rel="noopener">

@@ -372,8 +372,8 @@ function voicesTrack(section) {
   });
 }
 
-// Insights: each image arrives with the tide (wave-edged reveal, sea.js) while the photo settles from a zoom; copy follows;
-// the middle card drifts against scroll on desktop for a staggered-column feel.
+// Insights: each image arrives with the tide (wave-edged reveal, sea.js) while the photo settles from a zoom; copy follows.
+// The cards stay in one even row.
 function insightsReveal(section) {
   if (!section) return;
   const posts = [...section.querySelectorAll(".post")];
@@ -398,13 +398,6 @@ function insightsReveal(section) {
     scrollTrigger: { trigger: section, start: "top 80%" },
   });
 
-  gsap.matchMedia().add("(min-width: 901px)", () => {
-    gsap.fromTo(
-      posts[1],
-      { y: 70 },
-      { y: -40, ease: "none", scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: true } },
-    );
-  });
 }
 
 function portsReveal(section) {
