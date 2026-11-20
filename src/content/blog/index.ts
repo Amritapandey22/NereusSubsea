@@ -23,7 +23,7 @@ export type Post = {
 /** How long a fetched copy of the blog is reused before WordPress is asked again (seconds). */
 export const REFRESH = 600;
 /** How long to wait for WordPress before falling back to the snapshot (ms). */
-const FETCH_TIMEOUT = 8000;
+const FETCH_TIMEOUT = 15000;
 
 const API =
   "https://www.nereussubsea.com/blog/wp-json/wp/v2/posts?per_page=100&_embed=wp:featuredmedia,wp:term" +
@@ -99,8 +99,8 @@ async function fetchPage(page: number) {
   }
 }
 
-/** Every article, newest first. Cached per render, and across requests for REFRESH seconds. */
-export const getPosts = cache(async (): Promise<Post[]> => {
+/** Every article from WordPress, newest first; the snapshot if WordPress cannot be reached. */
+async function loadPosts(): Promise<{ posts: Post[]; live: boolean }> {
   try {
     const all: WpPost[] = [];
     for (let page = 1; page <= 10; page++) {
@@ -112,11 +112,28 @@ export const getPosts = cache(async (): Promise<Post[]> => {
     }
     if (!all.length) throw new Error("WordPress returned no posts");
     const slugs = new Set(all.map((p) => p.slug));
-    return all.map((p) => toPost(p, slugs)).sort((a, b) => b.date.localeCompare(a.date));
+    return { posts: all.map((p) => toPost(p, slugs)).sort((a, b) => b.date.localeCompare(a.date)), live: true };
   } catch (error) {
     console.error("[blog] live fetch failed, serving the bundled snapshot:", error);
-    return SNAPSHOT;
+    return { posts: SNAPSHOT, live: false };
   }
+}
+
+// One fetch per server process, shared by every page it renders: a build renders ~70 blog pages at once, and asking
+// WordPress for the whole blog once per page overloads it. A live result is reused for REFRESH seconds, a fallback
+// to the snapshot for one minute before WordPress is tried again.
+let shared: { at: number; ttl: number; result: Promise<{ posts: Post[]; live: boolean }> } | null = null;
+
+/** Every article, newest first. */
+export const getPosts = cache(async (): Promise<Post[]> => {
+  if (!shared || Date.now() - shared.at > shared.ttl) {
+    const entry = { at: Date.now(), ttl: REFRESH * 1000, result: loadPosts() };
+    shared = entry;
+    void entry.result.then(({ live }) => {
+      if (!live) entry.ttl = 60_000;
+    });
+  }
+  return (await shared.result).posts;
 });
 
 export const getPost = async (slug: string) => (await getPosts()).find((p) => p.slug === slug);
