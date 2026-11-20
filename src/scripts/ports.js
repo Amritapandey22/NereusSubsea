@@ -21,12 +21,32 @@ const planePoint = (ll) => {
   return { x: ((p.x - VB.x) / VB.w) * PLANE_W, y: ((p.y - VB.y) / VB.h) * PLANE_H };
 };
 
+// Singapore-office ports share one mobilisation window, set by each port's permits.
+const SG_MOBILISATION = "24 hrs – 3 days, subject to each port's permits";
+
 const mobilisation = (p) =>
-  p.name === p.office ? "Same day" : NEAR_REGIONS.test(p.region) ? "Within 24 h" : "48–72 h";
+  p.office === "Singapore" ? SG_MOBILISATION : p.name === p.office ? "Same day" : NEAR_REGIONS.test(p.region) ? "Within 24 h" : "48–72 h";
+
+// Ports served from the Greece office are covered through Nereus's worldwide coordination; they get this text and
+// the enquiry button (#portCta) instead of the mobilisation summary.
+const GLOBAL_COORDINATION =
+  "Nereus Subsea supports its clients with Worldwide Underwater Consulting & Coordination services via its vetted providers network.";
+const coordinated = (p) => p.office === "Greece";
+
+// ROV services are offered from Singapore only: ROV survey and ROV cleaning there, neither elsewhere.
+const services = (p) => [
+  ...CORE_SERVICES.filter((s) => s !== "ROV survey" || p.office === "Singapore"),
+  ...(p.office === "Singapore" ? ["ROV cleaning"] : []),
+  ...(p.agency ? ["Ship agency"] : []),
+];
 
 const summary = (p) =>
-  p.name === p.office
+  coordinated(p)
+    ? GLOBAL_COORDINATION
+    : p.name === p.office
     ? `Home port of our ${p.office} office — diver teams and equipment are based here, on call 24/7.`
+    : p.office === "Singapore"
+    ? `Served from our Singapore office — diver teams mobilise to ${p.port} in 24 hours to 3 days, subject to each port's permits.`
     : `Served from our ${p.office} office — diver teams typically mobilise to ${p.port} ${mobilisation(p) === "Within 24 h" ? "within 24 hours" : "in 48–72 hours"}.`;
 
 export function initPorts(root) {
@@ -140,9 +160,10 @@ export function initPorts(root) {
     $("portPrimary").textContent = p.port;
     $("portMob").textContent = mobilisation(p);
     $("portText").textContent = summary(p);
+    $("portCta").hidden = !coordinated(p);
     $("portIndex").textContent = String(active + 1).padStart(2, "0");
     $("portServices").replaceChildren(
-      ...[...CORE_SERVICES, ...(p.agency ? ["Ship agency"] : [])].map((s) => el("li", null, s)),
+      ...services(p).map((s) => el("li", null, s)),
     );
   }
 
@@ -161,6 +182,7 @@ export function initPorts(root) {
     $("portFactB").textContent = "Region";
     $("portMob").textContent = h.region;
     $("portText").textContent = `Diver teams from our ${name} office cover these ports:`;
+    $("portCta").hidden = true;
     $("portServices").replaceChildren(...served.map((p) => el("li", null, p.name)));
   }
 

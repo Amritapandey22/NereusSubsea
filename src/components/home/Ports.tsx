@@ -85,6 +85,15 @@ export default function Ports() {
             <p className="port-detail__text" id="portText">
               Home port of our UAE office — diver teams and equipment are based here, on call 24/7.
             </p>
+            {/* Ports served from the Greece office: worldwide consulting & coordination, with a direct email (ports.js) */}
+            <a
+              className="btn btn--small port-detail__cta"
+              id="portCta"
+              href="mailto:enquiry@nereussubsea.com?subject=Global%20underwater%20service%20enquiry"
+              hidden
+            >
+              Let&apos;s discuss your global underwater service needs
+            </a>
             <ul className="chips port-detail__services" id="portServices" />
           </div>
         </div>
