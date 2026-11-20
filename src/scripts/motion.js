@@ -85,11 +85,16 @@ function heroScroll(hero) {
 
   // At rest the frame is untouched (scale 1); the push-in only happens while scrolling away.
   const tl = gsap
-    .timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 } })
+    // From the very top of the page (the hero starts below the top bar), so the starting state is always applied
+    // and the waterline waits below the hero until scrolling begins.
+    .timeline({ scrollTrigger: { trigger: hero, start: 0, end: "bottom top", scrub: 0.6 } })
     .fromTo(media, { yPercent: 0 }, { yPercent: 22, ease: "none" }, 0)
     .fromTo(frame, { scale: 1 }, { scale: 1.16, ease: "none" }, 0);
   // Pages may leave the waterline out (service pages).
-  if (plunge) tl.fromTo(plunge, { yPercent: 115 }, { yPercent: 0, ease: "power1.in" }, 0);
+  if (plunge) {
+    gsap.set(plunge, { yPercent: 115 });
+    tl.fromTo(plunge, { yPercent: 115 }, { yPercent: 0, ease: "power1.in" }, 0);
+  }
 }
 
 // Services (Belgrade Arbor intro style): pinned stage; eyebrow types in, lead resolves word-by-word from blur,
@@ -268,29 +273,22 @@ function certsReveal(section) {
   );
 }
 
-// Green initiatives: each photo is unveiled as it scrolls into view. A mask opens upwards from the bottom edge while
-// the picture eases out of a zoom and the caption follows; once shown, the photo drifts gently against the scroll.
+// Green initiatives: the coverflow rises into place as it scrolls into view, then its controls follow. (Which photo
+// faces the viewer is coverflow.js; the photos' own 3D placement is CSS, so only the whole gallery is moved here.)
 function greenReveal(section) {
   if (!section) return;
-  section.querySelectorAll(".green__shot").forEach((shot) => {
-    const frame = shot.querySelector(".green__frame");
-    const img = frame.querySelector("img");
-    const caption = shot.querySelector(".green__caption");
-    gsap
-      .timeline({ scrollTrigger: { trigger: shot, start: "top 85%", once: true } })
-      .fromTo(
-        frame,
-        { clipPath: "inset(100% 0% 0% 0% round 28px)", y: 60 },
-        { clipPath: "inset(0% 0% 0% 0% round 28px)", y: 0, duration: 1.4, ease: "expo.inOut", clearProps: "clipPath" },
-      )
-      .fromTo(img, { scale: 1.35 }, { scale: 1.08, duration: 1.9, ease: "expo.out" }, 0.15)
-      .from(caption, { x: -24, opacity: 0, duration: 0.9, ease: "expo.out" }, 0.9);
-    // Slow drift inside the frame while the photo crosses the screen (the zoom above leaves room for it).
-    gsap.fromTo(img, { yPercent: -4 }, {
-      yPercent: 4,
-      ease: "none",
-      scrollTrigger: { trigger: shot, start: "top bottom", end: "bottom top", scrub: true },
-    });
+  const cover = section.querySelector(".cover");
+  gsap
+    .timeline({ scrollTrigger: { trigger: cover, start: "top 82%", once: true } })
+    .from(cover.querySelector(".cover__track"), { y: 90, scale: 0.9, opacity: 0, duration: 1.4, ease: "expo.out" })
+    .from(cover.querySelector(".cover__nav"), { y: 20, opacity: 0, duration: 0.8, ease: "expo.out" }, 0.5);
+  gsap.from(section.querySelectorAll(".green__tags li"), {
+    y: 20,
+    opacity: 0,
+    duration: 0.8,
+    stagger: 0.1,
+    ease: "expo.out",
+    scrollTrigger: { trigger: section.querySelector(".green__tags"), start: "top 90%" },
   });
 }
 

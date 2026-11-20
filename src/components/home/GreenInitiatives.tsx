@@ -1,6 +1,7 @@
-// NEREUS GREEN & DECARBONIZATION INITIATIVES: copy that stays in view on the left while the photos scroll past on
-// the right; each photo is unveiled as it enters the viewport (motion.js, greenReveal). Add the Green Dive Boat
-// photos to SHOTS once they are supplied.
+// NEREUS GREEN & DECARBONIZATION INITIATIVES: the copy across the top, then the photos as a horizontal coverflow:
+// the chosen photo faces the viewer, its neighbours stand turned away on either side; arrows, dots, a swipe or a
+// click on a neighbour change it (scripts/coverflow.js). Without JavaScript the photos are a swipeable row. Add the
+// Green Dive Boat photos to SHOTS once they are supplied.
 type Shot = { src: string; srcSet: string; width: number; height: number; alt: string; caption: string };
 
 const SHOTS: Shot[] = [
@@ -34,10 +35,11 @@ export default function GreenInitiatives() {
   return (
     <section data-dive="" className="green" id="green" aria-labelledby="greenTitle">
       <div className="wrap green__inner">
-          <div className="green__text">
-            <h2 id="greenTitle" data-split="">
-              Driving Greener Marine Operations Through Sustainable Initiatives.
-            </h2>
+        <div className="green__text">
+          <h2 id="greenTitle" data-split="">
+            Driving Greener Marine Operations Through Sustainable Initiatives.
+          </h2>
+          <div>
             <p className="green__lead" data-lines="">
               At Nereus Subsea, our commitment to a greener maritime industry is reflected in initiatives such as the
               Nereus Green Dive Boat and Nereus Green Truck. These initiatives represent our focus on environmentally
@@ -48,25 +50,46 @@ export default function GreenInitiatives() {
               <li>Nereus Green Truck</li>
             </ul>
           </div>
-          <ul className="green__shots">
+        </div>
+      </div>
+      <div className="cover" id="greenCover" role="region" aria-roledescription="carousel" aria-label="Green initiative photos">
+        <ul className="cover__track">
+          {SHOTS.map((shot, i) => (
+            <li key={shot.caption} className="cover__item" aria-label={`${i + 1} of ${SHOTS.length}: ${shot.caption}`}>
+              <figure className="cover__frame">
+                <img
+                  src={shot.src}
+                  srcSet={shot.srcSet}
+                  sizes="(max-width: 700px) 80vw, 760px"
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                />
+                <figcaption className="cover__caption">{shot.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <div className="cover__nav">
+          <button className="voices__arrow" type="button" data-cover-step="-1" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <div className="cover__dots" aria-hidden="true">
             {SHOTS.map((shot) => (
-              <li key={shot.caption} className="green__shot">
-                <figure className="green__frame">
-                  <img
-                    src={shot.src}
-                    srcSet={shot.srcSet}
-                    sizes="(max-width: 900px) 100vw, 50vw"
-                    alt={shot.alt}
-                    width={shot.width}
-                    height={shot.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-                <p className="green__caption">{shot.caption}</p>
-              </li>
+              <i key={shot.caption} />
             ))}
-          </ul>
+          </div>
+          <button className="voices__arrow" type="button" data-cover-step="1" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
       </div>
     </section>
   );

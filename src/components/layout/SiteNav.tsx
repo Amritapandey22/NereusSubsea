@@ -1,4 +1,4 @@
-import { serviceAnchor, UNDERWATER_SERVICES } from "@/content/services";
+import { UNDERWATER_SERVICES } from "@/content/services";
 
 // NAV: full-width bar above the hero (Menu · 24/7 Support). It tucks away while scrolling down and returns on scroll
 // up. Menu opens a see-through drawer from the left over a light scrim, so the page stays visible behind (site.js).
@@ -7,8 +7,8 @@ type Props = {
   home?: boolean;
 };
 
-// The four menu entries. Underwater Services also lists the services beneath it; each one scrolls to that service
-// in the homepage Services section (its own page is linked from there).
+// The four menu entries. Underwater Services leads to the homepage Services section and lists the services beneath
+// it; each of those opens the service's own page.
 type Entry = { label: string; href: string; services?: boolean };
 
 export default function SiteNav({ home = false }: Props) {
@@ -68,7 +68,7 @@ export default function SiteNav({ home = false }: Props) {
                   <ul className="drawer__sub" aria-label="Underwater services">
                     {UNDERWATER_SERVICES.map((s) => (
                       <li key={s.path}>
-                        <a href={`${home ? "" : "/"}#${serviceAnchor(s)}`} style={{ "--i": String(i++) }}>
+                        <a href={s.path} style={{ "--i": String(i++) }}>
                           {s.title}
                         </a>
                       </li>

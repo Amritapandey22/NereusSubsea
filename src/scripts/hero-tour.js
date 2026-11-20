@@ -2,7 +2,7 @@
 // on the island; the film only carries on once the visitor has opened it:
 //   pin click → the stage zooms onto the island and the hub card opens (beside it on desktop, bottom sheet on phones)
 //   "Next", × or Esc → the card closes, the stage zooms back out and the film plays on to the next hub.
-// After the closing overview the film either loops and the tour repeats (/abc), or fades into a final still (the
+// After the closing overview the film either loops and the tour repeats (/abc), or holds on its last frame (the
 // homepage). Each page passes the stops for its own film: stop times and focus points are read off the film's
 // frames, so re-check them if a video changes. ABC_STOPS are /abc's (public/assets/abc/hero-tour.mp4).
 import { reduceMotion } from "./site.js";
@@ -49,7 +49,7 @@ const ABC_STOPS = [
 export function initHeroTour(
   hero,
   video,
-  { stops: STOPS = ABC_STOPS, loop = true, endFrame = null, still = null, stillSize = "2560" } = {},
+  { stops: STOPS = ABC_STOPS, loop = true, endFrame = null, still = null, stillSize = "2560", anchorY = 0 } = {},
 ) {
   const stage = hero.querySelector("#heroStage");
   const pin = hero.querySelector("#tourPin");
@@ -89,16 +89,17 @@ export function initHeroTour(
   const hideStill = () => still?.classList.remove("is-on");
   prefetch(0);
 
-  /* ---------- Geometry: video frame → stage pixels (object-fit: cover, anchored top-centre) ---------- */
+  /* ---------- Geometry: video frame → stage pixels (object-fit: cover, centred across; down the frame it is
+     anchored at anchorY, the film's CSS object-position y as a fraction: 0 = top) ---------- */
   const fit = () => {
     const W = stage.clientWidth;
     const H = stage.clientHeight;
     const k = Math.max(W / VIDEO_W, H / VIDEO_H);
-    return { W, H, k, ox: (W - VIDEO_W * k) / 2 };
+    return { W, H, k, ox: (W - VIDEO_W * k) / 2, oy: (H - VIDEO_H * k) * anchorY };
   };
   const toStage = ([fx, fy]) => {
-    const { W, H, k, ox } = fit();
-    return { W, H, x: ox + fx * VIDEO_W * k, y: fy * VIDEO_H * k };
+    const { W, H, k, ox, oy } = fit();
+    return { W, H, x: ox + fx * VIDEO_W * k, y: oy + fy * VIDEO_H * k };
   };
 
   // The film's own hub label is soft once the frame is scaled up, so while the film is paused a crisp copy of it is
@@ -106,11 +107,11 @@ export function initHeroTour(
   const placeTag = () => {
     const box = stop().tag;
     if (!tag || !box) return;
-    const { k, ox } = fit();
+    const { k, ox, oy } = fit();
     const [x, y, w, h] = box;
     Object.assign(tag.style, {
       left: `${ox + x * k}px`,
-      top: `${y * k}px`,
+      top: `${oy + y * k}px`,
       width: `${w * k}px`,
       height: `${h * k}px`,
       fontSize: `${h * k * 0.42}px`,

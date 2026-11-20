@@ -558,21 +558,24 @@ h2 {
   transition: opacity 0.35s ease;
 }
 
-/* Final still the film fades into (hero-tour.js). A 3:2 image, so it is anchored a little below the top to keep the
-   three hubs in frame. */
-.hero__end {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 35%;
-  opacity: 0;
-  transition: opacity 1.2s ease;
+/* HOMEPAGE FILM HERO: the film runs the full width of the page, with nothing beside it. The hero is as tall as the
+   screen below the top bar, but never less than 90% of the film's own height, so at most a sliver is trimmed: about
+   3% of sky at the top and 7% of open water at the bottom (--film-y is where the film is anchored; hero-tour.js is
+   given the same value to place its pins). On screens no wider than 16:9 the whole frame shows. */
+.hero--film {
+  --film-y: 30%;
+  height: max(min(calc(100svh - 64px), 56.25vw), 50.6vw);
 }
 
-.hero__end.is-on {
-  opacity: 1;
+.hero--film .hero__poster,
+.hero--film .hero__video,
+.hero--film .hero__still {
+  object-position: 50% var(--film-y);
+}
+
+/* Nothing covers the film's lower edge (Singapore sits there). */
+.hero--film .hero__floor {
+  display: none;
 }
 
 /* Crisp copy of the film's hub label (hero-tour.js sizes it to the painted one, in em of its height). */
@@ -2979,12 +2982,14 @@ h2 {
   text-decoration: none;
 }
 
-/* GREEN & DECARBONIZATION: copy that stays in view (sticky) beside a column of photos. Each photo is unveiled as it
-   enters the viewport (motion.js, greenReveal): a mask opens upwards while the picture settles from a zoom. */
+/* GREEN & DECARBONIZATION: the copy across the top (heading beside its text), then the photos as a horizontal
+   coverflow (.cover, below). */
 .green {
   --leaf: #62e0a6;
   position: relative;
-  padding: calc(72px + 78 * var(--fluid)) 0;
+  padding: calc(56px + 40 * var(--fluid)) 0 calc(64px + 56 * var(--fluid));
+  overflow: hidden;
+  overflow: clip;
   background:
     radial-gradient(ellipse 55% 50% at 10% 20%, rgba(98, 224, 166, 0.1), transparent 70%),
     radial-gradient(ellipse 50% 60% at 90% 90%, rgba(43, 179, 214, 0.12), transparent 70%),
@@ -2994,15 +2999,13 @@ h2 {
 .green__inner {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: calc(32px + 64 * var(--fluid));
-  align-items: start;
 }
 
 .green__text {
-  position: sticky;
-  top: calc(50svh - 220px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: calc(20px + 60 * var(--fluid));
+  align-items: center;
 }
 
 .green__text h2 {
@@ -3010,7 +3013,7 @@ h2 {
 }
 
 .green__lead {
-  margin: calc(16px + 6 * var(--fluid)) 0 0;
+  margin: 0;
   font-size: calc(1rem + 2.4 * var(--fluid));
   line-height: 1.7;
   color: #c6dbe6;
@@ -3047,53 +3050,169 @@ h2 {
   box-shadow: 0 0 10px var(--leaf);
 }
 
-.green__shots {
-  display: grid;
-  gap: calc(40px + 56 * var(--fluid));
+/* COVERFLOW (coverflow.js): the chosen photo faces the viewer; its neighbours stand to either side, turned away and
+   set back. Each item's place comes from --d, its signed distance from the middle. Before the script runs (or
+   without it) the photos are a plain swipeable row. */
+.cover {
+  --w: min(62vw, 760px);
+  position: relative;
+  z-index: 1;
+  margin-top: calc(32px + 24 * var(--fluid));
+}
+
+.cover__track {
+  display: flex;
+  gap: 20px;
   margin: 0;
-  padding: 0;
+  padding: 0 calc((100% - var(--w)) / 2);
+  overflow-x: auto;
   list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
-/* Alternate photos sit a little narrower and to the other side, so the column reads as a sequence, not a list. */
-.green__shot:nth-child(even) {
-  width: 84%;
-  margin-left: auto;
+.cover__item {
+  flex: none;
+  width: var(--w);
+  scroll-snap-align: center;
 }
 
-.green__frame {
-  aspect-ratio: 4 / 3;
+.cover__frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
   margin: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 28px;
+  border: 1px solid rgba(98, 224, 166, 0.3);
+  border-radius: 24px;
   background: #104a72;
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75);
 }
 
-.green__frame img {
+.cover__frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform-origin: 50% 60%;
+  user-select: none;
 }
 
-.green__caption {
+.cover__caption {
+  position: absolute;
+  inset: auto 0 0;
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 16px 0 0;
-  font-size: 0.95rem;
+  padding: 48px 24px 20px;
+  font-size: 0.98rem;
   font-weight: 600;
-  color: #d4e6ef;
+  color: #fff;
+  background: linear-gradient(180deg, transparent, rgba(4, 22, 40, 0.85));
 }
 
 /* A short leaf-coloured rule before each caption. */
-.green__caption::before {
+.cover__caption::before {
   content: "";
   width: 28px;
   height: 2px;
   background: var(--leaf);
+}
+
+.cover__nav {
+  display: none;
+}
+
+/* Script running: the row becomes a 3D stack. */
+.cover.is-cover .cover__track {
+  position: relative;
+  display: block;
+  height: calc(var(--w) * 0.625);
+  padding: 0;
+  overflow: visible;
+  perspective: 1600px;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.cover.is-cover .cover__item {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--w) / 2);
+  z-index: calc(10 - var(--abs, 0));
+  transform: translateX(calc(var(--d, 0) * 62%)) translateZ(calc(var(--abs, 0) * -280px))
+    rotateY(calc(var(--d, 0) * -38deg));
+  filter: brightness(calc(1 - var(--abs, 0) * 0.45));
+  transition:
+    transform 0.9s var(--ease),
+    filter 0.9s var(--ease),
+    opacity 0.5s;
+  cursor: pointer;
+}
+
+.cover.is-cover .cover__item.is-current {
+  cursor: grab;
+}
+
+.cover.is-cover .cover__item.is-off {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Wrapping round to the other end: placed at once and unseen, then faded in. */
+.cover.is-cover .cover__item.is-jump {
+  opacity: 0;
+  transition: none;
+}
+
+.cover__caption {
+  transition: opacity 0.5s;
+}
+
+.cover.is-cover .cover__item:not(.is-current) .cover__caption {
+  opacity: 0;
+}
+
+.cover.is-cover .cover__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: calc(28px + 12 * var(--fluid));
+}
+
+.cover__dots {
+  display: flex;
+  gap: 8px;
+}
+
+.cover__dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  transition:
+    width 0.5s var(--ease),
+    background 0.5s;
+}
+
+.cover__dots i.is-on {
+  width: 28px;
+  background: var(--leaf);
+}
+
+@media (max-width: 700px) {
+  .cover {
+    --w: 78vw;
+  }
+
+  .cover.is-cover .cover__item {
+    transform: translateX(calc(var(--d, 0) * 56%)) translateZ(calc(var(--abs, 0) * -180px))
+      rotateY(calc(var(--d, 0) * -32deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover.is-cover .cover__item {
+    transition: opacity 0.3s;
+  }
 }
 
 /* CERTIFICATIONS: expanding panel gallery */
@@ -4147,16 +4266,8 @@ html.lenis body {
 
 
 @media (max-width: 900px) {
-  .green__inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .green__text {
-    position: static;
-  }
-
-  .green__shot:nth-child(even) {
-    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

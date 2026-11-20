@@ -43,9 +43,9 @@ The blog images and the country flags get one summary row each instead of a row 
 | `public/assets/home/green-initiatives/truck-side-1600.webp` | image | 75 KB |
 | `public/assets/home/green-initiatives/truck-side-900.webp` | image | 34 KB |
 | `public/assets/home/hero/hero-film-1440.mp4` | video | 14.8 MB |
+| `public/assets/home/hero/hero-film-4k.mp4` | video | 26.0 MB |
 | `public/assets/home/hero/hero-film-poster.jpg` | image | 647 KB |
 | `public/assets/home/hero/hero-film.mp4` | video | 9.2 MB |
-| `public/assets/home/hero/hero-final.jpg` | image | 868 KB |
 | `public/assets/home/hero/stops/greece-2560.jpg` | image | 632 KB |
 | `public/assets/home/hero/stops/greece-4k.jpg` | image | 1.1 MB |
 | `public/assets/home/hero/stops/singapore-2560.jpg` | image | 599 KB |

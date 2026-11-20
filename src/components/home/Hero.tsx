@@ -1,10 +1,11 @@
 // HERO: the hub film (public/assets/home/hero/hero-film.mp4) flies over the three hubs and pauses on each one, UAE, Greece
 // then Singapore, until the visitor opens its "Explore" pin: the stage zooms in and the hub's card opens; "Next"
-// carries the film on. After the closing overview it fades into a final still. Runs on every page load
+// carries the film on. After the closing overview it holds on its own last frame. The film runs the full
+// width with at most a sliver of sky and water trimmed (styles.css .hero--film). Runs on every page load
 // (scripts/hero-tour.js; the stops and card copy are in scripts/pages/home.js).
 export default function Hero() {
   return (
-    <section className="hero" id="top" aria-labelledby="heroTitle">
+    <section className="hero hero--film" id="top" aria-labelledby="heroTitle">
       <h1 className="sr-only" id="heroTitle">
         Nereus Subsea — underwater ship maintenance with diver teams in the UAE, Singapore and Greece
       </h1>
@@ -32,11 +33,10 @@ export default function Hero() {
               preload="none"
               data-src="/assets/home/hero/hero-film.mp4"
               data-src-hd="/assets/home/hero/hero-film-1440.mp4"
+              data-src-uhd="/assets/home/hero/hero-film-4k.mp4"
             />
             {/* The pause frame at full resolution, over the film while it waits on a hub (hero-tour.js) */}
             <img className="hero__still" id="heroStill" alt="" aria-hidden="true" decoding="async" />
-            {/* Final still: the film fades into it when it ends (hero-tour.js loads it during the last hub) */}
-            <img className="hero__end" id="heroEnd" data-src="/assets/home/hero/hero-final.jpg" alt="" aria-hidden="true" decoding="async" />
             {/* Crisp copy of the film's own hub label while it is paused on a hub (hero-tour.js) */}
             <span className="tour-tag" id="tourTag" aria-hidden="true" hidden>
               <svg viewBox="0 0 24 32">
