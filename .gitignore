@@ -25,3 +25,6 @@ chatNew*.json
 
 # Reference screen recordings (not part of the site)
 Screen Recording*
+
+# Source artwork for public/media/hero-final.jpg (7 MB PNG)
+src/components/gemini_good_position.png

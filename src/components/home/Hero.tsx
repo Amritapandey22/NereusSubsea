@@ -1,5 +1,7 @@
-// HERO: brand film plays once and holds on its last frame (logo + the three hubs), which is the hero's content.
-// Replays on every page load. Poster/end still and HEVC/H.264 choice in scripts/pages/home.js.
+// HERO: the hub film (public/media/hero-film.mp4) flies over the three hubs and pauses on each one, UAE, Greece
+// then Singapore, until the visitor opens its "Explore" pin: the stage zooms in and the hub's card opens; "Next"
+// carries the film on. After the closing overview it fades into a final still. Runs on every page load
+// (scripts/hero-tour.js; the stops and card copy are in scripts/pages/home.js).
 export default function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="heroTitle">
@@ -8,12 +10,12 @@ export default function Hero() {
       </h1>
       <div className="hero__media">
         <div className="hero__frame">
-          {/* Stage: zooms into an island when one is opened (hero-spots.js); the frame keeps the scroll push-in */}
+          {/* Stage: zooms onto the hub being explored (hero-tour.js); the frame keeps the scroll push-in */}
           <div className="hero__stage" id="heroStage">
             <img
               className="hero__poster"
               id="heroPoster"
-              src="/media/hero-brand-start.jpg"
+              src="/media/hero-film-poster.jpg"
               alt=""
               aria-hidden="true"
               width="1280"
@@ -28,28 +30,43 @@ export default function Hero() {
               muted
               playsInline
               preload="none"
-              data-src="/media/hero-brand.mp4"
-              data-src-hevc="/media/hero-brand.hevc.mp4"
-              data-end-poster="/media/hero-islands-1600.jpg"
-              data-end-srcset="/media/hero-islands-1600.webp 1600w, /media/hero-islands-2752.webp 2752w"
+              data-src="/media/hero-film.mp4"
             />
-            {/* Island hotspots, traced on the 2752×1536 island artwork. "xMidYMin slice" crops exactly like the image's object-fit: cover + object-position: 50% 0%, so the shapes stay on their islands. */}
-            <svg className="hero__spots" id="heroSpots" viewBox="0 0 2752 1536" preserveAspectRatio="xMidYMin slice" />
+            {/* Final still: the film fades into it when it ends (hero-tour.js loads it during the last hub) */}
+            <img className="hero__end" id="heroEnd" data-src="/media/hero-final.jpg" alt="" aria-hidden="true" decoding="async" />
+            {/* Crisp copy of the film's own hub label while it is paused on a hub (hero-tour.js) */}
+            <span className="tour-tag" id="tourTag" aria-hidden="true" hidden>
+              <svg viewBox="0 0 24 32">
+                <path d="M12 0C5.4 0 0 5.3 0 11.9 0 20.6 12 32 12 32s12-11.4 12-20.1C24 5.3 18.6 0 12 0z" />
+                <circle cx="12" cy="11.5" r="4.6" />
+              </svg>
+              <span className="tour-tag__name" />
+            </span>
+            {/* "Explore" pin for the hub the film is paused on; placed on the island by hero-tour.js */}
+            <button className="tour-pin" id="tourPin" type="button" aria-controls="heroCard" aria-expanded="false" hidden>
+              <span className="tour-pin__dot" aria-hidden="true" /> <span className="tour-pin__label" />
+            </button>
           </div>
         </div>
       </div>
-      {/* Island card: filled from hero-spots.js when an island is opened */}
+      {/* Hub card: filled from hero-tour.js when a hub is opened */}
       <aside className="spot-card" id="heroCard" tabIndex={-1} aria-labelledby="heroCardTitle">
-        <button className="spot-card__close" type="button" aria-label="Close island details">
+        <button className="spot-card__close" type="button" aria-label="Close and continue the tour">
           ×
         </button>
         <p className="eyebrow spot-card__eyebrow" />
         <h2 className="spot-card__title" id="heroCardTitle" />
         <p className="spot-card__text" />
         <ul className="spot-card__facts" />
-        <a className="spot-card__link" href="#ports">
-          View on the ports map<span aria-hidden="true">→</span>
-        </a>
+        <div className="spot-card__actions">
+          <button className="btn spot-card__next" type="button">
+            <span className="spot-card__next-label">Next</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <a className="spot-card__link" href="#ports">
+            Ports map
+          </a>
+        </div>
       </aside>
       <div className="hero__floor" aria-hidden="true" />
       {/* Plunge: a wave-edged waterline rises over the footage on scroll, ending in the About section's water colour */}

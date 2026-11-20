@@ -1,49 +1,62 @@
 // Homepage entry: hero film, About dive story, testimonials row, ports map, certification panels.
 // Shared behaviour (nav, enquiry, footer, motion, ocean) lives in site.js.
-import { initHeroSpots } from "../hero-spots.js";
+import { initHeroTour } from "../hero-tour.js";
 import { allowVideo, afterLoad, clamp, reduceMotion, site, startSite } from "../site.js";
 import { createWaterSurface } from "../water-surface.js";
 
-/* ---------- Hero film: plays once per page load, then holds its last frame ---------- */
-const heroVideo = document.getElementById("heroVideo");
-const heroPoster = document.getElementById("heroPoster");
-const heroEnd = heroVideo.dataset.endPoster;
-const heroEndSrcset = heroVideo.dataset.endSrcset;
-const heroSpots = initHeroSpots(document.getElementById("top"));
-// The held frame is the high-resolution island artwork (same composition as the film's last frame), swapped in
-// under the video when it ends; the video then fades out over it. WebP at 1600/2752px, JPG for old browsers.
-const loadStill = (img) => {
-  img.sizes = "100vw";
-  img.srcset = heroEndSrcset;
-  img.src = heroEnd;
-  return img;
-};
-const showHeroEndFrame = () => {
-  loadStill(new Image())
-    .decode()
-    .catch(() => {})
-    .then(() => {
-      loadStill(heroPoster);
-      heroVideo.classList.remove("is-playing");
-      heroSpots.settle();
-    });
-};
+/* ---------- Hero film: pauses on each hub until it is explored, then fades into a final still ---------- */
+// The hub film (public/media/hero-film.mp4, 10 s) visits the UAE, Greece and Singapore in that order and
+// ends on the overview. t = the pause (s, a frame where the camera has settled on the hub); focus = the hub's
+// island as a fraction of the video frame (x, y); tag = the film's painted hub label [x, y, w, h] in video pixels,
+// covered by a crisp copy while paused. All read off the film: re-check them if the video changes.
+// DUMMY CONTENT: the cards keep the hero's placeholder copy until the real hub content is written.
+const HUB_STOPS = [
+  {
+    t: 2.6,
+    focus: [0.47, 0.6],
+    label: "UAE",
+    tag: [440, 256, 168, 66],
+    eyebrow: "Operations hub · UAE",
+    title: "Nereus Subsea Dubai",
+    text: "Placeholder copy: a short introduction to the Dubai team, the ports it covers across the Gulf and how quickly divers can be on site.",
+    facts: ["Diver teams on call 24/7", "Hull cleaning, inspection & repair", "Port coverage: to be confirmed"],
+  },
+  {
+    t: 4.6,
+    focus: [0.55, 0.6],
+    label: "Greece",
+    tag: [770, 211, 179, 59],
+    eyebrow: "Global commercial & communication",
+    title: "Nereus Subsea Greece",
+    text: "Placeholder copy: the Greek office's role as the commercial and communication centre for owners and managers across Europe.",
+    facts: ["Commercial & client desk", "European coordination", "Details to be confirmed"],
+  },
+  {
+    t: 5.4,
+    focus: [0.5, 0.7],
+    label: "Singapore",
+    tag: [337, 273, 302, 78],
+    eyebrow: "Asia Pacific operations hub",
+    title: "Nereus Subsea Singapore",
+    text: "Placeholder copy: what the Singapore branch handles for vessels calling across Asia Pacific, and the services it runs from the island.",
+    facts: ["Anchorage & berth operations", "Class-approved inspections", "Port coverage: to be confirmed"],
+  },
+];
 
+// The poster (the film's first frame) paints first; the film loads after the page. Without video (reduced motion /
+// data saver) the poster stays.
+const heroVideo = document.getElementById("heroVideo");
 if (allowVideo) {
-  // Poster paints first; the film must not compete with first-load resources.
   afterLoad(() => {
+    const tour = initHeroTour(document.getElementById("top"), heroVideo, {
+      stops: HUB_STOPS,
+      loop: false,
+      endFrame: document.getElementById("heroEnd"),
+    });
     heroVideo.addEventListener("playing", () => heroVideo.classList.add("is-playing"), { once: true });
-    heroVideo.addEventListener("ended", showHeroEndFrame, { once: true });
-    heroVideo.addEventListener("error", showHeroEndFrame, { once: true });
-    // HEVC is ~25% smaller at the same quality (Safari, Edge/Chrome with hardware support); H.264 otherwise.
-    const hevc = heroVideo.canPlayType('video/mp4; codecs="hvc1"') !== "";
-    heroVideo.src = hevc ? heroVideo.dataset.srcHevc : heroVideo.dataset.src;
-    heroVideo.play().catch(showHeroEndFrame);
-    // Warm the end still while the film plays.
-    loadStill(new Image());
+    heroVideo.src = heroVideo.dataset.src;
+    tour.start();
   });
-} else {
-  showHeroEndFrame();
 }
 
 /* ---------- Dive story ---------- */

@@ -1,9 +1,10 @@
-// Hero island tour: the film (public/media/hero-tour.mp4, 1280×720, 10 s) flies over the three hubs. At each hub
-// it pauses and an "Explore" pin appears on the island; the film only carries on once the visitor has opened it:
+// Hero island tour: a 1280×720 film flies over the three hubs. At each hub it pauses and an "Explore" pin appears
+// on the island; the film only carries on once the visitor has opened it:
 //   pin click → the stage zooms onto the island and the hub card opens (beside it on desktop, bottom sheet on phones)
 //   "Next", × or Esc → the card closes, the stage zooms back out and the film plays on to the next hub.
-// After the closing overview the film loops back to the start and the tour repeats.
-// Stop times and focus points are read off the film's frames: re-check them if the video changes.
+// After the closing overview the film either loops and the tour repeats (/abc), or fades into a final still (the
+// homepage). Each page passes the stops for its own film: stop times and focus points are read off the film's
+// frames, so re-check them if a video changes. ABC_STOPS are /abc's (public/media/hero-tour.mp4).
 import { reduceMotion } from "./site.js";
 
 const VIDEO_W = 1280;
@@ -11,7 +12,7 @@ const VIDEO_H = 720;
 
 // DUMMY CONTENT: placeholder copy until the real hub content is written.
 // t = pause time (s); focus = island centre as a fraction of the video frame (x, y).
-const STOPS = [
+const ABC_STOPS = [
   {
     t: 3.0,
     focus: [0.6, 0.5],
@@ -41,33 +42,65 @@ const STOPS = [
   },
 ];
 
-export function initHeroTour(hero, video) {
+// endFrame: optional <img> (data-src) the film fades into when it ends, as its final still (homepage).
+export function initHeroTour(hero, video, { stops: STOPS = ABC_STOPS, loop = true, endFrame = null } = {}) {
   const stage = hero.querySelector("#heroStage");
   const pin = hero.querySelector("#tourPin");
   const pinLabel = pin.querySelector(".tour-pin__label");
+  const tag = hero.querySelector("#tourTag");
   const card = hero.querySelector("#heroCard");
   const nextLabel = card.querySelector(".spot-card__next-label");
 
   let next = 0; // index of the next stop the film will pause on
-  let state = "playing"; // "playing" | "waiting" (paused on a hub, pin shown) | "open" (card open, zoomed in)
+  let state = "playing"; // "playing" | "waiting" (paused on a hub, pin shown) | "open" (card open) | "done"
   let visible = true;
   let openScrollY = 0;
   const stop = () => STOPS[Math.min(next, STOPS.length - 1)];
 
   /* ---------- Geometry: video frame → stage pixels (object-fit: cover, anchored top-centre) ---------- */
-  const toStage = ([fx, fy]) => {
+  const fit = () => {
     const W = stage.clientWidth;
     const H = stage.clientHeight;
     const k = Math.max(W / VIDEO_W, H / VIDEO_H);
-    return { W, H, x: (W - VIDEO_W * k) / 2 + fx * VIDEO_W * k, y: fy * VIDEO_H * k };
+    return { W, H, k, ox: (W - VIDEO_W * k) / 2 };
   };
+  const toStage = ([fx, fy]) => {
+    const { W, H, k, ox } = fit();
+    return { W, H, x: ox + fx * VIDEO_W * k, y: fy * VIDEO_H * k };
+  };
+
+  // The film's own hub label is soft once the frame is scaled up, so while the film is paused a crisp copy of it is
+  // laid exactly over it. stop.tag = the painted label's box in video pixels [x, y, w, h].
+  const placeTag = () => {
+    const box = stop().tag;
+    if (!tag || !box) return;
+    const { k, ox } = fit();
+    const [x, y, w, h] = box;
+    Object.assign(tag.style, {
+      left: `${ox + x * k}px`,
+      top: `${y * k}px`,
+      width: `${w * k}px`,
+      height: `${h * k}px`,
+      fontSize: `${h * k * 0.42}px`,
+    });
+  };
+  const showTag = () => {
+    if (!tag || !stop().tag) return;
+    tag.querySelector(".tour-tag__name").textContent = stop().label;
+    placeTag();
+    tag.hidden = false;
+  };
+  const hideTag = () => tag && (tag.hidden = true);
   const small = () => window.matchMedia("(max-width: 900px)").matches;
 
+  // The label sits on whichever side of the dot has room for it, so it never runs off a narrow screen.
   const placePin = () => {
     const { W, x, y } = toStage(stop().focus);
-    pin.classList.toggle("is-flip", x > W * 0.55);
     pin.style.left = `${x}px`;
     pin.style.top = `${y}px`;
+    pin.classList.remove("is-flip");
+    const label = pin.offsetWidth;
+    pin.classList.toggle("is-flip", x + label > W - 8 && x > W - x);
   };
 
   function zoomIn() {
@@ -80,7 +113,7 @@ export function initHeroTour(hero, video) {
       const room = W - cardSpace;
       targetX = card.classList.contains("is-left") ? cardSpace + room / 2 : room / 2;
     }
-    const s = small() ? 1.5 : 1.6;
+    const s = 1.08; // a gentle push-in towards the hub, not a close-up
     // Clamp so the zoomed frame always covers the stage (no empty edges).
     const tx = Math.min(0, Math.max(W - W * s, targetX - x * s));
     const ty = Math.min(0, Math.max(H - H * s, targetY - y * s));
@@ -96,10 +129,18 @@ export function initHeroTour(hero, video) {
     video.pause();
     video.currentTime = stop().t; // land on the exact frame the focus point was read from
     state = "waiting";
-    pinLabel.textContent = `Explore ${stop().label}`;
+    // The film already paints the hub's name on its own label, so the pin only says "Explore".
+    const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    arrow.setAttribute("viewBox", "0 0 24 24");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.innerHTML = '<path d="M9 5l7 7-7 7"/>';
+    pinLabel.replaceChildren("Explore", arrow);
     pin.setAttribute("aria-label", `Explore ${stop().title}`);
+    pin.hidden = false; // shown (still transparent) first, so placePin can measure its label
     placePin();
-    pin.hidden = false;
+    showTag();
+    // Fetch the final still while the visitor reads the last hub, so it is ready when the film ends.
+    if (endFrame && next === STOPS.length - 1 && !endFrame.src) endFrame.src = endFrame.dataset.src;
     requestAnimationFrame(() => pin.classList.add("is-on"));
   }
 
@@ -116,6 +157,15 @@ export function initHeroTour(hero, video) {
   } else video.addEventListener("timeupdate", check);
 
   video.addEventListener("ended", () => {
+    if (!loop) {
+      // Hold on the closing overview, then fade into the final still once it has loaded.
+      state = "done";
+      if (!endFrame) return;
+      const show = () => endFrame.classList.add("is-on");
+      if (endFrame.complete && endFrame.naturalWidth) show();
+      else endFrame.addEventListener("load", show, { once: true });
+      return;
+    }
     next = 0;
     video.currentTime = 0;
     play();
@@ -156,6 +206,7 @@ export function initHeroTour(hero, video) {
     setTimeout(
       () => {
         state = "playing";
+        hideTag(); // the crisp label stays until the film moves on
         play();
       },
       reduceMotion ? 0 : 900,
@@ -185,6 +236,7 @@ export function initHeroTour(hero, video) {
   window.addEventListener("resize", () => {
     if (state === "waiting") placePin();
     if (state === "open") zoomIn();
+    if (tag && !tag.hidden) placeTag();
   });
 
   // Only play while the hero is on screen and the tab is visible.
