@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   // The hero film's first frame is the largest thing on screen: fetch it ahead of everything else.
-  preload("/media/hero-film-poster.jpg", { as: "image", fetchPriority: "high" });
+  preload("/assets/home/hero/hero-film-poster.jpg", { as: "image", fetchPriority: "high" });
 
   return (
     <SiteShell script="home" home>

@@ -22,7 +22,7 @@ export default function Ports() {
             {OFFICES.map(({ name, region, flag }) => (
               <li key={name}>
                 <button className="office-pick" type="button" data-office={name} aria-pressed="false">
-                  <img src={`/media/flags/${flag}.webp`} alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <img src={`/assets/shared/flags/${flag}.webp`} alt="" width="28" height="28" loading="lazy" decoding="async" />
                   <span className="office-pick__text">
                     <b>
                       {name} — {region}
@@ -53,7 +53,7 @@ export default function Ports() {
             <p className="port-detail__name">
               <img
                 id="portFlag"
-                src="/media/flags/ae.webp"
+                src="/assets/shared/flags/ae.webp"
                 alt=""
                 width="28"
                 height="28"

@@ -4,7 +4,7 @@
 //   "Next", × or Esc → the card closes, the stage zooms back out and the film plays on to the next hub.
 // After the closing overview the film either loops and the tour repeats (/abc), or fades into a final still (the
 // homepage). Each page passes the stops for its own film: stop times and focus points are read off the film's
-// frames, so re-check them if a video changes. ABC_STOPS are /abc's (public/media/hero-tour.mp4).
+// frames, so re-check them if a video changes. ABC_STOPS are /abc's (public/assets/abc/hero-tour.mp4).
 import { reduceMotion } from "./site.js";
 
 const VIDEO_W = 1280;
@@ -43,7 +43,14 @@ const ABC_STOPS = [
 ];
 
 // endFrame: optional <img> (data-src) the film fades into when it ends, as its final still (homepage).
-export function initHeroTour(hero, video, { stops: STOPS = ABC_STOPS, loop = true, endFrame = null } = {}) {
+// still: optional <img> laid over the film while it is paused on a hub, showing that exact frame at full resolution
+// (stop.still + "-" + stillSize + ".jpg"), so the hub stays sharp when the stage zooms in. Each still is fetched in
+// the background while the film plays towards it.
+export function initHeroTour(
+  hero,
+  video,
+  { stops: STOPS = ABC_STOPS, loop = true, endFrame = null, still = null, stillSize = "2560" } = {},
+) {
   const stage = hero.querySelector("#heroStage");
   const pin = hero.querySelector("#tourPin");
   const pinLabel = pin.querySelector(".tour-pin__label");
@@ -56,6 +63,31 @@ export function initHeroTour(hero, video, { stops: STOPS = ABC_STOPS, loop = tru
   let visible = true;
   let openScrollY = 0;
   const stop = () => STOPS[Math.min(next, STOPS.length - 1)];
+
+  /* ---------- Full-resolution stills of the pause frames ---------- */
+  const stillUrl = (s) => (still && s?.still ? `${s.still}-${stillSize}.jpg` : null);
+  const fetched = new Set();
+  const prefetch = (i) => {
+    const url = stillUrl(STOPS[i]);
+    if (!url || fetched.has(url)) return;
+    fetched.add(url);
+    new Image().src = url; // warms the cache; shown from there when the film arrives
+  };
+  const showStill = () => {
+    const url = stillUrl(stop());
+    if (!url) return;
+    const at = next;
+    still.classList.remove("is-on");
+    still.src = url;
+    // Shown once decoded, and only if the film is still paused on this hub.
+    still
+      .decode()
+      .then(() => at === next && (state === "waiting" || state === "open") && still.classList.add("is-on"))
+      .catch(() => {});
+  };
+  // The still and the paused film show the same frame, so it can go at once when the film moves on.
+  const hideStill = () => still?.classList.remove("is-on");
+  prefetch(0);
 
   /* ---------- Geometry: video frame → stage pixels (object-fit: cover, anchored top-centre) ---------- */
   const fit = () => {
@@ -139,6 +171,7 @@ export function initHeroTour(hero, video, { stops: STOPS = ABC_STOPS, loop = tru
     pin.hidden = false; // shown (still transparent) first, so placePin can measure its label
     placePin();
     showTag();
+    showStill();
     // Fetch the final still while the visitor reads the last hub, so it is ready when the film ends.
     if (endFrame && next === STOPS.length - 1 && !endFrame.src) endFrame.src = endFrame.dataset.src;
     requestAnimationFrame(() => pin.classList.add("is-on"));
@@ -207,6 +240,8 @@ export function initHeroTour(hero, video, { stops: STOPS = ABC_STOPS, loop = tru
       () => {
         state = "playing";
         hideTag(); // the crisp label stays until the film moves on
+        hideStill();
+        prefetch(next);
         play();
       },
       reduceMotion ? 0 : 900,

@@ -20,7 +20,7 @@ const schema = pageSchema({
 });
 
 export default function IslandTourPage() {
-  preload("/media/hero-tour-poster.webp", { as: "image", fetchPriority: "high" });
+  preload("/assets/abc/hero-tour-poster.webp", { as: "image", fetchPriority: "high" });
 
   return (
     <SiteShell script="island-tour">

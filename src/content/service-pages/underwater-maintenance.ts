@@ -19,7 +19,7 @@ export const UNDERWATER_MAINTENANCE: ServicePageContent = {
     intro:
       "Nereus Subsea offers specialised underwater maintenance services designed to maintain vessel performance and the condition of submerged components. From underwater inspections and cleaning to component maintenance and repairs, we provide solutions to meet essential vessel maintenance requirements.",
     image: {
-      src: "/media/services/underwater-maintenance.webp",
+      src: "/assets/shared/services/underwater-maintenance.webp",
       width: 1280,
       height: 720,
       alt: "Commercial diver servicing a vessel's underwater equipment",
@@ -95,7 +95,7 @@ export const UNDERWATER_MAINTENANCE: ServicePageContent = {
       ],
     },
     image: {
-      src: "/media/hull-cleaning-diver.jpg",
+      src: "/assets/shared/photos/hull-cleaning-diver.jpg",
       width: 1280,
       height: 720,
       alt: "Diver cleaning a ship's hull underwater",

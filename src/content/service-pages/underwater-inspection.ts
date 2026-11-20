@@ -21,7 +21,7 @@ export const UNDERWATER_INSPECTION: ServicePageContent = {
     intro:
       "We provide a comprehensive range of underwater inspection and survey services to assess vessel condition, examine critical underwater components and support maintenance planning. Our services combine experienced inspection teams with suitable underwater technologies to deliver reliable findings and documentation.",
     image: {
-      src: "/media/services/underwater-inspection.webp",
+      src: "/assets/shared/services/underwater-inspection.webp",
       width: 1280,
       height: 720,
       alt: "Commercial diver inspecting a ship's fouled hull by hand",
@@ -104,7 +104,7 @@ export const UNDERWATER_INSPECTION: ServicePageContent = {
       ],
     },
     image: {
-      src: "/media/hull-inspection.jpg",
+      src: "/assets/shared/photos/hull-inspection.jpg",
       width: 1280,
       height: 720,
       alt: "Two divers surveying a ship's hull with a camera and lights",

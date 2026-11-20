@@ -43,8 +43,8 @@ export default function Environment() {
         </div>
         <figure className="svc-figure" data-tide="">
           <img
-            src="/media/hull-cleaning/seabed-900.webp"
-            srcSet="/media/hull-cleaning/seabed-900.webp 900w, /media/hull-cleaning/seabed-1600.webp 1600w"
+            src="/assets/underwater-hull-cleaning/seabed-900.webp"
+            srcSet="/assets/underwater-hull-cleaning/seabed-900.webp 900w, /assets/underwater-hull-cleaning/seabed-1600.webp 1600w"
             sizes="(max-width: 900px) 100vw, 50vw"
             alt="Divers surveying a pipeline on the seabed"
             width="1600"

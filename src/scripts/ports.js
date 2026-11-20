@@ -82,7 +82,7 @@ export function initPorts(root) {
     head.type = "button";
     head.tabIndex = -1;
     const flag = el("img");
-    flag.src = `/media/flags/${p.flag}.webp`;
+    flag.src = `/assets/shared/flags/${p.flag}.webp`;
     flag.alt = "";
     flag.width = 28;
     flag.height = 28;
@@ -156,7 +156,7 @@ export function initPorts(root) {
     $("portFactB").textContent = "Mobilisation";
     $("portName").textContent = p.name;
     $("mapPortName").textContent = p.name;
-    $("portFlag").src = `/media/flags/${p.flag}.webp`;
+    $("portFlag").src = `/assets/shared/flags/${p.flag}.webp`;
     $("portPrimary").textContent = p.port;
     $("portMob").textContent = mobilisation(p);
     $("portText").textContent = summary(p);
@@ -176,7 +176,7 @@ export function initPorts(root) {
     const served = PORTS.filter((p) => p.office === name);
     $("portName").textContent = `${name} office · ${h.region}`;
     $("mapPortName").textContent = `${name} office`;
-    $("portFlag").src = `/media/flags/${h.flag}.webp`;
+    $("portFlag").src = `/assets/shared/flags/${h.flag}.webp`;
     $("portFactA").textContent = "Office";
     $("portPrimary").textContent = h.city;
     $("portFactB").textContent = "Region";

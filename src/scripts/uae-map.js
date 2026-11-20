@@ -71,7 +71,7 @@ export function initUaeMap(root) {
     head.type = "button";
     head.tabIndex = -1;
     const flag = el("img");
-    flag.src = `/media/flags/${items[i].dataset.flag}.webp`;
+    flag.src = `/assets/shared/flags/${items[i].dataset.flag}.webp`;
     flag.alt = "";
     flag.width = 28;
     flag.height = 28;

@@ -4,7 +4,7 @@
   python3 tools/blog/import.py            # fetch posts, download images, write src/content/blog/posts.json
 
 Each article's HTML is reduced to plain content tags (no classes, styles or scripts), its links to the old site are
-pointed at this site's pages, and its images are saved under public/media/blog/ (cover: posts/<slug>.jpg, 1400 px
+pointed at this site's pages, and its images are saved under public/assets/blog/ (cover: posts/<slug>.jpg, 1400 px
 wide at most; images inside the text: inline/). Re-run it to pick up new articles; existing images are kept.
 """
 import html, json, os, re, subprocess, sys, urllib.parse, urllib.request
@@ -12,7 +12,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 API = "https://www.nereussubsea.com/blog/wp-json/wp/v2/posts?per_page=100&_embed=wp:featuredmedia,wp:term&page="
-MEDIA = os.path.join(ROOT, "public/media/blog")
+MEDIA = os.path.join(ROOT, "public/assets/blog")
 OUT = os.path.join(ROOT, "src/content/blog/posts.json")
 UA = {"User-Agent": "Mozilla/5.0 (blog import)"}
 
@@ -44,7 +44,7 @@ def fetch(url):
 
 
 def save_image(url, rel, width):
-    """Downloads url to public/media/blog/<rel>.jpg (resized), returns (site path, w, h) or None."""
+    """Downloads url to public/assets/blog/<rel>.jpg (resized), returns (site path, w, h) or None."""
     dest = os.path.join(MEDIA, rel + ".jpg")
     if not os.path.exists(dest):
         os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -63,7 +63,7 @@ def save_image(url, rel, width):
         # sips -Z also enlarges small images: fine for covers, they are all larger than this anyway.
     out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", dest], capture_output=True, text=True).stdout
     w, h = (int(n) for n in re.findall(r": (\d+)", out))
-    return "/media/blog/" + rel + ".jpg", w, h
+    return "/assets/blog/" + rel + ".jpg", w, h
 
 
 def thumb(slug):
@@ -72,7 +72,7 @@ def thumb(slug):
     if not os.path.exists(dest):
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         subprocess.run(["sips", "-s", "formatOptions", "74", "-Z", "640", src, "--out", dest], check=True, capture_output=True)
-    return f"/media/blog/thumbs/{slug}.jpg"
+    return f"/assets/blog/thumbs/{slug}.jpg"
 
 
 def link(href, slugs):

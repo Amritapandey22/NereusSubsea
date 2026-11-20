@@ -5,24 +5,24 @@ type Shot = { src: string; srcSet: string; width: number; height: number; alt: s
 
 const SHOTS: Shot[] = [
   {
-    src: "/media/green/truck-side-900.webp",
-    srcSet: "/media/green/truck-side-900.webp 900w, /media/green/truck-side-1600.webp 1600w",
+    src: "/assets/home/green-initiatives/truck-side-900.webp",
+    srcSet: "/assets/home/green-initiatives/truck-side-900.webp 900w, /assets/home/green-initiatives/truck-side-1600.webp 1600w",
     width: 1600,
     height: 1131,
     alt: "The Nereus Green Truck, side view, in Nereus Subsea livery",
     caption: "Nereus Green Truck",
   },
   {
-    src: "/media/green/truck-control-panel-900.webp",
-    srcSet: "/media/green/truck-control-panel-900.webp 900w, /media/green/truck-control-panel-1600.webp 1600w",
+    src: "/assets/home/green-initiatives/truck-control-panel-900.webp",
+    srcSet: "/assets/home/green-initiatives/truck-control-panel-900.webp 900w, /assets/home/green-initiatives/truck-control-panel-1600.webp 1600w",
     width: 1600,
     height: 898,
     alt: "Dive control panel with monitors fitted inside the Nereus Green Truck",
     caption: "Inside the Nereus Green Truck",
   },
   {
-    src: "/media/green/truck-rear-900.webp",
-    srcSet: "/media/green/truck-rear-900.webp 900w, /media/green/truck-rear-1600.webp 1600w",
+    src: "/assets/home/green-initiatives/truck-rear-900.webp",
+    srcSet: "/assets/home/green-initiatives/truck-rear-900.webp 900w, /assets/home/green-initiatives/truck-rear-1600.webp 1600w",
     width: 1600,
     height: 1131,
     alt: "Rear doors of the Nereus Green Truck listing its underwater services",

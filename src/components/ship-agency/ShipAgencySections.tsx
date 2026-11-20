@@ -114,7 +114,7 @@ export function WhyChooseAgency() {
         </div>
         <figure className="svc-figure svc-figure--tall" data-tide="">
           <img
-            src="/media/services/agency.webp"
+            src="/assets/ship-agency-services/agency.webp"
             alt="Vessel alongside at a port terminal"
             width="960"
             height="640"

@@ -16,7 +16,7 @@ export function CareersHero() {
         <>
           <img
             className="careers-hero__photo"
-            src="/media/hull-cleaning-diver.jpg"
+            src="/assets/shared/photos/hull-cleaning-diver.jpg"
             alt=""
             width="1280"
             height="720"
@@ -131,8 +131,8 @@ export function WhyUs() {
         <div className="careers-collage">
           <figure className="svc-figure" data-tide="">
             <img
-              src="/media/hull-cleaning/hull-work-900.webp"
-              srcSet="/media/hull-cleaning/hull-work-900.webp 900w, /media/hull-cleaning/hull-work-1600.webp 1600w"
+              src="/assets/shared/photos/hull-work-900.webp"
+              srcSet="/assets/shared/photos/hull-work-900.webp 900w, /assets/shared/photos/hull-work-1600.webp 1600w"
               sizes="(max-width: 900px) 100vw, 50vw"
               alt="Nereus Subsea divers at work on a vessel's hull"
               width="1600"
@@ -144,7 +144,7 @@ export function WhyUs() {
           </figure>
           <figure className="careers-collage__inset" data-tide="">
             <img
-              src="/media/divers-rov.jpg"
+              src="/assets/careers/divers-rov.jpg"
               alt="Diver guiding a remotely operated vehicle underwater"
               width="496"
               height="744"

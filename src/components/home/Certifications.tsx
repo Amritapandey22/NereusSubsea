@@ -19,7 +19,7 @@ export default function Certifications() {
               <span className="cpanel__num">01</span>
               <img
                 className="cpanel__mono"
-                src="/media/certs/mono/dnv.png"
+                src="/assets/home/certifications/mono/dnv.png"
                 alt=""
                 width="300"
                 height="215"
@@ -31,7 +31,7 @@ export default function Certifications() {
             <div className="cpanel__body" id="cpb-0" role="region" aria-labelledby="cpt-0">
               <div className="cpanel__plate">
                 <img
-                  src="/media/certs/dnv.webp"
+                  src="/assets/home/certifications/dnv.webp"
                   alt="DNV logo"
                   width="300"
                   height="215"
@@ -70,7 +70,7 @@ export default function Certifications() {
               <span className="cpanel__num">02</span>
               <img
                 className="cpanel__mono"
-                src="/media/certs/mono/abs.png"
+                src="/assets/home/certifications/mono/abs.png"
                 alt=""
                 width="300"
                 height="215"
@@ -82,7 +82,7 @@ export default function Certifications() {
             <div className="cpanel__body" id="cpb-1" role="region" aria-labelledby="cpt-1" inert>
               <div className="cpanel__plate">
                 <img
-                  src="/media/certs/abs.webp"
+                  src="/assets/home/certifications/abs.webp"
                   alt="ABS logo"
                   width="300"
                   height="215"
@@ -121,7 +121,7 @@ export default function Certifications() {
               <span className="cpanel__num">03</span>
               <img
                 className="cpanel__mono"
-                src="/media/certs/mono/lr.png"
+                src="/assets/home/certifications/mono/lr.png"
                 alt=""
                 width="300"
                 height="215"
@@ -133,7 +133,7 @@ export default function Certifications() {
             <div className="cpanel__body" id="cpb-2" role="region" aria-labelledby="cpt-2" inert>
               <div className="cpanel__plate">
                 <img
-                  src="/media/certs/lr.webp"
+                  src="/assets/home/certifications/lr.webp"
                   alt="Lloyd's Register logo"
                   width="300"
                   height="215"
@@ -172,7 +172,7 @@ export default function Certifications() {
               <span className="cpanel__num">04</span>
               <img
                 className="cpanel__mono"
-                src="/media/certs/mono/bureau.png"
+                src="/assets/home/certifications/mono/bureau.png"
                 alt=""
                 width="300"
                 height="215"
@@ -184,7 +184,7 @@ export default function Certifications() {
             <div className="cpanel__body" id="cpb-3" role="region" aria-labelledby="cpt-3" inert>
               <div className="cpanel__plate">
                 <img
-                  src="/media/certs/bureau.webp"
+                  src="/assets/home/certifications/bureau.webp"
                   alt="Bureau Veritas logo"
                   width="300"
                   height="215"
@@ -223,7 +223,7 @@ export default function Certifications() {
               <span className="cpanel__num">05</span>
               <img
                 className="cpanel__mono"
-                src="/media/certs/mono/rina.png"
+                src="/assets/home/certifications/mono/rina.png"
                 alt=""
                 width="300"
                 height="215"
@@ -235,7 +235,7 @@ export default function Certifications() {
             <div className="cpanel__body" id="cpb-4" role="region" aria-labelledby="cpt-4" inert>
               <div className="cpanel__plate">
                 <img
-                  src="/media/certs/rina.webp"
+                  src="/assets/home/certifications/rina.webp"
                   alt="RINA logo"
                   width="300"
                   height="215"
@@ -274,7 +274,7 @@ export default function Certifications() {
               <span className="cpanel__num">06</span>
               <img
                 className="cpanel__mono"
-                src="/media/certs/mono/classnk.png"
+                src="/assets/home/certifications/mono/classnk.png"
                 alt=""
                 width="300"
                 height="215"
@@ -286,7 +286,7 @@ export default function Certifications() {
             <div className="cpanel__body" id="cpb-5" role="region" aria-labelledby="cpt-5" inert>
               <div className="cpanel__plate">
                 <img
-                  src="/media/certs/classnk.webp"
+                  src="/assets/home/certifications/classnk.webp"
                   alt="ClassNK logo"
                   width="300"
                   height="215"
@@ -325,7 +325,7 @@ export default function Certifications() {
               <span className="cpanel__num">07</span>
               <img
                 className="cpanel__mono"
-                src="/media/certs/mono/ccs.png"
+                src="/assets/home/certifications/mono/ccs.png"
                 alt=""
                 width="300"
                 height="215"
@@ -337,7 +337,7 @@ export default function Certifications() {
             <div className="cpanel__body" id="cpb-6" role="region" aria-labelledby="cpt-6" inert>
               <div className="cpanel__plate">
                 <img
-                  src="/media/certs/ccs.webp"
+                  src="/assets/home/certifications/ccs.webp"
                   alt="China Classification Society logo"
                   width="300"
                   height="215"
@@ -376,7 +376,7 @@ export default function Certifications() {
               <span className="cpanel__num">08</span>
               <img
                 className="cpanel__mono"
-                src="/media/certs/mono/irs.png"
+                src="/assets/home/certifications/mono/irs.png"
                 alt=""
                 width="300"
                 height="215"
@@ -388,7 +388,7 @@ export default function Certifications() {
             <div className="cpanel__body" id="cpb-7" role="region" aria-labelledby="cpt-7" inert>
               <div className="cpanel__plate">
                 <img
-                  src="/media/certs/irs.webp"
+                  src="/assets/home/certifications/irs.webp"
                   alt="Indian Register of Shipping logo"
                   width="300"
                   height="215"
@@ -427,7 +427,7 @@ export default function Certifications() {
               <span className="cpanel__num">09</span>
               <img
                 className="cpanel__mono"
-                src="/media/certs/mono/kr.png"
+                src="/assets/home/certifications/mono/kr.png"
                 alt=""
                 width="300"
                 height="215"
@@ -439,7 +439,7 @@ export default function Certifications() {
             <div className="cpanel__body" id="cpb-8" role="region" aria-labelledby="cpt-8" inert>
               <div className="cpanel__plate">
                 <img
-                  src="/media/certs/kr.webp"
+                  src="/assets/home/certifications/kr.webp"
                   alt="Korean Register logo"
                   width="300"
                   height="215"

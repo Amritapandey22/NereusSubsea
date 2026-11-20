@@ -20,7 +20,7 @@ export const UNDERWATER_SHIP_REPAIR: ServicePageContent = {
     title: "Our Underwater Ship Repair Services",
     intro:
       "Nereus Subsea offers a comprehensive range of underwater ship repair services to address damage and maintenance requirements affecting submerged vessel components. Our experienced commercial diving teams undertake specialised repair activities using appropriate underwater equipment and techniques.",
-    image: { src: "/media/services/repair.webp", width: 720, height: 1080, alt: "Welder repairing a ship's propeller" },
+    image: { src: "/assets/shared/services/repair.webp", width: 720, height: 1080, alt: "Welder repairing a ship's propeller" },
     items: [
       {
         title: "Bow Thruster Repair",
@@ -111,7 +111,7 @@ export const UNDERWATER_SHIP_REPAIR: ServicePageContent = {
       ],
     },
     image: {
-      src: "/media/services/specialist.webp",
+      src: "/assets/underwater-ship-repair/specialist.webp",
       width: 720,
       height: 960,
       alt: "Commercial diver carrying out specialist work underwater",

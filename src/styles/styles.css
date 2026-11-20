@@ -536,6 +536,28 @@ h2 {
   opacity: 1;
 }
 
+/* Full-resolution pause frame over the film (hero-tour.js): fades in once decoded, goes at once when the film plays
+   on (both show the same frame). Fitted exactly like the film so the two line up. */
+.hero__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__still:not([src]) {
+  display: none;
+}
+
+.hero__still.is-on {
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
 /* Final still the film fades into (hero-tour.js). A 3:2 image, so it is anchored a little below the top to keep the
    three hubs in frame. */
 .hero__end {

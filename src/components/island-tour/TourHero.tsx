@@ -14,11 +14,11 @@ export default function TourHero() {
           <div className="hero__stage" id="heroStage">
             <picture>
               {" "}
-              <source type="image/webp" srcSet="/media/hero-tour-poster.webp" />{" "}
+              <source type="image/webp" srcSet="/assets/abc/hero-tour-poster.webp" />{" "}
               <img
                 className="hero__poster"
                 id="heroPoster"
-                src="/media/hero-tour-poster.jpg"
+                src="/assets/abc/hero-tour-poster.jpg"
                 alt=""
                 aria-hidden="true"
                 width="1280"
@@ -34,7 +34,7 @@ export default function TourHero() {
               muted
               playsInline
               preload="none"
-              data-src="/media/hero-tour.mp4"
+              data-src="/assets/abc/hero-tour.mp4"
             />{" "}
             {/* "Explore" pin for the island the film is paused on; positioned on the island by hero-tour.js */}{" "}
             <button

@@ -32,7 +32,7 @@ export const UNDERWATER_SERVICES: UnderwaterService[] = [
     text: "Keep your vessel performing at its best with professional underwater maintenance solutions. We undertake specialised underwater servicing to support vessel reliability and minimise operational disruptions.",
     short: "Specialised underwater servicing to support vessel reliability.",
     image: {
-      src: "/media/services/underwater-maintenance.webp",
+      src: "/assets/shared/services/underwater-maintenance.webp",
       width: 1280,
       height: 720,
       alt: "Commercial diver servicing a vessel's underwater equipment",
@@ -46,7 +46,7 @@ export const UNDERWATER_SERVICES: UnderwaterService[] = [
     crumb: "Underwater ship repair",
     text: "Address underwater defects with reliable repair solutions for vessels and marine structures. Our experienced teams undertake specialised underwater repair operations to support asset integrity and operational continuity.",
     short: "Repair solutions for vessels and marine structures, in the water.",
-    image: { src: "/media/services/repair.webp", width: 720, height: 1080, alt: "Welder repairing a ship's propeller" },
+    image: { src: "/assets/shared/services/repair.webp", width: 720, height: 1080, alt: "Welder repairing a ship's propeller" },
     enquiry: "Underwater Repair",
   },
   {
@@ -57,7 +57,7 @@ export const UNDERWATER_SERVICES: UnderwaterService[] = [
     text: "Gain a clearer understanding of your vessel's underwater condition through professional inspection services. We assess hulls, propellers, and submerged structures to help identify defects and maintenance requirements.",
     short: "Assessment of hulls, propellers and submerged structures.",
     image: {
-      src: "/media/services/underwater-inspection.webp",
+      src: "/assets/shared/services/underwater-inspection.webp",
       width: 1280,
       height: 720,
       alt: "Commercial diver inspecting a ship's fouled hull by hand",
@@ -72,7 +72,7 @@ export const UNDERWATER_SERVICES: UnderwaterService[] = [
     text: "Make informed maintenance decisions with detailed underwater surveys and condition assessments. Our survey capabilities support UWILD requirements and applicable vessel classification inspections.",
     short: "Condition assessments supporting UWILD and class inspections.",
     image: {
-      src: "/media/hull-inspection.jpg",
+      src: "/assets/shared/photos/hull-inspection.jpg",
       width: 1280,
       height: 720,
       alt: "Two divers surveying a ship's hull with a camera and lights",
@@ -87,7 +87,7 @@ export const UNDERWATER_SERVICES: UnderwaterService[] = [
     text: "Restore hull performance with effective underwater cleaning and marine growth removal solutions. Our hull cleaning services help reduce hydrodynamic resistance, improve fuel efficiency, and support environmental sustainability.",
     short: "Marine growth removal to restore hull performance.",
     image: {
-      src: "/media/hull-cleaning/fouling-1600.webp",
+      src: "/assets/shared/photos/fouling-1600.webp",
       width: 1600,
       height: 900,
       alt: "Diver in a dive helmet working on a surface covered in marine growth",
@@ -107,7 +107,7 @@ export const UNDERWATER_SERVICES: UnderwaterService[] = [
     text: "Access challenging underwater environments with remotely operated vehicle inspection solutions. Our ROV capabilities support visual surveys and underwater assessments of vessel hulls and submerged structures",
     short: "Remotely operated vehicle surveys of hulls and submerged structures.",
     image: {
-      src: "/media/services/rov.jpg",
+      src: "/assets/shared/services/rov.jpg",
       width: 496,
       height: 744,
       alt: "Diver guiding a remotely operated vehicle over the seabed",

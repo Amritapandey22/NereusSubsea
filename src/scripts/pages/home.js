@@ -5,7 +5,7 @@ import { allowVideo, afterLoad, clamp, reduceMotion, site, startSite } from "../
 import { createWaterSurface } from "../water-surface.js";
 
 /* ---------- Hero film: pauses on each hub until it is explored, then fades into a final still ---------- */
-// The hub film (public/media/hero-film.mp4, 10 s) visits the UAE, Greece and Singapore in that order and
+// The hub film (public/assets/home/hero/hero-film.mp4, 10 s) visits the UAE, Greece and Singapore in that order and
 // ends on the overview. t = the pause (s, a frame where the camera has settled on the hub); focus = the hub's
 // island as a fraction of the video frame (x, y); tag = the film's painted hub label [x, y, w, h] in video pixels,
 // covered by a crisp copy while paused. All read off the film: re-check them if the video changes.
@@ -15,6 +15,7 @@ const HUB_STOPS = [
     t: 2.6,
     focus: [0.47, 0.6],
     label: "UAE",
+    still: "/assets/home/hero/stops/uae",
     tag: [440, 256, 168, 66],
     eyebrow: "Operations hub · UAE",
     title: "Nereus Subsea Dubai",
@@ -25,6 +26,7 @@ const HUB_STOPS = [
     t: 4.6,
     focus: [0.55, 0.6],
     label: "Greece",
+    still: "/assets/home/hero/stops/greece",
     tag: [770, 211, 179, 59],
     eyebrow: "Global commercial & communication",
     title: "Nereus Subsea Greece",
@@ -35,6 +37,7 @@ const HUB_STOPS = [
     t: 5.4,
     focus: [0.5, 0.7],
     label: "Singapore",
+    still: "/assets/home/hero/stops/singapore",
     tag: [337, 273, 302, 78],
     eyebrow: "Asia Pacific operations hub",
     title: "Nereus Subsea Singapore",
@@ -46,15 +49,29 @@ const HUB_STOPS = [
 // The poster (the film's first frame) paints first; the film loads after the page. Without video (reduced motion /
 // data saver) the poster stays.
 const heroVideo = document.getElementById("heroVideo");
+
+// Picture size for this screen: the film is 1080p, or 1440p on large / high-density screens; the pause stills are
+// 2560 px, or the 4K master's own frames where the zoomed stage would show more pixels than that. Data saver and
+// slow connections always get the lighter files.
+const conn = navigator.connection;
+const slow = Boolean(conn?.saveData) || /(^|-)(2g|3g)$/.test(conn?.effectiveType ?? "");
+// The film covers the hero stage, so its drawn width is the stage's width or its height × 16/9, whichever is larger.
+const heroStage = document.getElementById("heroStage");
+const heroPx =
+  Math.max(heroStage.clientWidth, (heroStage.clientHeight * 16) / 9) * Math.min(window.devicePixelRatio || 1, 2);
+const filmSrc = !slow && heroPx > 2200 ? heroVideo.dataset.srcHd : heroVideo.dataset.src;
+const stillSize = !slow && heroPx * 1.08 > 2560 ? "4k" : "2560";
 if (allowVideo) {
   afterLoad(() => {
     const tour = initHeroTour(document.getElementById("top"), heroVideo, {
       stops: HUB_STOPS,
       loop: false,
       endFrame: document.getElementById("heroEnd"),
+      still: document.getElementById("heroStill"),
+      stillSize,
     });
     heroVideo.addEventListener("playing", () => heroVideo.classList.add("is-playing"), { once: true });
-    heroVideo.src = heroVideo.dataset.src;
+    heroVideo.src = filmSrc;
     tour.start();
   });
 }

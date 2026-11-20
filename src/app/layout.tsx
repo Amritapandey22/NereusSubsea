@@ -5,7 +5,7 @@ import "@/styles/styles.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  icons: { icon: "/media/nereus-logo.webp" },
+  icons: { icon: "/assets/shared/brand/nereus-logo.webp" },
 };
 
 export const viewport: Viewport = {

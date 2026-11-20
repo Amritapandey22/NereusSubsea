@@ -42,8 +42,8 @@ export default function ProfessionalServices() {
         </div>
         <figure className="svc-figure" data-tide="">
           <img
-            src="/media/hull-cleaning/hull-work-900.webp"
-            srcSet="/media/hull-cleaning/hull-work-900.webp 900w, /media/hull-cleaning/hull-work-1600.webp 1600w"
+            src="/assets/shared/photos/hull-work-900.webp"
+            srcSet="/assets/shared/photos/hull-work-900.webp 900w, /assets/shared/photos/hull-work-1600.webp 1600w"
             sizes="(max-width: 900px) 100vw, 50vw"
             alt="Diver working on a ship's hull underwater"
             width="1600"

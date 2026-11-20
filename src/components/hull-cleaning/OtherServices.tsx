@@ -19,7 +19,7 @@ export default function OtherServices() {
             <a className="svc-card" href="/underwater-inspection">
               <figure data-tide="">
                 <img
-                  src="/media/hull-inspection.jpg"
+                  src="/assets/shared/photos/hull-inspection.jpg"
                   alt=""
                   width="1280"
                   height="720"
@@ -36,7 +36,7 @@ export default function OtherServices() {
             <a className="svc-card" href="/underwater-ship-repair">
               <figure data-tide="">
                 <img
-                  src="/media/services/repair.webp"
+                  src="/assets/shared/services/repair.webp"
                   alt=""
                   width="720"
                   height="1080"
@@ -53,7 +53,7 @@ export default function OtherServices() {
             <a className="svc-card" href="/underwater-survey">
               <figure data-tide="">
                 <img
-                  src="/media/services/inspection.webp"
+                  src="/assets/underwater-hull-cleaning/inspection.webp"
                   alt=""
                   width="960"
                   height="539"
@@ -69,7 +69,7 @@ export default function OtherServices() {
           <li>
             <a className="svc-card" href="/rov-hull-inspection-services">
               <figure data-tide="">
-                <img src="/media/services/rov.jpg" alt="" width="496" height="744" loading="lazy" decoding="async" />
+                <img src="/assets/shared/services/rov.jpg" alt="" width="496" height="744" loading="lazy" decoding="async" />
               </figure>
               <strong className="svc-card__title">Underwater ROV Services</strong>
               <p>Remote visual inspection using remotely operated vehicle technology, where suitable.</p>
@@ -80,7 +80,7 @@ export default function OtherServices() {
             <a className="svc-card" href="/#services">
               <figure data-tide="">
                 <img
-                  src="/media/services/salvage.webp"
+                  src="/assets/underwater-hull-cleaning/salvage.webp"
                   alt=""
                   width="960"
                   height="636"

@@ -14,3 +14,4 @@
 /.vscode
 *.tsbuildinfo
 .DS_Store
+/public/assets/INDEX.md

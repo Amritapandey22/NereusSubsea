@@ -48,8 +48,8 @@ export default function WhyClean() {
         </div>
         <figure className="svc-figure" data-tide="">
           <img
-            src="/media/hull-cleaning/fouling-900.webp"
-            srcSet="/media/hull-cleaning/fouling-900.webp 900w, /media/hull-cleaning/fouling-1600.webp 1600w"
+            src="/assets/shared/photos/fouling-900.webp"
+            srcSet="/assets/shared/photos/fouling-900.webp 900w, /assets/shared/photos/fouling-1600.webp 1600w"
             sizes="(max-width: 900px) 100vw, 50vw"
             alt="Diver in a dive helmet inspecting a structure covered in marine growth"
             width="1600"

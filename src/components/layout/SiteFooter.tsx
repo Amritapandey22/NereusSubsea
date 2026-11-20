@@ -8,7 +8,7 @@ export default function SiteFooter() {
         <div className="footer__media" aria-hidden="true">
           <img
             className="footer__poster"
-            src="/media/hull-inspection.jpg"
+            src="/assets/shared/footer/nereus-diver-brush.jpg"
             alt=""
             width="1280"
             height="720"
@@ -22,7 +22,7 @@ export default function SiteFooter() {
             loop
             playsInline
             preload="none"
-            data-src="/media/hull-inspection.mp4"
+            data-src="/assets/shared/footer/nereus-diver-brush.mp4"
           />
           <div className="footer__rays" />
           <div className="footer__bubbles">
@@ -69,7 +69,7 @@ export default function SiteFooter() {
         <div className="footer__about">
           {/* On a white plate: the logo's navy base would disappear against the dark footer. */}
           <span className="footer__logo">
-            <img src="/media/nereus-logo.webp" width="350" height="118" alt="Nereus Subsea" loading="lazy" />
+            <img src="/assets/shared/brand/nereus-logo.webp" width="350" height="118" alt="Nereus Subsea" loading="lazy" />
           </span>
           <p className="footer__group">A BCM Group Company</p>
         </div>

@@ -85,17 +85,26 @@ function toPost(wp: WpPost, slugs: Set<string>): Post {
   };
 }
 
+/** One page of posts. A busy WordPress (429 / 503) gets one more try after a short pause. */
+async function fetchPage(page: number) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(`${API}&page=${page}`, {
+      next: { revalidate: REFRESH },
+      // A slow or unresponsive WordPress must never hold a page: give up and serve the snapshot instead.
+      signal: AbortSignal.timeout(FETCH_TIMEOUT),
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; NereusSubseaSite/1.0)" },
+    });
+    if (attempt > 0 || (res.status !== 429 && res.status !== 503)) return res;
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+  }
+}
+
 /** Every article, newest first. Cached per render, and across requests for REFRESH seconds. */
 export const getPosts = cache(async (): Promise<Post[]> => {
   try {
     const all: WpPost[] = [];
     for (let page = 1; page <= 10; page++) {
-      const res = await fetch(`${API}&page=${page}`, {
-        next: { revalidate: REFRESH },
-        // A slow or unresponsive WordPress must never hold a page: give up and serve the snapshot instead.
-        signal: AbortSignal.timeout(FETCH_TIMEOUT),
-        headers: { "User-Agent": "Mozilla/5.0 (compatible; NereusSubseaSite/1.0)" },
-      });
+      const res = await fetchPage(page);
       if (!res.ok) throw new Error(`WordPress answered ${res.status}`);
       const batch = (await res.json()) as WpPost[];
       all.push(...batch);

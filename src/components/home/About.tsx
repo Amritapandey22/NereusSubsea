@@ -27,9 +27,9 @@ export default function About() {
     <section className="dive" id="about" aria-labelledby="diveTitle">
       <div className="dive__stage">
         <div className="dive__window">
-          <div className="dive__ambient is-active" data-img="/media/hull-cleaning-diver.jpg" aria-hidden="true" />
-          <div className="dive__ambient" data-img="/media/divers-rov.jpg" aria-hidden="true" />
-          <div className="dive__ambient" data-img="/media/hull-inspection.jpg" aria-hidden="true" />
+          <div className="dive__ambient is-active" data-img="/assets/home/skip-the-broker/hull-cleaning-machine.jpg" aria-hidden="true" />
+          <div className="dive__ambient" data-img="/assets/shared/footer/nereus-diver-brush.jpg" aria-hidden="true" />
+          <div className="dive__ambient" data-img="/assets/home/skip-the-broker/hull-cleaning-machine-green.jpg" aria-hidden="true" />
           <div className="dive__rays" aria-hidden="true" />
           <div className="dive__frame">
             <video
@@ -39,8 +39,8 @@ export default function About() {
               loop
               playsInline
               preload="none"
-              data-poster="/media/hull-cleaning-diver.jpg"
-              data-src="/media/hull-cleaning-diver.mp4"
+              data-poster="/assets/home/skip-the-broker/hull-cleaning-machine.jpg"
+              data-src="/assets/home/skip-the-broker/hull-cleaning-machine.mp4"
               aria-hidden="true"
             />
             <video
@@ -50,8 +50,8 @@ export default function About() {
               loop
               playsInline
               preload="none"
-              data-poster="/media/hull-inspection.jpg"
-              data-src="/media/hull-inspection.mp4"
+              data-poster="/assets/home/skip-the-broker/hull-cleaning-machine-green.jpg"
+              data-src="/assets/home/skip-the-broker/hull-cleaning-machine-green.mp4"
               aria-hidden="true"
             />
           </div>
@@ -63,8 +63,8 @@ export default function About() {
               loop
               playsInline
               preload="none"
-              data-poster="/media/divers-rov.jpg"
-              data-src="/media/divers-rov.mp4"
+              data-poster="/assets/shared/footer/nereus-diver-brush.jpg"
+              data-src="/assets/shared/footer/nereus-diver-brush.mp4"
               aria-hidden="true"
             />
           </div>
