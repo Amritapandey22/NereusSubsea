@@ -22,6 +22,8 @@ export type Post = {
 
 /** How long a fetched copy of the blog is reused before WordPress is asked again (seconds). */
 export const REFRESH = 600;
+/** How long to wait for WordPress before falling back to the snapshot (ms). */
+const FETCH_TIMEOUT = 8000;
 
 const API =
   "https://www.nereussubsea.com/blog/wp-json/wp/v2/posts?per_page=100&_embed=wp:featuredmedia,wp:term" +
@@ -88,7 +90,12 @@ export const getPosts = cache(async (): Promise<Post[]> => {
   try {
     const all: WpPost[] = [];
     for (let page = 1; page <= 10; page++) {
-      const res = await fetch(`${API}&page=${page}`, { next: { revalidate: REFRESH } });
+      const res = await fetch(`${API}&page=${page}`, {
+        next: { revalidate: REFRESH },
+        // A slow or unresponsive WordPress must never hold a page: give up and serve the snapshot instead.
+        signal: AbortSignal.timeout(FETCH_TIMEOUT),
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; NereusSubseaSite/1.0)" },
+      });
       if (!res.ok) throw new Error(`WordPress answered ${res.status}`);
       const batch = (await res.json()) as WpPost[];
       all.push(...batch);
