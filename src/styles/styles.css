@@ -536,41 +536,115 @@ h2 {
   opacity: 1;
 }
 
-/* Full-resolution pause frame over the film (hero-tour.js): fades in once decoded, goes at once when the film plays
-   on (both show the same frame). Fitted exactly like the film so the two line up. */
-.hero__still {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0%;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.hero__still:not([src]) {
-  display: none;
-}
-
-.hero__still.is-on {
-  opacity: 1;
-  transition: opacity 0.35s ease;
-}
-
-/* HOMEPAGE FILM HERO: the film runs the full width of the page, with nothing beside it. The hero is as tall as the
-   screen below the top bar, but never less than 90% of the film's own height, so at most a sliver is trimmed: about
-   3% of sky at the top and 7% of open water at the bottom (--film-y is where the film is anchored; hero-tour.js is
-   given the same value to place its pins). On screens no wider than 16:9 the whole frame shows. */
+/* HOMEPAGE FILM HERO (hero-ports.js). The hero is as tall as the screen below the top bar, but never less than 90%
+   of the film's own height. Inside it one 16:9 box (.hero__film) covers the stage, sized from the stage itself
+   (container units) and anchored --film-y down, so at most a sliver of sky and water is trimmed. The films, the pins
+   and the hub close-up all live in that box, so everything is placed in percentages of the picture. */
 .hero--film {
-  --film-y: 30%;
+  --film-y: 0.3;
   height: max(min(calc(100svh - 64px), 56.25vw), 50.6vw);
 }
 
-.hero--film .hero__poster,
-.hero--film .hero__video,
-.hero--film .hero__still {
-  object-position: 50% var(--film-y);
+.hero--film .hero__stage {
+  container-type: size;
+}
+
+.hero__film {
+  --h: max(56.25cqw, 100cqh);
+  position: absolute;
+  top: calc((100cqh - var(--h)) * var(--film-y));
+  left: 50%;
+  width: calc(var(--h) * 16 / 9);
+  height: var(--h);
+  translate: -50% 0;
+}
+
+/* The scene pushes in onto the hub being opened: hero-ports.js sets its transform so that the hub's close-up, which
+   sits inside the scene shrunk onto the hub, ends up exactly filling the frame. */
+.hero__scene {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform 1.3s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+/* The overview loop: fades in over the intro's last frame (the same view; only the globe has turned a little). */
+.hero__loop {
+  transition: opacity 0.6s ease;
+}
+
+.hero__loop.is-on {
+  opacity: 1;
+}
+
+/* Close-up of the opened hub. It is placed over the hub by hero-ports.js and revealed through a soft-edged circle
+   that opens outward from the hub itself (--cx/--cy, set by hero-ports.js; --r is its radius), so the hub resolves
+   first, in register with the overview, and the rest of the close-up follows as the push-in arrives. */
+@property --r {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* --f: how far in the close-up's own edges are feathered; it melts to nothing as the close-up fills the frame, so
+   its rectangle never shows as a hard line while it is still small inside the overview. */
+@property --f {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.hero__zoom {
+  --r: 0%;
+  --f: 18%;
+  --reveal: radial-gradient(circle farthest-corner at var(--cx, 50%) var(--cy, 50%), #000 calc(var(--r) - 22%), transparent var(--r));
+  --across: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
+  --down: linear-gradient(180deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
+  position: absolute;
+  z-index: 2;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask-image: var(--reveal), var(--across), var(--down);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--reveal), var(--across), var(--down);
+  mask-composite: intersect;
+  transition:
+    opacity 0.35s 0.35s ease,
+    --r 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+    --f 0.7s ease;
+}
+
+.hero__zoom:not([src]) {
+  display: none;
+}
+
+.has-spot-open:not(.is-film-zoom) .hero__zoom {
+  --r: 125%;
+  --f: 0%;
+  opacity: 1;
+  transition:
+    opacity 0.3s ease,
+    --r 1.05s 0.1s cubic-bezier(0.5, 0, 0.3, 1),
+    --f 0.9s 0.35s ease;
+}
+
+/* Pins: one per hub, there from the moment the overview is on screen; away while a hub is open. */
+.hero--film .tour-pin {
+  transition:
+    opacity 0.5s,
+    scale 0.5s var(--ease);
+}
+
+.hero--film.has-ports .tour-pin {
+  opacity: 1;
+  scale: 1;
+}
+
+.hero--film.has-spot-open .tour-pin {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Nothing covers the film's lower edge (Singapore sits there). */
@@ -578,45 +652,7 @@ h2 {
   display: none;
 }
 
-/* Crisp copy of the film's hub label (hero-tour.js sizes it to the painted one, in em of its height). */
-.tour-tag {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75em;
-  box-sizing: border-box;
-  padding: 0 0.6em;
-  border: 0.09em solid rgba(232, 240, 248, 0.85);
-  border-radius: 0.36em;
-  color: #f5f8fb;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
-  background: linear-gradient(180deg, #34557f, #26446b);
-  box-shadow:
-    inset 0 0 0 0.05em rgba(10, 26, 48, 0.8),
-    0 0.15em 0.4em rgba(4, 18, 38, 0.35);
-  pointer-events: none;
-}
-
-.tour-tag svg {
-  flex: none;
-  height: 1.45em;
-  width: auto;
-}
-
-.tour-tag path {
-  fill: #f2f5f8;
-}
-
-.tour-tag circle {
-  fill: #26446b;
-}
-
-/* HERO STAGE (hero-tour.js): zooms onto the hub being explored; the frame keeps the scroll push-in. */
+/* HERO STAGE (hero-ports.js): zooms onto the hub being explored; the frame keeps the scroll push-in. */
 .hero__stage {
   position: absolute;
   inset: 0;
@@ -624,7 +660,7 @@ h2 {
   transition: transform 1.1s var(--ease);
 }
 
-/* HERO TOUR (hero-tour.js): "Explore" pin on the island the film is paused on. Centred on its point; the dot
+/* HERO TOUR (hero-ports.js): "Explore" pin on the island the film is paused on. Centred on its point; the dot
    pulses so the pause reads as waiting for a tap. Hidden while the card is open (the stage is zoomed). */
 .tour-pin {
   position: absolute;
@@ -755,7 +791,7 @@ h2 {
   margin-top: 0;
 }
 
-/* Hub card: beside the zoomed island on desktop (side chosen in hero-tour.js), bottom sheet on phones. */
+/* Hub card: beside the zoomed island on desktop (side chosen in hero-ports.js), bottom sheet on phones. */
 .spot-card {
   position: absolute;
   top: 50%;
@@ -1066,7 +1102,7 @@ h2 {
 .dive__ambient {
   position: absolute;
   inset: -8%;
-  background: var(--img) 70% 30% / cover no-repeat;
+  background: url("/assets/home/skip-the-broker/dive-poster.jpg") 70% 30% / cover no-repeat;
   filter: blur(36px) saturate(1.2) brightness(0.7);
   opacity: 0;
   transition: opacity 1s var(--ease);
@@ -1116,13 +1152,6 @@ h2 {
     linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent),
     linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
   mask-composite: intersect;
-}
-
-.dive__frame--portrait {
-  right: calc(36px + 108 * var(--fluid));
-  width: auto;
-  height: 92svh;
-  aspect-ratio: 2 / 3;
 }
 
 .dive__video {
@@ -4231,11 +4260,6 @@ html.lenis body {
     transform-origin: 50% 40%;
   }
 
-  .dive__frame--portrait {
-    top: 6svh;
-    width: auto;
-    height: 70svh;
-  }
 
   /* Sits just above the company line, whose height depends on how its phrases wrap (--motto-h, set by home.js). */
   .dive__steps {

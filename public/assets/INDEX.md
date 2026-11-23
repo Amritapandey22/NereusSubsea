@@ -42,22 +42,18 @@ The blog images and the country flags get one summary row each instead of a row 
 | `public/assets/home/green-initiatives/truck-rear-900.webp` | image | 32 KB |
 | `public/assets/home/green-initiatives/truck-side-1600.webp` | image | 75 KB |
 | `public/assets/home/green-initiatives/truck-side-900.webp` | image | 34 KB |
-| `public/assets/home/hero/hero-film-1440.mp4` | video | 14.8 MB |
-| `public/assets/home/hero/hero-film-4k.mp4` | video | 26.0 MB |
-| `public/assets/home/hero/hero-film-poster.jpg` | image | 647 KB |
-| `public/assets/home/hero/hero-film.mp4` | video | 9.2 MB |
-| `public/assets/home/hero/stops/greece-2560.jpg` | image | 632 KB |
-| `public/assets/home/hero/stops/greece-4k.jpg` | image | 1.1 MB |
-| `public/assets/home/hero/stops/singapore-2560.jpg` | image | 599 KB |
-| `public/assets/home/hero/stops/singapore-4k.jpg` | image | 1.0 MB |
-| `public/assets/home/hero/stops/uae-2560.jpg` | image | 551 KB |
-| `public/assets/home/hero/stops/uae-4k.jpg` | image | 940 KB |
-| `public/assets/home/skip-the-broker/hull-cleaning-machine-green.jpg` | image | 329 KB |
-| `public/assets/home/skip-the-broker/hull-cleaning-machine-green.mp4` | video | 3.2 MB |
-| `public/assets/home/skip-the-broker/hull-cleaning-machine.jpg` | image | 447 KB |
-| `public/assets/home/skip-the-broker/hull-cleaning-machine.mp4` | video | 3.3 MB |
-| `public/assets/shared/footer/nereus-diver-brush.jpg` | image | 275 KB |
-| `public/assets/shared/footer/nereus-diver-brush.mp4` | video | 2.0 MB |
+| `public/assets/home/hero/intro-poster.jpg` | image | 69 KB |
+| `public/assets/home/hero/intro.mp4` | video | 4.6 MB |
+| `public/assets/home/hero/ports-loop-flags.mp4` | video | 7.4 MB |
+| `public/assets/home/hero/ports-loop.mp4` | video | 5.6 MB |
+| `public/assets/home/hero/ports-poster-flags.jpg` | image | 524 KB |
+| `public/assets/home/hero/ports-poster.jpg` | image | 254 KB |
+| `public/assets/home/hero/ports/greece.jpg` | image | 687 KB |
+| `public/assets/home/hero/ports/singapore.jpg` | image | 770 KB |
+| `public/assets/home/hero/ports/uae.jpg` | image | 802 KB |
+| `public/assets/home/skip-the-broker/dive-portrait.mp4` | video | 2.2 MB |
+| `public/assets/home/skip-the-broker/dive-poster.jpg` | image | 41 KB |
+| `public/assets/home/skip-the-broker/dive.mp4` | video | 3.2 MB |
 | `public/assets/shared/photos/fouling-1600.webp` | image | 240 KB |
 | `public/assets/shared/photos/hull-inspection.jpg` | image | 148 KB |
 | `public/assets/shared/services/repair.webp` | image | 132 KB |
@@ -71,9 +67,13 @@ The blog images and the country flags get one summary row each instead of a row 
 
 | File | Type | Size |
 | --- | --- | --- |
-| `public/assets/abc/hero-tour-poster.jpg` | image | 91 KB |
-| `public/assets/abc/hero-tour-poster.webp` | image | 43 KB |
-| `public/assets/abc/hero-tour.mp4` | video | 6.2 MB |
+| `public/assets/home/hero/ports-loop-flags.mp4` | video | 7.4 MB |
+| `public/assets/home/hero/ports-loop.mp4` | video | 5.6 MB |
+| `public/assets/home/hero/ports-poster-flags.jpg` | image | 524 KB |
+| `public/assets/home/hero/ports-poster.jpg` | image | 254 KB |
+| `public/assets/home/hero/ports/greece.jpg` | image | 687 KB |
+| `public/assets/home/hero/ports/singapore.jpg` | image | 770 KB |
+| `public/assets/home/hero/ports/uae.jpg` | image | 802 KB |
 
 ## /blog and its articles
 
@@ -176,3 +176,7 @@ The blog images and the country flags get one summary row each instead of a row 
 | `public/assets/shared/services/rov.jpg` | image | 94 KB |
 | `public/assets/shared/services/underwater-inspection.webp` | image | 159 KB |
 | `public/assets/shared/services/underwater-maintenance.webp` | image | 174 KB |
+
+## Not referenced by any page
+
+- `public/assets/- server side thing used in website - ph.md`

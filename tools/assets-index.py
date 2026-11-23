@@ -25,18 +25,17 @@ PAGES_OF = [
     ("src/components/home/", ["/ (home)"]),
     ("src/scripts/pages/home.js", ["/ (home)"]),
     ("src/scripts/ports.js", ["/ (home)"]),
+    ("src/scripts/data/hero-hubs.js", ["/ (home)", "/abc"]),
+    ("src/styles/styles.css", ["/ (home)"]),
     ("src/scripts/uae-map.js", ["/underwater-services-uae"]),
     ("src/content/services.ts", ["/ (home)"] + ["/" + p for p in SERVICE_PAGES]),
     ("src/components/hull-cleaning/", ["/underwater-hull-cleaning"]),
     ("src/components/careers/", ["/careers"]),
     ("src/components/ship-agency/", ["/ship-agency-services"]),
-    ("src/components/island-tour/", ["/abc"]),
-    ("src/app/abc/", ["/abc"]),
     ("src/content/blog/", ["/blog and its articles", "/ (home)"]),
 ]
 # Paths built at run time from a folder: every file in the folder counts.
-FOLDER_REFS = {"/assets/shared/flags/": ["/ (home)", "/underwater-services-uae"],
-               "/assets/home/hero/stops/": ["/ (home)"]}
+FOLDER_REFS = {"/assets/shared/flags/": ["/ (home)", "/underwater-services-uae"]}
 
 
 def pages_for(path):

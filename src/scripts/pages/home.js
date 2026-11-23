@@ -1,96 +1,23 @@
 // Homepage entry: hero film, About dive story, testimonials row, ports map, certification panels.
 // Shared behaviour (nav, enquiry, footer, motion, ocean) lives in site.js.
 import { initCoverflow } from "../coverflow.js";
-import { initHeroTour } from "../hero-tour.js";
+import { HERO_DESIGNS } from "../data/hero-hubs.js";
+import { initHeroPorts } from "../hero-ports.js";
 import { allowVideo, afterLoad, clamp, reduceMotion, site, startSite } from "../site.js";
 import { createWaterSurface } from "../water-surface.js";
 
-/* ---------- Hero film: pauses on each hub until it is explored, then holds its last frame ---------- */
-// The hub film (public/assets/home/hero/hero-film.mp4, 10 s) visits the UAE, Greece and Singapore in that order and
-// ends on the overview. t = the pause (s, a frame where the camera has settled on the hub); focus = the hub's
-// island as a fraction of the video frame (x, y); tag = the film's painted hub label [x, y, w, h] in video pixels,
-// covered by a crisp copy while paused. All read off the film: re-check them if the video changes.
-// DUMMY CONTENT: the cards keep the hero's placeholder copy until the real hub content is written.
-const HUB_STOPS = [
-  {
-    t: 2.6,
-    focus: [0.47, 0.6],
-    label: "UAE",
-    still: "/assets/home/hero/stops/uae",
-    tag: [440, 256, 168, 66],
-    eyebrow: "Operations hub · UAE",
-    title: "Nereus Subsea Dubai",
-    text: "Placeholder copy: a short introduction to the Dubai team, the ports it covers across the Gulf and how quickly divers can be on site.",
-    facts: ["Diver teams on call 24/7", "Hull cleaning, inspection & repair", "Port coverage: to be confirmed"],
-  },
-  {
-    t: 4.6,
-    focus: [0.55, 0.6],
-    label: "Greece",
-    still: "/assets/home/hero/stops/greece",
-    tag: [770, 211, 179, 59],
-    eyebrow: "Global commercial & communication",
-    title: "Nereus Subsea Greece",
-    text: "Placeholder copy: the Greek office's role as the commercial and communication centre for owners and managers across Europe.",
-    facts: ["Commercial & client desk", "European coordination", "Details to be confirmed"],
-  },
-  {
-    t: 5.4,
-    focus: [0.5, 0.7],
-    label: "Singapore",
-    still: "/assets/home/hero/stops/singapore",
-    tag: [337, 273, 302, 78],
-    eyebrow: "Asia Pacific operations hub",
-    title: "Nereus Subsea Singapore",
-    text: "Placeholder copy: what the Singapore branch handles for vessels calling across Asia Pacific, and the services it runs from the island.",
-    facts: ["Anchorage & berth operations", "Class-approved inspections", "Port coverage: to be confirmed"],
-  },
-];
-
-// The poster (the film's first frame) paints first; the film loads after the page. Without video (reduced motion /
-// data saver) the poster stays.
-const heroVideo = document.getElementById("heroVideo");
-
-// Picture size for this screen: the film is 1080p, 1440p on large screens, or 4K where the stage really shows that
-// many pixels (large high-density screens); the pause stills are 2560 px, or the 4K master's own frames where the
-// zoomed stage would show more pixels than that. Data saver and slow connections always get the lighter files.
-const conn = navigator.connection;
-const slow = Boolean(conn?.saveData) || /(^|-)(2g|3g)$/.test(conn?.effectiveType ?? "");
-// The film covers the hero stage, so its drawn width is the stage's width or its height × 16/9, whichever is larger.
-const heroStage = document.getElementById("heroStage");
-const heroPx =
-  Math.max(heroStage.clientWidth, (heroStage.clientHeight * 16) / 9) * Math.min(window.devicePixelRatio || 1, 2);
-const filmSrc = slow
-  ? heroVideo.dataset.src
-  : heroPx > 2300
-    ? heroVideo.dataset.srcUhd
-    : heroPx > 1800
-      ? heroVideo.dataset.srcHd
-      : heroVideo.dataset.src;
-const stillSize = !slow && heroPx * 1.08 > 2560 ? "4k" : "2560";
-if (allowVideo) {
-  afterLoad(() => {
-    const tour = initHeroTour(document.getElementById("top"), heroVideo, {
-      stops: HUB_STOPS,
-      loop: false,
-      still: document.getElementById("heroStill"),
-      stillSize,
-      // Where the film is anchored down the frame (styles.css --film-y), so pins and labels land on the picture.
-      anchorY: parseFloat(getComputedStyle(heroStage).getPropertyValue("--film-y")) / 100 || 0,
-    });
-    heroVideo.addEventListener("playing", () => heroVideo.classList.add("is-playing"), { once: true });
-    heroVideo.src = filmSrc;
-    tour.start();
-  });
-}
+/* ---------- Hero: intro film, then the looping overview with a pin on each hub ---------- */
+// The films load after the page; the poster (the intro's first frame) paints first. Without video (reduced motion /
+// data saver) the overview shows as a still, and its pins work the same.
+// The page says which design it shows (data-design on the hero: "flags" on /, "classic" on /abc).
+afterLoad(() => {
+  const hero = document.getElementById("top");
+  initHeroPorts(hero, { hubs: HERO_DESIGNS[hero.dataset.design].hubs, playFilms: allowVideo });
+});
 
 /* ---------- Dive story ---------- */
 const dive = document.getElementById("about");
 const steps = [...dive.querySelectorAll(".step")];
-const diveVideos = [...dive.querySelectorAll(".dive__video")].sort(
-  (a, b) => a.dataset.stepVideo - b.dataset.stepVideo,
-);
-const diveAmbients = [...dive.querySelectorAll(".dive__ambient")];
 // Company line: Communication and Operational Responsibility → "Direct Service.", Technical Expertise → "Direct
 // Expertise.", Clear Accountability → "Clear Accountability."
 const mottoPhrases = [...dive.querySelectorAll(".dive__motto-phrase")];
@@ -99,33 +26,23 @@ const motto = dive.querySelector(".dive__motto");
 const setMottoHeight = () => dive.style.setProperty("--motto-h", `${motto.offsetHeight}px`);
 new ResizeObserver(setMottoHeight).observe(motto);
 setMottoHeight();
-// Footage behind each reason: hull cleaning, divers with the ROV, hull inspection, then hull cleaning again.
-const STEP_VIDEO = [0, 1, 2, 0];
 let currentStep = -1;
-let diveVisible = false;
-let diveNear = false;
 
-const ensureSrc = (v) => {
-  if (allowVideo && v && !v.src) v.src = v.dataset.src;
-};
-
-function syncDiveVideos() {
-  const activeIndex = STEP_VIDEO[Math.max(currentStep, 0)];
-  if (diveNear) {
-    ensureSrc(diveVideos[activeIndex]);
-    ensureSrc(diveVideos[activeIndex + 1]);
-    diveAmbients.forEach((a) => a.style.setProperty("--img", `url(${a.dataset.img})`));
-    diveVideos.forEach((v) => !v.poster && (v.poster = v.dataset.poster));
-  }
-  diveAmbients.forEach((a, i) => a.classList.toggle("is-active", i === activeIndex));
-  diveVideos.forEach((v, i) => {
-    const isActive = i === activeIndex;
-    v.classList.toggle("is-active", isActive);
-    if (!allowVideo || !v.src) return;
-    if (isActive && diveVisible && !document.hidden) v.play().catch(() => {});
-    else v.pause();
-  });
+/* Dive film: plays by itself on a loop behind the story, while the section is on screen. It is fetched as the
+   section approaches; the scroll only moves the reasons, not the film. */
+const diveVideo = dive.querySelector(".dive__video");
+function loadDiveFilm() {
+  if (!allowVideo || diveVideo.src) return;
+  diveVideo.src = window.matchMedia("(max-width: 767px)").matches ? diveVideo.dataset.srcPortrait : diveVideo.dataset.src;
+  playDive();
 }
+function playDive() {
+  if (!allowVideo || !diveVideo.src) return;
+  if (diveVisible && !document.hidden) diveVideo.play().catch(() => {});
+  else diveVideo.pause();
+}
+document.addEventListener("visibilitychange", playDive);
+let diveVisible = false;
 
 function setStep(index) {
   if (index === currentStep) return;
@@ -139,25 +56,25 @@ function setStep(index) {
     s.classList.toggle("is-active", i === index);
     s.classList.toggle("is-past", i < index);
   });
-  syncDiveVideos();
 }
 
-afterLoad(() =>
-  new IntersectionObserver(
+// The film is fetched as the section approaches, and plays only while it is on screen.
+afterLoad(() => {
+  const near = new IntersectionObserver(
     ([entry]) => {
-      diveNear = entry.isIntersecting;
-      syncDiveVideos();
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      loadDiveFilm();
     },
-    { rootMargin: "50% 0px" },
-  ).observe(dive),
-);
+    { rootMargin: "100% 0px" },
+  );
+  near.observe(dive);
+});
 
 new IntersectionObserver(([entry]) => {
   diveVisible = entry.isIntersecting;
-  syncDiveVideos();
+  playDive();
 }).observe(dive);
-
-document.addEventListener("visibilitychange", syncDiveVideos);
 
 /* ---------- Scroll-driven effects (hero fallback + dive story progress) ---------- */
 const heroMedia = document.querySelector(".hero__media");

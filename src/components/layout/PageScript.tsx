@@ -9,7 +9,6 @@ const ENTRIES = {
   home: () => import("@/scripts/pages/home.js"),
   purpose: () => import("@/scripts/pages/purpose.js"),
   service: () => import("@/scripts/pages/service.js"),
-  "island-tour": () => import("@/scripts/pages/island-tour.js"),
 };
 
 export type PageScriptName = keyof typeof ENTRIES;

@@ -1,5 +1,6 @@
 // ABOUT / SKIP THE BROKER: scroll story over underwater footage. The intro, then the four reasons to deal directly,
-// one at a time as the footage changes (scripts/pages/home.js); the company line sits along the bottom throughout.
+// one at a time as you scroll, over a film of a dive that plays on a loop behind them (scripts/pages/home.js); the
+// company line sits along the bottom throughout.
 const REASONS = [
   {
     title: "Direct Communication",
@@ -27,44 +28,20 @@ export default function About() {
     <section className="dive" id="about" aria-labelledby="diveTitle">
       <div className="dive__stage">
         <div className="dive__window">
-          <div className="dive__ambient is-active" data-img="/assets/home/skip-the-broker/hull-cleaning-machine.jpg" aria-hidden="true" />
-          <div className="dive__ambient" data-img="/assets/shared/footer/nereus-diver-brush.jpg" aria-hidden="true" />
-          <div className="dive__ambient" data-img="/assets/home/skip-the-broker/hull-cleaning-machine-green.jpg" aria-hidden="true" />
+          <div className="dive__ambient is-active" aria-hidden="true" />
           <div className="dive__rays" aria-hidden="true" />
           <div className="dive__frame">
+            {/* One film, playing on a loop while the section is on screen (home.js); the poster shows until it
+                loads, and stays for reduced motion / data saver. */}
             <video
               className="dive__video is-active"
-              data-step-video="0"
               muted
               loop
               playsInline
               preload="none"
-              data-poster="/assets/home/skip-the-broker/hull-cleaning-machine.jpg"
-              data-src="/assets/home/skip-the-broker/hull-cleaning-machine.mp4"
-              aria-hidden="true"
-            />
-            <video
-              className="dive__video"
-              data-step-video="2"
-              muted
-              loop
-              playsInline
-              preload="none"
-              data-poster="/assets/home/skip-the-broker/hull-cleaning-machine-green.jpg"
-              data-src="/assets/home/skip-the-broker/hull-cleaning-machine-green.mp4"
-              aria-hidden="true"
-            />
-          </div>
-          <div className="dive__frame dive__frame--portrait">
-            <video
-              className="dive__video"
-              data-step-video="1"
-              muted
-              loop
-              playsInline
-              preload="none"
-              data-poster="/assets/shared/footer/nereus-diver-brush.jpg"
-              data-src="/assets/shared/footer/nereus-diver-brush.mp4"
+              poster="/assets/home/skip-the-broker/dive-poster.jpg"
+              data-src="/assets/home/skip-the-broker/dive.mp4"
+              data-src-portrait="/assets/home/skip-the-broker/dive-portrait.mp4"
               aria-hidden="true"
             />
           </div>

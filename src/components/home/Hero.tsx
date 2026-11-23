@@ -1,60 +1,85 @@
-// HERO: the hub film (public/assets/home/hero/hero-film.mp4) flies over the three hubs and pauses on each one, UAE, Greece
-// then Singapore, until the visitor opens its "Explore" pin: the stage zooms in and the hub's card opens; "Next"
-// carries the film on. After the closing overview it holds on its own last frame. The film runs the full
-// width with at most a sliver of sky and water trimmed (styles.css .hero--film). Runs on every page load
-// (scripts/hero-tour.js; the stops and card copy are in scripts/pages/home.js).
-export default function Hero() {
+import { HERO_DESIGNS } from "@/scripts/data/hero-hubs.js";
+
+// HERO: an intro film plays once (a diver goes in, cleans a hull and surfaces onto the three-hub overview), then a
+// looping film of that overview takes over on the same frame. Each hub then carries a pin: opening it pushes in to a
+// close-up picture of the hub with its card; the card's × pulls back out (scripts/hero-ports.js). The films, pins and
+// close-up share one 16:9 box (.hero__film) that covers the hero, so pins are placed in percentages of the picture.
+// design: which overview film loops after the intro ("flags" on the homepage, "classic" on /abc).
+export default function Hero({ design = "flags" }: { design?: keyof typeof HERO_DESIGNS }) {
+  const { loop, poster, hubs } = HERO_DESIGNS[design];
   return (
-    <section className="hero hero--film" id="top" aria-labelledby="heroTitle">
+    <section className="hero hero--film" id="top" aria-labelledby="heroTitle" data-design={design}>
       <h1 className="sr-only" id="heroTitle">
         Nereus Subsea — underwater ship maintenance with diver teams in the UAE, Singapore and Greece
       </h1>
       <div className="hero__media">
         <div className="hero__frame">
-          {/* Stage: zooms onto the hub being explored (hero-tour.js); the frame keeps the scroll push-in */}
           <div className="hero__stage" id="heroStage">
-            <img
-              className="hero__poster"
-              id="heroPoster"
-              src="/assets/home/hero/hero-film-poster.jpg"
-              alt=""
-              aria-hidden="true"
-              width="1280"
-              height="720"
-              fetchPriority="high"
-              decoding="async"
-            />
-            <video
-              className="hero__video"
-              id="heroVideo"
-              aria-hidden="true"
-              muted
-              playsInline
-              preload="none"
-              data-src="/assets/home/hero/hero-film.mp4"
-              data-src-hd="/assets/home/hero/hero-film-1440.mp4"
-              data-src-uhd="/assets/home/hero/hero-film-4k.mp4"
-            />
-            {/* The pause frame at full resolution, over the film while it waits on a hub (hero-tour.js) */}
-            <img className="hero__still" id="heroStill" alt="" aria-hidden="true" decoding="async" />
-            {/* Crisp copy of the film's own hub label while it is paused on a hub (hero-tour.js) */}
-            <span className="tour-tag" id="tourTag" aria-hidden="true" hidden>
-              <svg viewBox="0 0 24 32">
-                <path d="M12 0C5.4 0 0 5.3 0 11.9 0 20.6 12 32 12 32s12-11.4 12-20.1C24 5.3 18.6 0 12 0z" />
-                <circle cx="12" cy="11.5" r="4.6" />
-              </svg>
-              <span className="tour-tag__name" />
-            </span>
-            {/* "Explore" pin for the hub the film is paused on; placed on the island by hero-tour.js */}
-            <button className="tour-pin" id="tourPin" type="button" aria-controls="heroCard" aria-expanded="false" hidden>
-              <span className="tour-pin__dot" aria-hidden="true" /> <span className="tour-pin__label" />
-            </button>
+            <div className="hero__film">
+              {/* Scene: pushes in onto the hub being opened */}
+              <div className="hero__scene" id="heroScene">
+                <img
+                  className="hero__poster"
+                  id="heroPoster"
+                  src="/assets/home/hero/intro-poster.jpg"
+                  data-overview={poster}
+                  alt=""
+                  aria-hidden="true"
+                  width="1280"
+                  height="720"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+                <video
+                  className="hero__video"
+                  id="heroVideo"
+                  aria-hidden="true"
+                  muted
+                  playsInline
+                  preload="none"
+                  data-src="/assets/home/hero/intro.mp4"
+                />
+                {/* The overview on loop; shown on the frame the intro ends on */}
+                <video
+                  className="hero__video hero__loop"
+                  id="heroLoop"
+                  aria-hidden="true"
+                  muted
+                  playsInline
+                  loop
+                  preload="none"
+                  data-src={loop}
+                />
+                {hubs.map((hub) => (
+                  <button
+                    key={hub.id}
+                    className={`tour-pin${hub.focus[0] > 0.6 ? " is-flip" : ""}`}
+                    type="button"
+                    style={{ left: `${hub.focus[0] * 100}%`, top: `${hub.focus[1] * 100}%` }}
+                    aria-controls="heroCard"
+                    aria-expanded="false"
+                    aria-label={`Explore ${hub.title}`}
+                    hidden
+                  >
+                    <span className="tour-pin__dot" aria-hidden="true" />{" "}
+                    <span className="tour-pin__label">
+                      Explore {hub.label}
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                  </button>
+                ))}
+                {/* Close-up of the opened hub: laid over the hub inside the scene, so the push-in lands on it */}
+                <img className="hero__zoom" id="heroZoom" alt="" decoding="async" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      {/* Hub card: filled from hero-tour.js when a hub is opened */}
+      {/* Hub card: filled from hero-ports.js when a hub is opened */}
       <aside className="spot-card" id="heroCard" tabIndex={-1} aria-labelledby="heroCardTitle">
-        <button className="spot-card__close" type="button" aria-label="Close and continue the tour">
+        <button className="spot-card__close" type="button" aria-label="Close and zoom back out">
           ×
         </button>
         <p className="eyebrow spot-card__eyebrow" />
@@ -62,10 +87,6 @@ export default function Hero() {
         <p className="spot-card__text" />
         <ul className="spot-card__facts" />
         <div className="spot-card__actions">
-          <button className="btn spot-card__next" type="button">
-            <span className="spot-card__next-label">Next</span>
-            <span aria-hidden="true">→</span>
-          </button>
           <a className="spot-card__link" href="#ports">
             Ports map
           </a>
