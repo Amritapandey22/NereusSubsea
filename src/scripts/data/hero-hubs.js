@@ -1,52 +1,85 @@
-// The homepage hero comes in two designs, which differ in the overview film that loops after the intro
-// (components/home/Hero, scripts/hero-ports.js):
-//   "flags"   (the homepage, /): the flags-popping overview. Opening a hub pushes in on the film itself.
-//   "classic" (/abc): the earlier overview. Opening a hub pushes in onto a close-up picture of it.
-// Each design lists its film, the still shown without video, and its three hubs.
-//   focus = the hub's place in the overview, as a fraction of the picture (x, y): its pin sits there.
-//   scale = (flags) how far the film is pushed in towards the hub.
+// The homepage hero comes in two designs (components/home/Hero, scripts/hero-ports.js). Each has an intro film that
+// plays once and an overview film that then loops:
+//   "tour"    (the homepage, /): the intro flies to each hub in turn (UAE, Singapore, Greece) and pauses on it until
+//             its pin has been opened; the overview then loops with no pins.
+//   "classic" (/abc): the intro ends on the overview, which carries a pin for each hub; opening one pushes in onto a
+//             close-up picture of it.
+// Each design lists its films, the stills shown before / without video, and its hubs.
+//   t = (tour) the moment in the intro when the camera has settled on the hub (s).
+//   focus = the hub's place in the picture, as a fraction (x, y): its pin sits there.
+//   scale = how far the film is pushed in towards the hub when it is opened (hubs without a close-up).
 //   image, zoom = (classic) the close-up, and how it lines up with the overview so the push-in lands exactly on it:
 //     the same landmark (the hub's flag) sits at `from` in the overview and at `to` in the close-up, where it is
 //     `scale` times larger.
-//   cardLeft = the card opens on the left (the hub ends up on the right of the picture).
-// Re-check focus / zoom if a film or close-up changes.
-// DUMMY CONTENT: the card copy is placeholder until the real hub content is written.
+//   cardLeft = the card opens on the left (the hub is on the right of the picture).
+// Re-check t / focus / zoom if a film or close-up changes.
+//
+// Card copy (the client's "Island descriptions"): eyebrow = the place, title = its role, text = one line, then
+// services as buttons to their pages (one without href is shown but not clickable yet), and an optional closing
+// button (cta). GLOBAL is the caption shown over the looping overview.
+export const GLOBAL = {
+  title: "Global Underwater Marine Solutions",
+  line: ["Underwater Maintenance", "Repairs", "Inspections", "Surveys"],
+  cta: { label: "Global ports", href: "#ports" },
+};
+
+// The services offered from the UAE and from Singapore are the same, except that Singapore also has ROV services.
+const SERVICES = [
+  { label: "Underwater Maintenance", href: "/underwater-maintenance" },
+  { label: "Inspection", href: "/underwater-inspection" },
+  { label: "Surveys", href: "/underwater-survey" },
+  { label: "Hull Cleaning", href: "/underwater-hull-cleaning" },
+];
+
 const COPY = {
   uae: {
     label: "UAE",
-    eyebrow: "Operations hub · UAE",
-    title: "Nereus Subsea Dubai",
-    text: "Placeholder copy: a short introduction to the Dubai team, the ports it covers across the Gulf and how quickly divers can be on site.",
-    facts: ["Diver teams on call 24/7", "Hull cleaning, inspection & repair", "Port coverage: to be confirmed"],
+    eyebrow: "UAE",
+    title: "Operations & Ship Agency Hub",
+    text: "Supporting regional operations, ship agency coordination and seamless maritime service delivery.",
+    services: [...SERVICES, { label: "Ship Agency", href: "/ship-agency-services" }],
   },
   greece: {
     label: "Greece",
-    eyebrow: "Global commercial & communication",
-    title: "Nereus Subsea Greece",
-    text: "Placeholder copy: the Greek office's role as the commercial and communication centre for owners and managers across Europe.",
-    facts: ["Commercial & client desk", "European coordination", "Details to be confirmed"],
+    eyebrow: "Greece",
+    title: "Commercial Relationship Hub",
+    text: "Strengthening commercial partnerships and client relationships for both Singapore and UAE services, across Greece, Europe and the Americas.",
+    services: [],
+    cta: {
+      label: "Let's discuss your fleet needs",
+      href: "mailto:enquiry@nereussubsea.com?subject=Fleet%20enquiry",
+    },
   },
   singapore: {
     label: "Singapore",
-    eyebrow: "Asia Pacific operations hub",
-    title: "Nereus Subsea Singapore",
-    text: "Placeholder copy: what the Singapore branch handles for vessels calling across Asia Pacific, and the services it runs from the island.",
-    facts: ["Anchorage & berth operations", "Class-approved inspections", "Port coverage: to be confirmed"],
+    eyebrow: "Singapore",
+    title: "ROV Technology-Operations & Ship Agency Hub",
+    text: "Driving ROV technology, technical expertise and advanced underwater operational capabilities.",
+    // Ship Agency Singapore is still being set up: shown, not clickable.
+    services: [
+      ...SERVICES,
+      { label: "ROV Services", href: "/rov-hull-inspection-services" },
+      { label: "Ship Agency Singapore" },
+    ],
   },
 };
 const hub = (id, placing) => ({ id, ...COPY[id], ...placing });
 
 export const HERO_DESIGNS = {
-  flags: {
-    loop: "/assets/home/hero/ports-loop-flags.mp4",
-    poster: "/assets/home/hero/ports-poster-flags.jpg",
+  tour: {
+    intro: "/assets/home/hero/tour-intro.mp4",
+    introPoster: "/assets/home/hero/tour-intro-poster.jpg",
+    loop: "/assets/home/hero/tour-loop.mp4",
+    poster: "/assets/home/hero/tour-loop-poster.jpg",
     hubs: [
-      hub("uae", { focus: [0.2, 0.34], scale: 1.9 }),
-      hub("greece", { focus: [0.79, 0.32], scale: 1.9, cardLeft: true }),
-      hub("singapore", { focus: [0.5, 0.88], scale: 1.7 }),
+      hub("uae", { t: 2.1, focus: [0.48, 0.62], scale: 1.1 }),
+      hub("singapore", { t: 3.5, focus: [0.55, 0.6], scale: 1.1 }),
+      hub("greece", { t: 5.0, focus: [0.6, 0.64], scale: 1.1 }),
     ],
   },
   classic: {
+    intro: "/assets/home/hero/intro.mp4",
+    introPoster: "/assets/home/hero/intro-poster.jpg",
     loop: "/assets/home/hero/ports-loop.mp4",
     poster: "/assets/home/hero/ports-poster.jpg",
     hubs: [

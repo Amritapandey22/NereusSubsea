@@ -81,22 +81,47 @@ window.addEventListener(
   { passive: true },
 );
 
-/* ---------- In-page links: one eased glide, longer for longer distances ---------- */
+/* ---------- In-page links: nearby targets glide; far ones are jumped to ---------- */
+// A long glide drags every section in between past the visitor, with their scroll animations playing at speed. So a
+// target more than a screen or so away is jumped to behind a brief veil of water colour; a close one still glides.
+const NEAR_SCREENS = 1.25;
+const VEIL_MS = 220;
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 // Where to scroll for an element: its top under the bar, or, for a slide inside a pinned sequence (the homepage
 // services on desktop), the point in the sequence where it is shown (set by motion.js).
 const scrollYFor = (el, offset = 64) =>
   !el ? 0 : el.scrollTarget ? el.scrollTarget() : el.getBoundingClientRect().top + window.scrollY - offset;
+
+let veil = null;
+let jumpTimer = 0;
+function jumpTo(el, offset) {
+  if (!veil) {
+    veil = Object.assign(document.createElement("div"), { className: "jump-veil" });
+    veil.setAttribute("aria-hidden", "true");
+    document.body.append(veil);
+    void veil.offsetWidth; // so its first fade-in is animated
+  }
+  veil.classList.add("is-on");
+  clearTimeout(jumpTimer);
+  jumpTimer = setTimeout(() => {
+    // Measured now, under the veil, in case the page changed height while it faded in.
+    const y = scrollYFor(el, offset);
+    if (site.motion) site.motion.jump(y);
+    else window.scrollTo({ top: y, behavior: "instant" });
+    // Two frames for the page to paint where it has landed, then lift the veil.
+    requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.remove("is-on")));
+  }, VEIL_MS);
+}
+
 export function glideTo(target, offset = 64) {
   const el = target === "#top" ? null : typeof target === "string" ? document.querySelector(target) : target;
   if (target === "#top" ? false : !el) return;
-  if (!site.motion) {
-    (el || root).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-    return;
-  }
   const y = scrollYFor(el, offset);
   const distance = Math.abs(y - window.scrollY);
-  const duration = clamp(1.1 + (distance / window.innerHeight) * 0.28, 1.5, 3.6);
+  if (reduceMotion) return void window.scrollTo({ top: y, behavior: "instant" });
+  if (distance > window.innerHeight * NEAR_SCREENS) return jumpTo(el, offset);
+  if (!site.motion) return void window.scrollTo({ top: y, behavior: "smooth" });
+  const duration = clamp(0.8 + (distance / window.innerHeight) * 0.4, 0.8, 1.3);
   site.motion.lenis.scrollTo(y, { duration, easing: easeInOutCubic });
 }
 document.addEventListener("click", (e) => {
@@ -388,7 +413,7 @@ export function startSite({ pageMotion } = {}) {
       // Arriving with a #section in the address (e.g. a menu link from another page): the browser scrolled there
       // before the pinned sections were laid out, so go there again now that they are.
       const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (target) site.motion.lenis.scrollTo(scrollYFor(target), { immediate: true, force: true });
+      if (target) site.motion.jump(scrollYFor(target));
     }),
   );
   // Pages that leave out the .ocean layer skip the ambience.

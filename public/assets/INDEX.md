@@ -44,16 +44,15 @@ The blog images and the country flags get one summary row each instead of a row 
 | `public/assets/home/green-initiatives/truck-side-900.webp` | image | 34 KB |
 | `public/assets/home/hero/intro-poster.jpg` | image | 69 KB |
 | `public/assets/home/hero/intro.mp4` | video | 4.6 MB |
-| `public/assets/home/hero/ports-loop-flags.mp4` | video | 7.4 MB |
 | `public/assets/home/hero/ports-loop.mp4` | video | 5.6 MB |
-| `public/assets/home/hero/ports-poster-flags.jpg` | image | 524 KB |
 | `public/assets/home/hero/ports-poster.jpg` | image | 254 KB |
 | `public/assets/home/hero/ports/greece.jpg` | image | 687 KB |
 | `public/assets/home/hero/ports/singapore.jpg` | image | 770 KB |
 | `public/assets/home/hero/ports/uae.jpg` | image | 802 KB |
-| `public/assets/home/skip-the-broker/dive-portrait.mp4` | video | 2.2 MB |
-| `public/assets/home/skip-the-broker/dive-poster.jpg` | image | 41 KB |
-| `public/assets/home/skip-the-broker/dive.mp4` | video | 3.2 MB |
+| `public/assets/home/hero/tour-intro-poster.jpg` | image | 206 KB |
+| `public/assets/home/hero/tour-intro.mp4` | video | 9.4 MB |
+| `public/assets/home/hero/tour-loop-poster.jpg` | image | 160 KB |
+| `public/assets/home/hero/tour-loop.mp4` | video | 4.1 MB |
 | `public/assets/shared/photos/fouling-1600.webp` | image | 240 KB |
 | `public/assets/shared/photos/hull-inspection.jpg` | image | 148 KB |
 | `public/assets/shared/services/repair.webp` | image | 132 KB |
@@ -67,13 +66,17 @@ The blog images and the country flags get one summary row each instead of a row 
 
 | File | Type | Size |
 | --- | --- | --- |
-| `public/assets/home/hero/ports-loop-flags.mp4` | video | 7.4 MB |
+| `public/assets/home/hero/intro-poster.jpg` | image | 69 KB |
+| `public/assets/home/hero/intro.mp4` | video | 4.6 MB |
 | `public/assets/home/hero/ports-loop.mp4` | video | 5.6 MB |
-| `public/assets/home/hero/ports-poster-flags.jpg` | image | 524 KB |
 | `public/assets/home/hero/ports-poster.jpg` | image | 254 KB |
 | `public/assets/home/hero/ports/greece.jpg` | image | 687 KB |
 | `public/assets/home/hero/ports/singapore.jpg` | image | 770 KB |
 | `public/assets/home/hero/ports/uae.jpg` | image | 802 KB |
+| `public/assets/home/hero/tour-intro-poster.jpg` | image | 206 KB |
+| `public/assets/home/hero/tour-intro.mp4` | video | 9.4 MB |
+| `public/assets/home/hero/tour-loop-poster.jpg` | image | 160 KB |
+| `public/assets/home/hero/tour-loop.mp4` | video | 4.1 MB |
 
 ## /blog and its articles
 

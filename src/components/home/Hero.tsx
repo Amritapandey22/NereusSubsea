@@ -1,12 +1,12 @@
-import { HERO_DESIGNS } from "@/scripts/data/hero-hubs.js";
+import { GLOBAL, HERO_DESIGNS } from "@/scripts/data/hero-hubs.js";
 
-// HERO: an intro film plays once (a diver goes in, cleans a hull and surfaces onto the three-hub overview), then a
-// looping film of that overview takes over on the same frame. Each hub then carries a pin: opening it pushes in to a
-// close-up picture of the hub with its card; the card's × pulls back out (scripts/hero-ports.js). The films, pins and
-// close-up share one 16:9 box (.hero__film) that covers the hero, so pins are placed in percentages of the picture.
-// design: which overview film loops after the intro ("flags" on the homepage, "classic" on /abc).
-export default function Hero({ design = "flags" }: { design?: keyof typeof HERO_DESIGNS }) {
-  const { loop, poster, hubs } = HERO_DESIGNS[design];
+// HERO: an intro film plays once, then an overview film loops. In the "tour" design the intro flies to each hub and
+// waits there until its pin has been opened (push-in + card; "Next" or × carries on). In the "classic" design the
+// overview carries a pin per hub, and opening one pushes in onto a close-up picture (scripts/hero-ports.js). The
+// films, pins and close-up share one 16:9 box (.hero__film) that covers the hero, so pins are placed in percentages.
+// design: which pair of films the hero plays ("tour" on the homepage, "classic" on /abc; data/hero-hubs.js).
+export default function Hero({ design = "tour" }: { design?: keyof typeof HERO_DESIGNS }) {
+  const { intro, introPoster, loop, poster, hubs } = HERO_DESIGNS[design];
   return (
     <section className="hero hero--film" id="top" aria-labelledby="heroTitle" data-design={design}>
       <h1 className="sr-only" id="heroTitle">
@@ -21,7 +21,7 @@ export default function Hero({ design = "flags" }: { design?: keyof typeof HERO_
                 <img
                   className="hero__poster"
                   id="heroPoster"
-                  src="/assets/home/hero/intro-poster.jpg"
+                  src={introPoster}
                   data-overview={poster}
                   alt=""
                   aria-hidden="true"
@@ -37,7 +37,7 @@ export default function Hero({ design = "flags" }: { design?: keyof typeof HERO_
                   muted
                   playsInline
                   preload="none"
-                  data-src="/assets/home/hero/intro.mp4"
+                  data-src={intro}
                 />
                 {/* The overview on loop; shown on the frame the intro ends on */}
                 <video
@@ -77,6 +77,18 @@ export default function Hero({ design = "flags" }: { design?: keyof typeof HERO_
           </div>
         </div>
       </div>
+      {/* Caption over the looping overview (shown once it is on screen; away while a hub is open) */}
+      <div className="hero__caption">
+        <p className="hero__caption-title">{GLOBAL.title}</p>
+        <p className="hero__caption-line">
+          {GLOBAL.line.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </p>
+        <a className="btn btn--small" href={GLOBAL.cta.href}>
+          {GLOBAL.cta.label} <span aria-hidden="true">→</span>
+        </a>
+      </div>
       {/* Hub card: filled from hero-ports.js when a hub is opened */}
       <aside className="spot-card" id="heroCard" tabIndex={-1} aria-labelledby="heroCardTitle">
         <button className="spot-card__close" type="button" aria-label="Close and zoom back out">
@@ -85,8 +97,16 @@ export default function Hero({ design = "flags" }: { design?: keyof typeof HERO_
         <p className="eyebrow spot-card__eyebrow" />
         <h2 className="spot-card__title" id="heroCardTitle" />
         <p className="spot-card__text" />
-        <ul className="spot-card__facts" />
+        <ul className="spot-card__services" aria-label="Services" />
+        <a className="btn btn--small spot-card__cta" hidden />
         <div className="spot-card__actions">
+          {/* Tour: the film waits on the hub, so the card offers the way on */}
+          {design === "tour" && (
+            <button className="btn spot-card__next" type="button">
+              <span className="spot-card__next-label">Next</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          )}
           <a className="spot-card__link" href="#ports">
             Ports map
           </a>

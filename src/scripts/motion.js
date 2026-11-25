@@ -51,8 +51,21 @@ export function initMotion(pageMotion) {
       if (Math.abs(document.documentElement.scrollHeight - measuredH) > 2) ScrollTrigger.refresh();
     }, 250);
   }).observe(document.body);
+  // Go straight to a scroll position (site.js uses this for far-off in-page links) and leave everything as if it
+  // had been there all along: scroll-linked animations skip their catch-up, and entrances in sections now above
+  // the screen are finished. Those at the destination still play as it appears.
+  const jump = (y) => {
+    lenis.scrollTo(y, { immediate: true, force: true });
+    ScrollTrigger.update();
+    ScrollTrigger.getAll().forEach((st) => {
+      const catchUp = st.getTween?.(); // a smoothed scrub still easing towards its new place (0 when there is none)
+      if (catchUp) catchUp.progress(1);
+      if (!st.vars.scrub && st.end < y && st.animation) st.animation.progress(1);
+    });
+  };
+
   if (process.env.NODE_ENV !== "production") window.__motion = { gsap, ScrollTrigger, lenis };
-  return { lenis, gsap, ScrollTrigger, desktop };
+  return { lenis, gsap, ScrollTrigger, desktop, jump };
 }
 
 // Replaces an element's text with per-word or per-char spans; a hidden copy keeps it readable for assistive tech.

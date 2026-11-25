@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <HomeContent design="flags" />;
+  return <HomeContent design="tour" />;
 }

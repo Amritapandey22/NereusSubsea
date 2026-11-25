@@ -10,6 +10,9 @@ import { reduceMotion } from "./site.js";
 
 /** hubs: one of the designs' hub lists in data/hero-hubs.js. */
 export function initHeroPorts(hero, { hubs, playFilms }) {
+  // Tour design: the intro film itself visits the hubs (each hub has `t`, the moment the film has settled on it).
+  // The film pauses there and shows that hub's pin; opening it and closing its card lets the film carry on.
+  const tour = hubs[0].t !== undefined;
   const scene = hero.querySelector("#heroScene");
   const intro = hero.querySelector("#heroVideo");
   const loop = hero.querySelector("#heroLoop");
@@ -21,6 +24,9 @@ export function initHeroPorts(hero, { hubs, playFilms }) {
   let visible = true;
   let looping = false;
   let openScrollY = 0;
+  let nextStop = 0; // tour: index of the next hub the intro film will pause on
+  let waiting = false; // tour: paused on a hub until it has been explored
+  const nextLabel = card.querySelector(".spot-card__next-label");
 
   /* ---------- Films: intro once, then the overview on loop ---------- */
   const showPins = () => {
@@ -34,7 +40,8 @@ export function initHeroPorts(hero, { hubs, playFilms }) {
     if (looping) return;
     looping = true;
     loop.classList.add("is-on"); // its first frame is the intro's last, so the switch cannot be seen
-    showPins();
+    hero.classList.add("is-looping"); // brings in the overview's caption
+    if (!tour) showPins(); // the tour's hubs were met on the way; its overview carries no labels to pin
     playLoop();
   };
 
@@ -55,13 +62,36 @@ export function initHeroPorts(hero, { hubs, playFilms }) {
       if (loop.readyState >= 2) startLoop();
       else loop.addEventListener("canplay", startLoop, { once: true });
     });
+    if (tour) {
+      // Watch the playhead every frame where supported (lands within a frame of the stop), else on timeupdate.
+      const check = () => {
+        if (waiting || nextStop >= hubs.length || intro.currentTime < hubs[nextStop].t) return;
+        intro.pause();
+        intro.currentTime = hubs[nextStop].t;
+        waiting = true;
+        const pin = pins[nextStop];
+        pin.hidden = false;
+        requestAnimationFrame(() => pin.classList.add("is-on"));
+      };
+      if ("requestVideoFrameCallback" in HTMLVideoElement.prototype) {
+        const onFrame = () => {
+          check();
+          intro.requestVideoFrameCallback(onFrame);
+        };
+        intro.requestVideoFrameCallback(onFrame);
+      } else intro.addEventListener("timeupdate", check);
+    }
     intro.src = intro.dataset.src;
     intro.play().catch(() => {});
   } else {
-    // No video (reduced motion / data saver): the overview as a still, with its pins.
+    // No video (reduced motion / data saver): the overview as a still (with its pins, where it has them).
     poster.src = poster.dataset.overview;
-    showPins();
+    hero.classList.add("is-looping");
+    if (!tour) showPins();
   }
+  const playIntro = () => {
+    if (visible && !document.hidden && !waiting && !intro.ended && intro.src) intro.play().catch(() => {});
+  };
 
   /* ---------- Open a hub / pull back ---------- */
   function openHub(hub, pin) {
@@ -71,10 +101,28 @@ export function initHeroPorts(hero, { hubs, playFilms }) {
     card.querySelector(".spot-card__eyebrow").textContent = hub.eyebrow;
     card.querySelector(".spot-card__title").textContent = hub.title;
     card.querySelector(".spot-card__text").textContent = hub.text;
-    card.querySelector(".spot-card__facts").replaceChildren(
-      ...hub.facts.map((f) => Object.assign(document.createElement("li"), { textContent: f })),
+    // Services as buttons to their pages; one without a page yet is shown as "coming soon", not clickable.
+    const services = card.querySelector(".spot-card__services");
+    services.hidden = !hub.services.length;
+    services.replaceChildren(
+      ...hub.services.map(({ label, href }) => {
+        const li = document.createElement("li");
+        const item = Object.assign(document.createElement(href ? "a" : "span"), { textContent: label });
+        if (href) item.href = href;
+        else {
+          item.className = "is-soon";
+          item.setAttribute("aria-disabled", "true");
+          item.title = "Coming soon";
+        }
+        li.append(item);
+        return li;
+      }),
     );
+    const cta = card.querySelector(".spot-card__cta");
+    cta.hidden = !hub.cta;
+    if (hub.cta) Object.assign(cta, { textContent: hub.cta.label, href: hub.cta.href });
     card.classList.toggle("is-left", hub.cardLeft === true);
+    if (nextLabel) nextLabel.textContent = nextStop + 1 < hubs.length ? `Next: ${hubs[nextStop + 1].label}` : "Continue";
     pins.forEach((p) => p.setAttribute("aria-expanded", String(p === pin)));
     if (!hub.image) {
       // No close-up: push in on the film itself, towards the hub.
@@ -121,6 +169,20 @@ export function initHeroPorts(hero, { hubs, playFilms }) {
     hero.classList.remove("has-spot-open", "is-film-zoom");
     card.classList.remove("is-open");
     pins.forEach((p) => p.setAttribute("aria-expanded", "false"));
+    if (tour && waiting) {
+      // This hub is done: its pin goes, and the film carries on once the push-in has eased back out.
+      pin.classList.remove("is-on");
+      pin.hidden = true;
+      nextStop += 1;
+      setTimeout(
+        () => {
+          waiting = false;
+          playIntro();
+        },
+        reduceMotion ? 0 : 900,
+      );
+      return;
+    }
     playLoop();
     pin?.focus({ preventScroll: true });
   }
@@ -131,11 +193,20 @@ export function initHeroPorts(hero, { hubs, playFilms }) {
     pin.addEventListener("pointerenter", () => hubs[i].image && (new Image().src = hubs[i].image), { once: true }),
   );
   card.querySelector(".spot-card__close").addEventListener("click", close);
+  card.querySelector(".spot-card__next")?.addEventListener("click", close);
   card.querySelector(".spot-card__link").addEventListener("click", close);
   document.addEventListener("keydown", (e) => e.key === "Escape" && close());
   window.addEventListener(
     "scroll",
-    () => open && Math.abs(window.scrollY - openScrollY) > 80 && close(),
+    () => {
+      if (!open || Math.abs(window.scrollY - openScrollY) <= 80) return;
+      if (!tour) return close();
+      // Tour: scrolling away only puts the card down; the film stays on this hub until its pin is opened again.
+      open = null;
+      scene.style.transform = "";
+      hero.classList.remove("has-spot-open", "is-film-zoom");
+      card.classList.remove("is-open");
+    },
     { passive: true },
   );
 
@@ -145,12 +216,12 @@ export function initHeroPorts(hero, { hubs, playFilms }) {
     if (!playFilms) return;
     if (!visible) return void (looping ? loop.pause() : intro.pause());
     if (looping) playLoop();
-    else if (!intro.ended && intro.src) intro.play().catch(() => {});
+    else playIntro();
   }).observe(hero);
   document.addEventListener("visibilitychange", () => {
     if (!playFilms) return;
     if (document.hidden) return void (looping ? loop.pause() : intro.pause());
     if (looping) playLoop();
-    else if (visible && !intro.ended && intro.src) intro.play().catch(() => {});
+    else playIntro();
   });
 }

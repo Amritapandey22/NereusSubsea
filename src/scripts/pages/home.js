@@ -17,7 +17,8 @@ afterLoad(() => {
 
 /* ---------- Dive story ---------- */
 const dive = document.getElementById("about");
-const steps = [...dive.querySelectorAll(".step")];
+const steps = [...dive.querySelectorAll(".reason")];
+const indexItems = [...dive.querySelectorAll(".dive__index li")];
 // Company line: Communication and Operational Responsibility → "Direct Service.", Technical Expertise → "Direct
 // Expertise.", Clear Accountability → "Clear Accountability."
 const mottoPhrases = [...dive.querySelectorAll(".dive__motto-phrase")];
@@ -28,26 +29,35 @@ new ResizeObserver(setMottoHeight).observe(motto);
 setMottoHeight();
 let currentStep = -1;
 
-/* Dive film: plays by itself on a loop behind the story, while the section is on screen. It is fetched as the
-   section approaches; the scroll only moves the reasons, not the film. */
-const diveVideo = dive.querySelector(".dive__video");
-function loadDiveFilm() {
-  if (!allowVideo || diveVideo.src) return;
-  diveVideo.src = window.matchMedia("(max-width: 767px)").matches ? diveVideo.dataset.srcPortrait : diveVideo.dataset.src;
-  playDive();
+/* Reason deck: the four reasons as cards standing in depth. --d is each card's place behind the front one (0 =
+   front); cards already read are dealt away (.is-past). */
+const deck = dive.querySelector("#diveDeck");
+function setDeck(front) {
+  steps.forEach((card, i) => card.style.setProperty("--d", Math.max(i - front, 0)));
 }
-function playDive() {
-  if (!allowVideo || !diveVideo.src) return;
-  if (diveVisible && !document.hidden) diveVideo.play().catch(() => {});
-  else diveVideo.pause();
+// Desktop pointers: the deck leans towards the cursor (--tx / --ty), and the cards carry a soft light where the
+// cursor is over them (--mx / --my, in the card's own box).
+if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const stage = dive.querySelector(".dive__stage");
+  stage.addEventListener("pointermove", (e) => {
+    const r = stage.getBoundingClientRect();
+    deck.style.setProperty("--tx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+    deck.style.setProperty("--ty", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    const d = deck.getBoundingClientRect();
+    deck.style.setProperty("--mx", `${(((e.clientX - d.left) / d.width) * 100).toFixed(1)}%`);
+    deck.style.setProperty("--my", `${(((e.clientY - d.top) / d.height) * 100).toFixed(1)}%`);
+  });
+  stage.addEventListener("pointerleave", () => {
+    deck.style.setProperty("--tx", 0);
+    deck.style.setProperty("--ty", 0);
+  });
 }
-document.addEventListener("visibilitychange", playDive);
-let diveVisible = false;
 
 function setStep(index) {
   if (index === currentStep) return;
   currentStep = index;
   dive.classList.toggle("has-step", index >= 0);
+  setDeck(Math.max(index, 0));
   mottoPhrases.forEach((m, i) => {
     m.classList.toggle("is-lit", index >= 0 && i === REASON_PHRASE[index]);
     m.classList.toggle("is-past", index >= 0 && i < REASON_PHRASE[index]);
@@ -56,25 +66,11 @@ function setStep(index) {
     s.classList.toggle("is-active", i === index);
     s.classList.toggle("is-past", i < index);
   });
+  indexItems.forEach((item, i) => {
+    item.classList.toggle("is-active", i === index);
+    item.classList.toggle("is-past", i < index);
+  });
 }
-
-// The film is fetched as the section approaches, and plays only while it is on screen.
-afterLoad(() => {
-  const near = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      near.disconnect();
-      loadDiveFilm();
-    },
-    { rootMargin: "100% 0px" },
-  );
-  near.observe(dive);
-});
-
-new IntersectionObserver(([entry]) => {
-  diveVisible = entry.isIntersecting;
-  playDive();
-}).observe(dive);
 
 /* ---------- Scroll-driven effects (hero fallback + dive story progress) ---------- */
 const heroMedia = document.querySelector(".hero__media");
